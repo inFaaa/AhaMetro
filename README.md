@@ -6,6 +6,8 @@ Give your agent a paper. Follow one line through the methods the authors used. C
 
 [Read the illustrated guide on Jinfa’s blog](https://infaaa.github.io/blog/aha-metro/) · [Download the skill](https://github.com/inFaaa/AhaMetro/releases/latest/download/aha-metro.zip)
 
+<a href="https://infaaa.github.io/blog/aha-metro/"><img src="https://infaaa.github.io/blog/aha-metro/figs/interchange-1200.webp" width="720" alt="Two papers send tracks to the same station. Open the illustrated guide."></a>
+
 ## Try a station
 
 | Paper | Start here |

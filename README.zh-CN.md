@@ -6,6 +6,8 @@
 
 [到我的博客读图解、试走一站](https://infaaa.github.io/blog/aha-metro/zh/) · [下载技能](https://github.com/inFaaa/AhaMetro/releases/latest/download/aha-metro.zip)
 
+<a href="https://infaaa.github.io/blog/aha-metro/zh/"><img src="https://infaaa.github.io/blog/aha-metro/figs/interchange-1200.webp" width="720" alt="两份旧论文各伸出一条轨道，在同一站台会合。点图打开博客。"></a>
+
 ## 从一站开始
 
 | 论文 | 从这里上车 |
