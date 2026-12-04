@@ -27,6 +27,8 @@ At each important junction, identify the old bottleneck, a capability available 
 
 ## Choose the scale of a line
 
+Label each track color above the map. Use method names on the history map and question names on the question map. Keep each method branch the same color across views. Let readers select a name to highlight its track and stations. Show a sample of each symbol that appears. Pair a proposed connection with a dashed line and a short label.
+
 On the history map, name each line after a technical subfield that the paper actually draws on. Identify the object and the operation that changes it. An umbrella such as computer vision belongs in the search scope. A term that still fits both sides of a fork needs a closer look. In translation, soft word alignment and residual shortcuts enter Transformer at different components. Later, Longformer changes which token pairs connect. FlashAttention keeps all pairs and changes how the GPU reads memory. Give each branch its own name. Follow the original sources when the evidence supports only one branch.
 
 Place a short operation on each connection. At the junction, name the choice that belongs to the new paper. Put persistent questions in the question view. Put broad trends in the annual view.

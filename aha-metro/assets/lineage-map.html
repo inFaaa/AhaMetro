@@ -46,10 +46,18 @@
   .intro > div { min-width: 0; }
   h1 { font-size: clamp(27px, 3.2vw, 48px); line-height: 1.15; letter-spacing: -.035em; font-weight: 550; overflow-wrap: anywhere; }
   .question { margin-top: 8px; color: var(--muted); font-size: clamp(15px, 1.35vw, 19px); overflow-wrap: anywhere; }
-  .filters { display: flex; gap: 6px; align-items: center; overflow-x: auto; padding: 4px 3px 10px; scrollbar-width: thin; }
-  .chip { flex: none; min-height: 38px; border: 1px solid var(--line); border-radius: 24px; background: transparent; padding: 5px 13px; font-size: 13px; }
+  .line-key { padding: 8px 12px; border-bottom: 1px solid var(--guide); }
+  .line-key-label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .line-key-head { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+  .key-expand { display:none; border:0; background:transparent; color:var(--accent); font-size:12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+  .chip { min-width: 0; max-width: 100%; min-height: 36px; border: 1px solid var(--line); border-radius: 20px; background: transparent; padding: 4px 10px; font-size: 13px; text-align: start; overflow-wrap: anywhere; }
   .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--wash); font-weight: 680; }
-  .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--route); }
+  .chip:not(button) { border: 0; padding-inline: 0; }
+  .line-swatch { position: relative; display: inline-block; flex: none; width: 22px; height: 12px; color: var(--route); }
+  .line-swatch::before,.line-swatch::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); }
+  .line-swatch::before { left: 0; right: 0; border-top: 3px solid currentColor; }
+  .line-swatch::after { left: 7px; width: 5px; height: 5px; border: 2px solid currentColor; border-radius: 50%; background: var(--surface); }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(244px, 25%, 320px); gap: clamp(12px, 1.6vw, 25px); align-items: start; }
   .map, .dock { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
   .map { overflow: hidden; }
@@ -99,6 +107,20 @@
   .mapfoot { padding: 9px 13px 11px; border-top: 1px solid var(--line); }
   .legend { display: flex; flex-wrap: wrap; gap: 3px 14px; }
   .legend:empty { display: none; }
+  .sign-key { display:inline-flex; align-items:center; gap:5px; color:var(--muted); font-size:12px; }
+  .sign-key svg { flex:none; }
+  #method-filters .legend { margin-top:6px; }
+  @media(max-width:600px) {
+    #method-filters { padding:4px 8px 6px; }
+    .line-key-head .line-key-label { margin:0; }
+    .line-key[data-many] .key-expand { display:inline-block; min-height:30px; padding:2px 5px; }
+    .line-key:not([data-expanded]) .filters { flex-wrap:nowrap; overflow-x:auto; padding:2px 3px; scrollbar-width:thin; }
+    .line-key:not([data-expanded]) .filters .chip { flex:none; }
+    #method-filters .chip { min-height:34px; padding:3px 8px; gap:5px; }
+    #method-filters .legend { gap:1px 9px; margin-top:3px; }
+    #method-filters .filters button:focus-visible { outline-offset:-3px; }
+  }
+  #reader-overview { --symbol-bg:var(--paper); }
   .kind { gap: 5px; }
   .kind svg { width: 25px; height: 9px; flex: none; }
   .hint { margin-top: 4px; }
@@ -203,7 +225,6 @@
     .intro { align-items: start; gap: 9px; flex-direction: column; padding: 12px 0 6px; }
     h1 { font-size: clamp(25px, 5.8vw, 36px); }
     .question { margin-top: 4px; }
-    .filters { padding-bottom: 7px; }
     .chip { min-height: 35px; padding: 3px 10px; }
     .layout { display: block; }
     .mapbar { padding: 4px 10px; }
@@ -243,8 +264,6 @@
 .qleg{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin:.4rem 0 .8rem;color:var(--muted);font-size:12px}
 .qrail-key,.rail-label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.4em}
 .qrail-key{gap:.4em 1.1em}
-.rail-label::before{content:"";width:22px;border-top:2px solid currentColor}
-.rail-label.proposed::before{border-top-style:dashed}
 .qread{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 .qsummary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
 .qsummary h2{font-size:17px;color:var(--ink)}
@@ -262,8 +281,8 @@
 .qcross button{font-size:13px;border:1px solid var(--line);background:var(--soft);padding:5px 8px;border-radius:7px;color:var(--ink)}
 .qcross a{font-size:13px;padding:4px 5px}
 .qkeys{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;margin:0 0 9px}
-.qkey{display:inline-flex;align-items:center;gap:5px;padding:4px 1px;background:transparent;border:0;color:var(--muted);font-size:12px}
-.qkey:before{content:"";width:15px;height:3px;border-radius:2px;background:var(--track)}
+.qkey{display:inline-flex;align-items:center;max-width:100%;text-align:start;overflow-wrap:anywhere;gap:5px;padding:4px 1px;background:transparent;border:0;color:var(--muted);font-size:12px}
+.qkey:before{content:"";flex:none;width:15px;height:3px;border-radius:2px;background:var(--track)}
 .qkey[aria-pressed="true"]{font-weight:700;color:var(--ink)}
 @media(max-width:600px){.qcontrols{gap:7px}.qcontrols label{flex-basis:100%}.qjourney{grid-template-columns:1fr;gap:0}.qjourney div{padding:2px 0 6px 12px;border-top:0;border-left:2px solid var(--guide)}.qjourney div:before{left:-4.5px;top:7px}.qplotwrap{max-height:23rem}.qleg{font-size:11px}.qread{padding:10px 12px}}
 </style>
@@ -349,10 +368,9 @@
   #overview-key,#overview-omitted { display:flex; flex-wrap:wrap; align-items:center; gap:4px 13px; }
   #overview-key { padding:5px 0 8px; font-size:12px; color:var(--muted); }
   .overview-legend,.overview-question { display:inline-flex; align-items:center; gap:5px; }
-  .overview-legend i { width:16px; border-top:2px solid var(--rail); }
+  .overview-legend i { flex:none; width:16px; border-top:2px solid var(--route,var(--rail)); }
   .overview-legend.cite i { border-top:2px dotted var(--muted); }
   .overview-legend.question i { border-top:2px solid var(--cross); }
-  .overview-legend.proposed i { border-top:2px dashed var(--cross); }
   .overview-question { flex-wrap:wrap; gap:3px 7px; color:var(--on-cross); text-decoration:none; }
   .overview-question .overview-legend { margin:0; font:inherit; font-weight:600; }
   #overview-eras { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:3px 20px;
@@ -556,7 +574,6 @@
   #directions button:focus-visible { outline-offset:-4px; }
   .map-extra { margin:8px 0; }
   .map-extra > summary,.tour-sources > summary { width:fit-content; min-height:44px; padding:10px 3px; color:var(--accent); font:inherit; font-size:14px; font-weight:550; }
-  .map-extra .filters { margin:0; }
   .map,.dock,.qplotwrap,.qread { border-radius:20px; }
   .qroom { margin-top:0; }
   .qcontrols { margin:2px 0 10px; }
@@ -565,6 +582,12 @@
     border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; font-size:15px; }
   .question-finder label { display:grid; width:min(100%,32rem); gap:3px; margin:0 0 9px; color:var(--muted); font-size:13px; }
   .qkeys .qkey,.qcross button { min-height:44px; }
+  @media(max-width:600px){
+    .qleg>div{min-width:0;max-width:100%}
+    .qkeys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;margin:0}
+    .qkeys .qkey{flex:none;max-width:85%;min-height:34px}
+    .qkeys .qkey:focus-visible{outline-offset:-3px}
+  }
   #guide { display:inline-flex; max-width:calc(100% - 50px); }
   #guide-step { min-width:0; font-size:14px; color:var(--accent); background:var(--soft); }
   .tour-active #dock .panel-top { align-items:center; gap:8px; }
@@ -576,6 +599,24 @@
   #reading-room[data-phase="welcome"] .reader-head { display:none; }
   #reading-room:not([data-phase="welcome"]) .reader-head { margin:9px 0 12px; }
   .reader-head h2 { font-size:clamp(19px,2vw,25px); }
+  @media(max-width:400px) {
+    .shell .mast { min-height:52px; }
+    .shell .intro,#atlas.reading-active > header .intro { padding:12px 0 8px; }
+    .shell .intro h1 { font-size:25px; }
+    .shell .intro .question { font-size:14px; line-height:1.35; }
+    .map-tools { flex-wrap:nowrap; gap:4px; }
+    .map-tools #reader-return { padding-inline:7px; font-size:12px; min-width:0; white-space:normal; }
+    .map-tools #directions button { padding-inline:7px; }
+    #directions button { font-size:0; min-width:40px; padding:0 6px; }
+    #directions button::after { content:attr(data-short); font-size:12px; }
+    #seed-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  }
+  @media(max-width:360px) {
+    #atlas.shell { padding-inline:12px; }
+    .shell .brand { font-size:17px; gap:5px; }
+    .shell .language { padding-inline:10px; }
+    .shell .intro h1 { font-size:24px; }
+  }
   @media(hover:hover) {
     #map-switch a:hover { color:var(--accent); background:var(--soft); }
     #reader-return:hover,#directions button:not([aria-pressed="true"]):hover { background:var(--soft); }
@@ -633,8 +674,9 @@
       <div class="reader-head"><div class="reader-brow"><div class="reader-id" id="reader-id"></div><button type="button" id="reader-overview-button" hidden></button></div><h2 id="reader-heading"></h2></div>
       <figure class="reader-map"><div id="reader-overview" hidden>
         <p id="overview-prompt" hidden></p>
+        <div id="overview-key"></div>
         <div class="overview-canvas"><div id="overview-nodes"></div><svg id="overview-wires" role="group"></svg></div>
-        <div id="overview-key"></div><div id="overview-eras"></div><div id="overview-omitted"></div>
+        <div id="overview-eras"></div><div id="overview-omitted"></div>
       </div><div class="reader-route-window" id="reader-window"><div class="reader-board" id="reader-board">
         <svg class="reader-wires" aria-hidden="true"></svg><div class="reader-stations" role="group" id="reader-stations"></div>
       </div></div><figcaption class="reader-platform">
@@ -653,9 +695,14 @@
           <button type="button" class="seed-control" id="seed-control"><span id="seed-label"></span><b id="seed-name"></b></button>
           <span class="axis-note" id="axis-note"></span>
         </div>
+        <div id="method-filters" class="line-key">
+          <div class="line-key-head"><span id="filter-label" class="line-key-label"></span><button id="key-expand" class="key-expand" type="button" aria-controls="filters" aria-expanded="false"></button></div>
+          <div class="filters" id="filters" role="group" aria-labelledby="filter-label"></div>
+          <div class="legend" id="legend" role="group"></div>
+        </div>
         <div id="operation-fallback" class="operation-fallback" hidden></div>
         <div class="viewport" id="viewport" role="region"><svg id="chart" class="chart" role="group"></svg></div>
-        <div class="mapfoot"><div class="legend" id="legend"></div><p class="hint" id="hint"></p></div>
+        <div class="mapfoot"><p class="hint" id="hint"></p></div>
       </section>
       <aside class="dock" id="dock" aria-labelledby="card-title">
         <div class="panel-top"><span class="eyebrow" id="kicker"></span><label id="guide" hidden><span id="guide-label" class="atlas-sr"></span><select id="guide-step"></select></label><button type="button" class="close" id="close"><span aria-hidden="true">×</span></button></div>
@@ -663,7 +710,6 @@
         <span id="tour-status" class="atlas-sr" role="status"></span><div class="step-nav" id="step-nav" hidden><button type="button" id="previous"></button><button type="button" id="next"></button></div>
       </aside>
     </div>
-    <details id="method-filters" class="map-extra"><summary id="filter-label"></summary><div class="filters" id="filters" role="group"></div></details>
     <section id="climate-panel" class="climate" hidden>
       <button type="button" id="climate-toggle" class="climate-toggle" aria-controls="climate-body" aria-expanded="false"></button>
       <div id="climate-body" class="climate-body" hidden>
@@ -678,7 +724,7 @@
       <div id="snapshot-switch" class="snapshot-switch" role="group"></div>
       <div class="layout">
         <section class="map" id="future-map">
-          <div class="mapbar"><span class="axis-note" id="future-legend"></span></div>
+          <div class="mapbar"><div class="legend" id="future-legend"></div></div>
           <div class="future-window" id="future-window" role="region"><div class="future-board" id="future-board"></div></div>
           <div class="future-era"><p id="future-era"></p><button id="era-button" type="button" class="text-button"></button></div>
         </section>
@@ -1053,6 +1099,10 @@ const ahaPaper = (() => {
   // Only an authored change on a substantive connection becomes an operation.
   // Other relation types can carry a neutral role on the map.
   function operation(edge) { return (edge.kind === 'build' || edge.kind === 'inspire') ? edge.delta : ''; }
+  function methodLane(edge) {
+    const leavesSeed = edge.from === data.seed && (edge.kind === 'build' || edge.kind === 'inspire');
+    return data.nodes.get(leavesSeed ? edge.to : edge.from).lane;
+  }
   function mapLabel(edge) { return operation(edge) || (edge.delta ? t.neutral[edge.kind] : ''); }
   function sample(kind) {
     const label = element('span', 'kind');
@@ -1060,6 +1110,22 @@ const ahaPaper = (() => {
     glyph.append(vector('path', {d:'M1 4.5H25', fill:'none', stroke:'currentColor', 'stroke-width':2.2, 'stroke-linecap':'round', 'stroke-dasharray':dash.get(kind) || 'none'}));
     label.append(glyph, document.createTextNode(t.types[kind]));
     return label;
+  }
+  function signKey(label, {line, point, ink} = {}) {
+    const item = element('span','sign-key');
+    const size = line === undefined ? 16 : 28, x = size / 2;
+    const icon = vector('svg', {width:size,height:16,viewBox:'0 0 '+size+' 16','aria-hidden':'true'});
+    if (ink) icon.style.color = ink;
+    if (line !== undefined) icon.append(vector('path',{d:'M1 8H'+(size-1),stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-dasharray':line || 'none'}));
+    const shape = {stroke:'currentColor',fill:'var(--symbol-bg,var(--surface))','stroke-width':1.7};
+    if (point === 'diamond') icon.append(vector('path',{...shape,d:'M'+x+' 2.5l5.5 5.5 -5.5 5.5 -5.5 -5.5Z'}));
+    else if (point === 'star') icon.append(vector('text',{x,y:13,'text-anchor':'middle',fill:'currentColor','font-size':14},'★'));
+    else if (point) {
+      icon.append(vector('circle',{...shape,cx:x,cy:8,r:point==='circle'?4:6}));
+      if (point==='ring') icon.append(vector('circle',{...shape,cx:x,cy:8,r:3.6}));
+      if (point==='center') icon.append(vector('circle',{cx:x,cy:8,r:2.4,fill:'currentColor'}));
+    }
+    item.append(icon,document.createTextNode(label));return item;
   }
   function moreRows(items, render, first) {
     const group = document.createDocumentFragment();
@@ -1114,33 +1180,65 @@ const ahaPaper = (() => {
     $('atlas-tools').hidden = !data.nodes.size;
     $('map-switch').setAttribute('aria-label',t.mapViews);
     $('snapshot-switch').setAttribute('aria-label',t.dates); $('future-map').setAttribute('aria-label',t.future);
-    $('future-window').setAttribute('aria-label',t.future); $('future-legend').textContent = t.futureLegend;
+    $('future-window').setAttribute('aria-label',t.future);
     $('era-button').textContent = t.eraEvidence + ' ↗'; $('future-close').setAttribute('aria-label',t.close); $('future-close').title = t.close + ' (Esc)';
     $('close').setAttribute('aria-label',t.close); $('close').title = t.close + ' (Esc)';
     $('guide-label').textContent = locale === 'zh' ? '选择导读问题' : 'Choose a guide question';
-    $('filter-label').textContent = locale === 'zh' ? '筛选研究支线' : 'Filter method lines';
-    $('method-filters').hidden = data.lanes.size < 2;
+    const usedLanes = new Set(data.order.map(n => n.lane));
+    const multiple = usedLanes.size > 1;
+    $('filter-label').textContent = locale === 'zh'
+      ? (multiple ? '支线颜色 · 点选高亮' : '支线颜色')
+      : (multiple ? 'Line colors · Select to highlight' : 'Line color');
+    $('method-filters').hidden = !usedLanes.size;
+    $('method-filters').toggleAttribute('data-many', multiple);
+    const expand = $('key-expand');
+    function methodKey(expanded) {
+      $('method-filters').toggleAttribute('data-expanded', expanded);
+      expand.setAttribute('aria-expanded', String(expanded));
+      expand.textContent = locale === 'zh' ? (expanded ? '收起色标 ▴' : '展开全部 ▾') : (expanded ? 'Show less ▴' : 'Show all ▾');
+    }
+    methodKey($('method-filters').hasAttribute('data-expanded'));
+    expand.onclick = () => methodKey(expand.getAttribute('aria-expanded') !== 'true');
     const steps = $('guide-step');
     steps.replaceChildren();
     data.story.forEach((step, i) => {
       const name = t.questions[step.key] || step.title || t.story;
       steps.add(new Option((i+1)+' / '+data.story.length+' · '+name, String(i)));
     });
-    $('filters').setAttribute('aria-label', t.lanes); $('map').setAttribute('aria-label', t.map);
+    $('map').setAttribute('aria-label', t.map);
     $('viewport').setAttribute('aria-label', t.scroll); $('chart').setAttribute('aria-label', t.map);
-    $('legend').setAttribute('aria-label', t.legend); $('legend').replaceChildren();
-    const used = new Set(Array.from(data.edges.values(), e => e.kind));
-    for (const kind of dash.keys()) if (used.has(kind)) $('legend').append(sample(kind));
-    const filters = $('filters'); filters.replaceChildren();
-    function chip(id, label, color) {
-      const button = element('button', 'chip'); button.type = 'button'; button.dataset.lane = id || '';
-      if (color) { const dot = element('span', 'dot'); dot.style.setProperty('--route', color); button.append(dot); }
-      button.append(document.createTextNode(label));
-      button.addEventListener('click', () => chooseLane(id));
-      filters.append(button);
+    for(const direction of ['horizontal','vertical']){
+      const button=$('layout-'+direction);
+      button.dataset.short=direction==='horizontal'?(locale==='zh'?'横排':'Across'):(locale==='zh'?'竖排':'Down');
+      button.title=t[direction];button.setAttribute('aria-label',t[direction]);
     }
-    chip(null, t.all);
-    for (const lane of data.lanes.values()) chip(lane.id, lane.label, lane.color);
+    const legend = $('legend'); legend.setAttribute('aria-label', locale==='zh'?'站点和连线':'Stations and connections'); legend.replaceChildren();
+    const used = new Set(Array.from(data.edges.values(), e => e.kind));
+    const zh = locale === 'zh';
+    if (data.order.some(n=>n.id!==data.seed)) legend.append(signKey(zh?'论文站':'Paper',{point:'circle'}));
+    if ([...data.edges.values()].some(e=>data.nodes.get(e.from).lane!==data.nodes.get(e.to).lane))
+      legend.append(signKey(zh?'跨支线的论文':'Connects method lines',{point:'ring'}));
+    if (used.has('build') && used.has('inspire')) legend.append(signKey(zh?'沿用或明确受启发':'Reuse or stated inspiration',{line:''}));
+    else if (used.has('build') || used.has('inspire')) legend.append(sample(used.has('build')?'build':'inspire'));
+    for (const kind of ['compare','context','parallel','pending']) if (used.has(kind)) legend.append(sample(kind));
+    const filters = $('filters'); filters.replaceChildren();
+    function chip(lane) {
+      const entry = element(multiple ? 'button' : 'span', 'chip');
+      if (multiple) {
+        entry.type = 'button'; entry.dataset.lane = lane?.id || '';
+        entry.setAttribute('aria-controls', 'chart');
+        entry.addEventListener('click', () => chooseLane(lane?.id || null));
+      }
+      if (lane) {
+        const swatch = element('span','line-swatch');
+        swatch.setAttribute('aria-hidden','true'); swatch.style.setProperty('--route', lane.color);
+        entry.append(swatch);
+        entry.title = data.order.filter(n => n.lane === lane.id).map(n => n.label).join(' · ');
+      }
+      entry.append(element('span', '', lane?.label || t.all)); filters.append(entry);
+    }
+    if (multiple) chip(null);
+    for (const lane of data.lanes.values()) if (usedLanes.has(lane.id)) chip(lane);
     const survey = $('survey-copy'), outlook = $('outlook-copy'); survey.replaceChildren(); outlook.replaceChildren();
     for (const key of ['scope', 'queries', 'gaps']) if (data.survey[key].length) survey.append(section(t[key], data.survey[key]));
     for (const key of ['field', 'era', 'alternative', 'bet', 'test']) if (data.outlook[key]) outlook.append(section(t[key], data.outlook[key]));
@@ -1415,6 +1513,12 @@ const ahaPaper = (() => {
       b.dataset.snapshot=choice.id; b.setAttribute('aria-pressed',String(choice.id===snap.id)); buttons.append(b);
     }
     $('future-era').textContent = snap.era;
+    const key=$('future-legend'), zh=locale==='zh', outcomes=[...snap.branches.values()];
+    key.replaceChildren();
+    if(outcomes.length)key.append(signKey(zh?'搭配的已发表论文':'Published companion paper',{point:'star'}),
+      signKey(zh?'两篇并读':'Read together',{line:'1 5'}));
+    if(outcomes.some(b=>b.trend?.status==='observed'))key.append(signKey(zh?'已有结果':'Reported result',{line:'',ink:'var(--accent)'}));
+    if(outcomes.some(b=>b.trend?.status!=='observed'))key.append(signKey(zh?'待检验的组合':'Proposed pairing',{line:'8 6',ink:'var(--accent)'}));
     const board = $('future-board'), seed = data.nodes.get(data.seed), branches = element('div','future-rows');
     const root = futureNode('future-seed',t.originNode+' · '+seed.year,seed.label,event=>openFutureCard(null,event.currentTarget));
     root.id='future-seed';
@@ -1659,7 +1763,7 @@ const ahaPaper = (() => {
           if (x < 3 || y < (layout.vertical ? 3 : 26) || x+w > layout.w-3 || y+h > layout.h-3) continue;
           if (occupied.some(b => x < b.x+b.w+3 && x+w > b.x-3 && y < b.y+b.h+3 && y+h > b.y-3)) continue;
           const tag = vector('g',{class:'operation-tag','data-delta':e.id});
-          tag.style.setProperty('--route',data.lanes.get(data.nodes.get(e.from).lane).color);
+          tag.style.setProperty('--route',data.lanes.get(methodLane(e)).color);
           const tipX = Math.max(x,Math.min(x+w,a.x)), tipY = Math.max(y,Math.min(y+h,a.y));
           tag.append(vector('title',{},names(e) + ' · ' + full),
             vector('line',{x1:a.x,y1:a.y,x2:tipX,y2:tipY}), vector('circle',{cx:a.x,cy:a.y,r:2.2}),
@@ -1707,7 +1811,7 @@ const ahaPaper = (() => {
     art.append(bands);
     for (const edge of data.edges.values()) {
       const g = item('edge', edge.id, [...new Set([t.types[edge.kind], names(edge), edge.label, mapLabel(edge)].filter(Boolean))].join(' · '));
-      g.style.setProperty('--route', data.lanes.get(data.nodes.get(edge.from).lane).color);
+      g.style.setProperty('--route', data.lanes.get(methodLane(edge)).color);
       const d = routes.get(edge.id).path;
       const band = vector('path', {d, class:'touch-band', 'data-hit-edge':edge.id});
       bands.append(band); touchBands.set(edge.id,band);
@@ -1748,7 +1852,7 @@ const ahaPaper = (() => {
     if (!state.lane) return null;
     const ids = new Set(data.order.filter(n => n.lane === state.lane).map(n => n.id));
     for (const edge of data.edges.values()) {
-      if (data.nodes.get(edge.from).lane === state.lane || data.nodes.get(edge.to).lane === state.lane) {
+      if (methodLane(edge) === state.lane) {
         ids.add(edge.id); ids.add(edge.from); ids.add(edge.to);
       }
     }
@@ -1766,7 +1870,7 @@ const ahaPaper = (() => {
       // connected edge, so a dense map never puts all the wires ahead of the papers.
       g.setAttribute('aria-hidden', String(muted)); g.setAttribute('tabindex', !muted && data.nodes.has(id) ? '0' : '-1');
     }
-    for (const btn of $('filters').children) btn.setAttribute('aria-pressed', String(btn.dataset.lane === (state.lane || '')));
+    for (const btn of $('filters').querySelectorAll('button')) btn.setAttribute('aria-pressed', String(btn.dataset.lane === (state.lane || '')));
     annotations(visible);
   }
   function reveal(id, explicit = false) {
@@ -2146,7 +2250,7 @@ const ahaPaper = (() => {
     new ResizeObserver(() => { if (futureState.active) futureRails(); }).observe($('future-board'));
   }
   window.addEventListener('resize',resized);
-  return {current:() => data, direction:readingDirection, chooseDirection, readAddress, element, vector, paperAddress, actualDay, mapView};
+  return {current:() => data, direction:readingDirection, chooseDirection, readAddress, element, vector, signKey, paperAddress, actualDay, mapView};
 })();
 </script>
 <script id="question-interaction">
@@ -2212,13 +2316,13 @@ const ahaQuestions = (() => {
   qLabel.append(qText,qSelect);mLabel.append(mText,mSelect);controls.append(qLabel);
   const plot=el('div','qplotwrap'),legend=el('div','qleg'),caption=el('span','qrail-key'),keys=el('div','qkeys');
   const finder=el('details','map-extra question-finder'), finderLabel=el('summary');
-  const lineKey=el('details','map-extra'),lineKeyLabel=el('summary');
-  keys.setAttribute('role','group');lineKey.append(lineKeyLabel,keys);legend.append(caption,lineKey);
+  const lineKey=el('div'),lineKeyLabel=el('span','line-key-label');
+  keys.setAttribute('role','group');lineKey.append(lineKeyLabel,keys);legend.append(lineKey,caption);
   finder.append(finderLabel,mLabel);
   const details=el('article','qread');details.id='question-result';
   const origin=el('p');origin.id='question-origin';origin.hidden=true;
   qSelect.setAttribute('aria-describedby',origin.id);
-  section.append(controls,origin,plot,legend,details,finder);
+  section.append(controls,origin,legend,plot,details,finder);
   let active=false,currentQ='',eventKey='',directMethod=false,orientation=null;
   const phone=matchMedia('(max-width:600px)');
   function readLocation(){
@@ -2323,6 +2427,7 @@ const ahaQuestions = (() => {
       const displayed=uses.find(k=>k.q.id===q.id)||uses.find(k=>k.s.status==='tested')||uses[0];
       const proposal=displayed.s.status==='proposal';
       const g=svg('g',{class:'qstop',role:'button',tabindex:'0','aria-label':h.e.s.date+' '+h.e.s.keyword+', '+h.idx.length+' '+dict.choice+', '+(proposal?dict.guess:dict.tested),'aria-pressed':String(on)});
+      if(shared)g.dataset.transfer='true';
       g.append(svg('title',{},h.e.s.date+' · '+h.e.s.keyword),svg('circle',{cx:x,cy:y,r:16,fill:'transparent'}));
       if(on)g.append(svg('circle',{cx:x,cy:y,r:12,fill:'none',stroke:'var(--focus)','stroke-width':2}));
       if(proposal)g.append(svg('path',{d:'M'+x+' '+(y-7)+'l7 7 -7 7 -7 -7z',class:'qring',fill:'var(--surface)',stroke:'var(--r1)','stroke-width':2}));
@@ -2396,24 +2501,30 @@ const ahaQuestions = (() => {
     const ev=c.events.find(e=>e.key===eventKey)||c.events.find(e=>e.key===defaultStep.date+'~'+defaultStep.id);eventKey=ev.key;
     const step=ev.uses.find(x=>x.q.id===q.id)?.s;
     finderLabel.textContent=lang()==='zh'?'按方法查找':'Find a method';
-    lineKeyLabel.textContent=lang()==='zh'?'线路图例':'Line names';
+    lineKeyLabel.textContent=lang()==='zh'?'每种颜色对应一个问题':'One color per question';
     section.setAttribute('aria-label',t.mode);qText.textContent=t.q;mText.textContent=t.method;
     qSelect.replaceChildren();for(const [i,item] of c.qs.entries())option(qSelect,item.id,(i+1)+' · '+item.label);qSelect.value=q.id;
     keys.replaceChildren();keys.setAttribute('aria-label',t.control);
     for(const [i,line] of c.qs.entries()){
-      if(!nonempty(line.short))continue;
-      const b=button('qkey',(i+1)+' · '+line.short,()=>{choose(line.id,'',false);focusResult();});
+      if(!line.steps.some(s=>s.status!=='unlinked'))continue;
+      const b=button('qkey',(i+1)+' · '+(line.short||line.label),()=>{choose(line.id,'',false);focusResult();});
       b.style.setProperty('--track','var(--r'+(i%10)+')');b.title=line.label;b.setAttribute('aria-pressed',String(line.id===q.id));keys.append(b);
     }
-    lineKey.hidden=keys.childElementCount<2;
+    lineKey.hidden=!keys.childElementCount;
     mSelect.replaceChildren();option(mSelect,'',t.all);for(const e of c.events)option(mSelect,e.key,e.s.date.slice(0,4)+' · '+e.s.keyword);mSelect.value=directMethod?ev.key:'';
-    const zh=lang()==='zh',statuses=new Set(c.qs.flatMap(line=>line.steps.map(step=>step.status)));
+    paintGraph(c,q,ev,t);
+    const zh=lang()==='zh',sign=ahaPaper.signKey;
     caption.replaceChildren();caption.title=t.hint;
-    if(statuses.has('tested'))caption.append(el('span','rail-label',zh?'已实测':'Tested'));
-    if(statuses.has('proposal'))caption.append(el('span','rail-label proposed',zh?'待验证':'Proposed'));
+    const shapeKey=(status,selector,point,line,label)=>{
+      const hasLine=plot.querySelector('.qline[data-status="'+status+'"]'),hasPoint=plot.querySelector(selector);
+      if(hasLine||hasPoint)caption.append(sign(label,{point:hasPoint?point:undefined,line:hasLine?line:undefined}));
+    };
+    shapeKey('tested','circle.qring','circle','',zh?'已实测':'Tested');
+    shapeKey('proposal','path.qring','diamond','8 6',zh?'待验证':'Proposed test');
+    if(plot.querySelector('[data-transfer]'))caption.append(sign(zh?'多个问题在此交会':'Shared by several questions',{point:'center'}));
     if(!caption.childElementCount)caption.textContent=t.none;
     if(c.conflicts.size)caption.append(document.createTextNode(zh?'名称冲突的站点已跳过。':'Stations with conflicting names were skipped.'));
-    paintGraph(c,q,ev,t);renderResult(c,q,ev,step,t);
+    renderResult(c,q,ev,step,t);
   }
   function onAddress(){
     readLocation();
@@ -2802,12 +2913,22 @@ const ahaQuestions = (() => {
     const legend=byId('overview-key');legend.replaceChildren();
     function key(cls,copy){const k=element('span','overview-legend '+cls);k.append(element('i'),document.createTextNode(copy));return k;}
     if(atlas.edges.some(e=>['build','inspire'].includes(e.kind)))legend.append(key('method',words.lineage));
+    const forkLanes=new Set(atlas.levels.flat().filter(n=>forks.has(n.id)).map(n=>n.lane));
+    for(const id of forkLanes){
+      const lane=paper.lanes.get(id), entry=key('fork',lane.label);
+      entry.style.setProperty('--route',lane.color);legend.append(entry);
+    }
     if(atlas.edges.some(e=>['context','compare','parallel'].includes(e.kind)))legend.append(key('cite',words.background+' / '+words.comparison));
     if(atlas.question&&atlas.track.length){
       const a=instantLink('',atlas.track[0].values,'overview-question');a.append(key('question',words.common),element('span','',atlas.question.label));legend.append(a);
     }
-    if(paper.reading.some(e=>e.routes.some(r=>r.status==='proposal'))||atlas.track.some(st=>st.s.status==='proposal'))
-      legend.append(key('proposed',words.aside));
+    const hasPaper=atlas.levels.some(group=>group.some(n=>n.status!=='seed'&&n.status!=='proposal'&&n.status!=='unlinked'));
+    if(hasPaper)legend.append(ahaPaper.signKey(lang()==='zh'?'论文站':'Paper',{point:'circle',ink:'var(--rail)'}));
+    if(atlas.levels.some(group=>group.some(n=>n.status==='seed')))
+      legend.append(ahaPaper.signKey(lang()==='zh'?'本篇论文':'Seed paper',{point:'center',ink:'var(--rail)'}));
+    const proposalStop=atlas.levels.some(group=>group.some(n=>n.status==='proposal'))||paper.reading.some(e=>e.routes.some(r=>r.status==='proposal'));
+    const proposalWire=atlas.edges.some(e=>e.status==='proposal')||paper.reading.some(e=>e.routes.some(r=>r.status==='proposal'));
+    if(proposalStop||proposalWire)legend.append(ahaPaper.signKey(lang()==='zh'?'待验证':'Proposed',{point:proposalStop?'diamond':undefined,line:proposalWire?'8 6':undefined,ink:'var(--cross)'}));
     overviewEras(paper);
     const more=byId('overview-omitted');more.replaceChildren();
     if(atlas.skippedPapers>0){

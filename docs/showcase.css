@@ -57,7 +57,7 @@ svg { display: block; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(320px, .84fr); align-items: center; gap: clamp(32px, 4.8vw, 70px); padding-block: clamp(36px, 5.5vw, 72px) clamp(36px, 5vw, 66px); }
 h1, h2, h3, p, figure { margin: 0; }
-.opening-quote { margin:0 0 clamp(18px,2.8vw,30px); padding-inline-start:13px; border-inline-start:2px solid var(--orange); }
+.opening-quote { margin:clamp(14px,1.8vw,20px) 0 0; padding-inline-start:13px; border-inline-start:2px solid var(--orange); }
 .opening-quote blockquote { margin:0; color:var(--text); font:italic clamp(17px,1.8vw,22px)/1.35 Georgia,serif; }
 .opening-quote figcaption { margin-top:4px; font-size:13px; color:var(--muted); }
 .opening-quote a { text-decoration:underline; text-underline-offset:.18em; }
