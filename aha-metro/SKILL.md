@@ -7,7 +7,9 @@ description: Trace a paper through specific methods, shared research questions, 
 
 [中文完整指南](references/workflow.zh.md) · [Open the example and reusable map](assets/lineage-map.html)
 
-A paper link, identifier, or PDF is enough. Return one interactive HTML file per paper. Open with an overview of the incoming lines, the paper where they meet, and the branches that follow. Name the technical lines and their key stations. Give each station a way into the evidence. An incoming station link marks its stop on the overview. A link to an open detail restores that detail. Keep the full technical map at `?view=history`. Use the requested language. A bilingual map opens in English and links to Chinese. Both versions use the same evidence.
+A paper link, identifier, or PDF is enough. Return one interactive HTML file per paper. Opening the file directly shows the same full map as `?view=atlas`. It shows all documented question lines together. If the paper has only method evidence, it opens on the method map. Place the ideas, questions, and dates on the map itself. Use the same navigation in every view. Show Questions, Methods, Next steps, and the reading guide when the paper supports them. Keep the layout control beside the map. A layout change keeps the current station or guide question. The reader can open a stop to read its source or switch to the methods at `?view=history`. Use the requested language. A bilingual map opens in English and links to Chinese. Both versions use the same evidence.
+
+For the first data file, copy the [two-station example](examples/first-map.json). It shows every key for one documented connection. The [map format](references/map-format.md) explains how to add the question and the dated branches.
 
 ## Read one junction in two ways
 
@@ -15,7 +17,7 @@ On the subfield map, trace an operation between papers. On the question map, fol
 
 Design the overview for someone who has not read the paper. Show the shape of the whole route in a single view, including on a phone. Use short labels for the junction and the branches. Draw a connection only when its evidence supports the relation. Give proposals a distinct mark. Let the reader choose any visible stop or follow the route in order. Open one note at a time, with its source one tap away. Provide a way back to the overview from every stop.
 
-For a new map, fill the `reading` entries from the paper and the survey. Place each era on the ride at its date. If they fall in the same calendar year, show the survey date once. At each date, explain which change in the field made an experiment possible. Pair it with one current line of work and one idea from 20 to 30 calendar years earlier when the sources support them. Name the operation someone can borrow and a concrete test. Use `proposal` for a comparison that you suggest. Use `documented` when the paper supports the link, and point to its passage.
+For a research map, fill `reading` with dated evidence from the paper and the survey. Record missing evidence in `survey.gaps`. Place each era on the ride at its date. If they fall in the same calendar year, show the survey date once. At each date, explain which change in the field made an experiment possible. Pair it with one current line of work and one idea from 20 to 30 calendar years earlier when the sources support them. Name the operation someone can borrow and a concrete test. Use `proposal` for a comparison that you suggest. Use `documented` when the paper supports the link, and point to its passage.
 
 This design draws on a Feynman-inspired reading habit. Keep a small set of questions in mind. When a method appears, explain in everyday words how it can help with one of them. If the explanation depends on a missing step, show that gap.
 
@@ -77,7 +79,7 @@ Identify the design choice the authors still had to make. Remove a proposed enab
 
 Write the research into a local JSON file using the [map format](references/map-format.md). With Python 3 available, run `python3 <skill-folder>/scripts/render_map.py map.json my-paper.html`. The [renderer](scripts/render_map.py) inserts the data into the bundled [offline map](assets/lineage-map.html). It needs no extra packages. In an HTML artifact tool, copy the map and replace its data block directly. Give the reader the finished HTML. Preserve existing IDs when extending a map.
 
-Open a clean link on the overview. An incoming station link marks the selected stop on that map. One click opens its note. Keep a direct link to an open note. Locate each era on the overview and reveal its context when the reader visits it. Keep the selected station when the reader changes language or uses the browser’s Back button.
+Hand over the HTML itself. A fresh reader sees the full map on the first open, including offline. The optional stop-by-stop overview lives at `?overview=1`. An incoming station link marks the selected stop there. One click opens its note. Locate each era on the route and reveal its context at its stop. Keep the selected station when the reader changes language or uses the browser’s Back button.
 
 Use names for the technical choices on each route. Show time from left to right on computers and from top to bottom on phones. Let readers switch direction without losing their place. Keep the direction in shared links. Let readers operate the map with touch or a keyboard. Keep a path from a station card to its connections for readers who cannot tap a thin line. If the user requests another format, keep the same evidence and adapt the presentation.
 

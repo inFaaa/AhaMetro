@@ -14,7 +14,7 @@
 
 换乘只连在有实测、作者说明或有据推测的站点上。“未见直接联系”留作该问题的判断。地图站名用论文简称或短技术名，完整名称与解释留在卡片里。
 
-Use a short method name on the map. Keep the full name in the detail card. Link annual themes and forward branches to steps with evidence of a connection.
+图上用短方法名，详情卡保留全名。把年度主题和未来分支连到能查实这项联系的步骤上。
 
 ## 做成交互
 

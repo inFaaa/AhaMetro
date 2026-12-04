@@ -4,18 +4,26 @@
 
 [Open a working map](../assets/lineage-map.html?lang=en)
 
-Copy the HTML into the reader’s project. Replace the JSON inside `<script type="application/json" id="map-data">`. The same data drives both layouts, the source cards, and the guided tour. Use a JSON serializer. Escape literal `<` inside JSON strings as `\u003c` when embedding the data in HTML.
+Save the research as JSON. Run `python3 <skill-folder>/scripts/render_map.py map.json my-paper.html` and give the reader the HTML. It opens the full atlas directly. For a tool that only edits HTML, copy the template, replace the JSON inside `<script type="application/json" id="map-data">`, and escape literal `<` as `\u003c`. The same data drives the maps, source cards, and guided tour.
+
+## Start with one connection
+
+From the extracted `aha-metro` folder, run `python3 scripts/render_map.py examples/first-map.json ../first-map.html`. Open the output and select the line from ResNet to Transformer. Open the source for the addition around each sublayer. Copy the [complete JSON example](../examples/first-map.json) and replace its data with your evidence.
+
+The small example tests the format. A research map also explains the question, the era, and a possible next step. Add `story`, `problems`, `reading`, and `future` where sources support them. Record missing evidence in `survey.gaps`.
+
+The [complete Transformer example](../examples/transformer.json) connects a research question to a historical trend and a later paper. From the skill directory, run `python3 scripts/render_map.py examples/transformer.json ../transformer.html`.
 
 ## Fields
 
 | Key | Contents |
 | --- | --- |
 | `title`, `question`, `seed` | Short title, one reader question, entry station ID |
-| `lanes[]` | A stable ID and a technical subfield, such as sparse document attention |
+| `lanes[]` | `id, label`. Use a technical subfield such as sparse document attention for the label |
 | `nodes[]` | `id, label, year, lane, title, authors, change, sources`; add `choice` for the paper’s own decision |
 | `edges[]` | `id, from, to, kind, label, why, sources`; use `delta` for the short operation on the line |
-| `sources[]` | `id, title, where, url` |
-| `story[]` | `key, title, body, voice, asOf, target, sources` |
+| `sources[]` | `id, title, where, url`. Add the public `date` for a source used on a dated route |
+| `story[]` | `key, title, body, voice, asOf, target, sources`. Use a station or edge ID such as `"carry-input"` for `target` |
 | `survey` | Optional: `scope, queries[], gaps[]` |
 | `outlook` | Optional: `field, era, alternative, bet, test, sources[]` |
 | `reading` | Optional opening context at first publication and at the survey date |
@@ -55,7 +63,7 @@ Each direction has `title`, `body`, `work`, `status`, and a nonempty `sources` l
 
 Date each source by the cited version. A partial date counts only if its entire possible range falls within the relevant interval. Omit an unsupported direction. Both languages share dates, directions, status, partner IDs, and evidence IDs.
 
-The opening overview uses the same stations, relations, and dates as the detailed views. Include the early methods, the paper’s design choice, and later work when sources support those connections. A question can connect different answers without a claim that one author adopted the other method. Keep the question route distinct from a documented line of descent. Mark a proposed connection at the date of the suggestion.
+The full atlas and the optional stop-by-stop overview (`?overview=1`) use the same evidence. Include the early methods, the paper’s design choice, and later work when sources support those connections. A question can connect different answers without a claim that one author adopted the other method. Keep the question route distinct from a documented line of descent. Mark a proposed connection at the date of the suggestion.
 
 ## The forward map
 
@@ -88,13 +96,17 @@ Use `publication`, `today`, or the exact observation date as the snapshot ID. Th
 
 ## Questions and annual keywords
 
+Include each year once in `climate.years`. End this list at the year of first publication. Put later evidence in `reading.eras` or `future.snapshots`.
+
 Use `climate: {published, years: [{year, trends}]}`. Use a distinct ID for each trend across years. Each trend needs `id, label, signals, relation, note, paperSources`. Both reference lists contain source IDs. Date every cited source with `sources[].date`. Include a signal from the listed year. A documented link also needs the seed paper’s own dated passage. Use `documented`, `plausible`, or `none`. The annual view opens at `#climate`.
 
 A future branch can include `trend: {id, label, status, mechanism, sources, historyIds}`. Use `observed` for a documented later result. Use `proposal` for an open direction. Link relevant historical keywords through `historyIds`. A related, older paper can be the starred partner in either case.
 
+An observed result needs a source dated after first publication and on or before the snapshot date. Use `proposal` for a possible direction on the publication date.
+
 Use `problems.items[]: {id, label, origin, sources, steps}`. Add `short` for a compact line name in the legend. For each step supply `id, date, keyword, status, operation, result, remaining, sources`. Use `tested`, `proposal`, or `unlinked`. Write one short statement per field. For a proposed result, name the test. Sources for each step must already be public on its observation date. Give each question independent evidence.
 
-Across questions, use the same step ID and date for the same method at the same event. The map draws a transfer at that point. Give different operations distinct IDs. Select a question with `?question=ID`. Select a method with `?question=ID&change=YYYY-MM-DD~STEP&by=method`. Open `?view=history` for the historical map. The map supports single-language and bilingual data.
+For a shared station, use the same `id`, `date`, and `keyword` on each question line. Describe each line’s own finding in `result` and `remaining`. Give different operations distinct IDs. Select a question with `?question=ID`. Select a method with `?question=ID&change=YYYY-MM-DD~STEP&by=method`. Open `?view=history` for the historical map. The map supports single-language and bilingual data.
 
 Use `problems.transfers[]` to link a question station with an annual term or a future branch. Supply `{step: "YYYY-MM-DD~STEP", historyIds: ["TREND"], routes: [{snapshot: "DATE", branch: "BRANCH"}]}`. Use IDs from the same paper. The annual term then links back to the question map. Labels and dates stay visible at each transfer.
 

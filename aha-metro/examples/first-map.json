@@ -1,0 +1,36 @@
+{
+  "lang": "en",
+  "title": "Where did the Transformer's plus sign come from?",
+  "question": "What does a Transformer sublayer keep from its input?",
+  "seed": "transformer",
+  "lanes": [
+    {"id": "shortcut", "label": "Identity shortcuts"}
+  ],
+  "nodes": [
+    {
+      "id": "resnet", "label": "ResNet", "year": 2015, "lane": "shortcut",
+      "title": "Deep Residual Learning for Image Recognition", "authors": "Kaiming He et al.",
+      "change": "A block adds its input to a learned change when the dimensions match.",
+      "sources": ["resnet-eq1"]
+    },
+    {
+      "id": "transformer", "label": "Transformer", "year": 2017, "lane": "shortcut",
+      "title": "Attention Is All You Need", "authors": "Ashish Vaswani et al.",
+      "change": "Each encoder and decoder sublayer adds its input back.",
+      "choice": "Apply layer normalization after the addition.",
+      "sources": ["transformer-sublayers"]
+    }
+  ],
+  "edges": [{
+    "id": "carry-input", "from": "resnet", "to": "transformer", "kind": "build",
+    "label": "Add the input around each sublayer", "delta": "+ input",
+    "why": "The Transformer applies the shortcut to its sublayers. Section 3.1 of version 7 cites He et al. for this operation.",
+    "sources": ["transformer-sublayers", "resnet-eq1"]
+  }],
+  "sources": [
+    {"id": "resnet-eq1", "title": "Deep Residual Learning for Image Recognition",
+     "where": "Version 1, section 3.2, equation 1, PDF page 3", "url": "https://arxiv.org/pdf/1512.03385v1#page=3"},
+    {"id": "transformer-sublayers", "title": "Attention Is All You Need",
+     "where": "Version 7, section 3.1, PDF page 3", "url": "https://arxiv.org/pdf/1706.03762v7#page=3"}
+  ]
+}

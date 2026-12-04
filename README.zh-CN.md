@@ -12,12 +12,12 @@
 
 | 论文 | 从这里上车 |
 | --- | --- |
-| Transformer | [从注意力和残差捷径两条支线出发](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh) |
-| ResNet | [走一遍残差块是怎么设计出来的](https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=zh) |
+| Transformer | [打开 Transformer 全图](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&view=atlas) |
+| ResNet | [打开 ResNet 全图](https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=zh&view=atlas) |
 
 在每一站，都能翻到相关的那段原文。我受费曼学习法启发，喜欢带着几道老问题看新方法。比如 Longformer，一次设计同时回应了「长文开头的线索能传多远」和「显存能不能装下整篇文章」。[在这一站换乘](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&question=long-clue&change=2020-04-10~longformer&by=method)
 
-打开先看整张线路图。看清几条支线怎样汇合、在哪里分开，再选一站，看这一步改了什么。再往前走，就到论文发表那年和这次调研的时点。同年的论文只显示一次。每个时点可以展开一项同期进展，也可以翻回二三十年前，找一个值得重试的老办法。点进[显存问题](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&question=memory&change=2026-12-04~cuda&by=method)，就能看 1999 年的矩阵算法能给今天写内核的 Agent 出一道什么题。
+直接打开 HTML 就是全图，离线也能读。沿一条问题线看几篇论文，也可以切到「方法谱系」追一项技术。选站就能翻到相关原文。「逐站读」把你带回发表那年，再看今天能试什么。比如沿[显存问题](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&question=memory&change=2026-12-04~cuda&by=method)往前走，可以看今天写内核的 Agent 能向一个 1999 年的算法借哪一步。
 
 ## 给自己的论文画图
 
