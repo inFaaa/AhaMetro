@@ -141,6 +141,68 @@
   .survey p, .survey li { font-size: 14px; }
   .survey ul { margin: 3px 0; padding-inline-start: 20px; }
   .notice { padding: 8px 0; color: var(--muted); font-size: 13px; }
+  .map-switch, .snapshot-switch { display: flex; flex-wrap: wrap; gap: 3px 8px; }
+  .map-switch { border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  .map-switch button, .snapshot-switch button { min-height: 37px; padding: 4px 9px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-size: 14px; }
+  .map-switch button[aria-pressed="true"], .snapshot-switch button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); font-weight: 680; }
+  .snapshot-switch { margin: 5px 0 9px; }
+  .snapshot-switch button { font-size: 13px; color: var(--muted); }
+  .atlas-future #guide { display: none; }
+  .future-window { overflow: auto; max-height: min(65vh, 650px); overscroll-behavior: contain; scrollbar-width: thin; }
+  .future-board { position: relative; display: grid; align-items: center; padding: 20px 14px; gap: 34px; }
+  .future-board[data-layout="horizontal"] { grid-template-columns: minmax(132px,.6fr) minmax(360px,2.4fr); min-width: 558px; }
+  .future-board[data-layout="horizontal"] .future-row { grid-template-columns: minmax(98px,1fr) minmax(80px,.65fr) minmax(120px,1.15fr); }
+  .future-board[data-layout="vertical"] { grid-template-columns: minmax(0,1fr); gap: 14px; padding-inline-start: 28px; }
+  .future-board[data-layout="vertical"] .future-rows { padding-inline-start: 16px; }
+  .future-board[data-layout="vertical"] .future-row { grid-template-columns: minmax(0,1fr); gap: 9px; justify-items: start; }
+  .future-board[data-layout="vertical"] .future-bridge { margin-inline-start: 15px; }
+  .future-rails { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .future-rails path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; stroke-linejoin: round; }
+  .future-rails .future-hit { stroke: transparent; stroke-width: 22; stroke-dasharray: none; cursor: pointer; pointer-events: stroke; }
+  .future-rows, .future-row { display: grid; align-items: center; min-width: 0; }
+  .future-rows { gap: 19px; }
+  .future-row { gap: 8px; }
+  .future-node, .future-bridge { position: relative; z-index: 1; background: var(--surface); color: var(--ink); overflow-wrap: anywhere; text-align: start; }
+  .future-node { min-width: 0; width: 100%; max-width: 27em; border: 1.5px solid var(--line); border-radius: 7px; padding: 6px 9px; min-height: 46px; }
+  .future-seed { border-color: var(--accent); max-width: 17em; }
+  .future-node small { display: block; color: var(--muted); font-size: 11.5px; }
+  .future-node strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; line-height: 1.3; }
+  .future-idea { border-style: dashed; }
+  .future-idea.reported { border-style: solid; }
+  .future-bridge { justify-self: center; border: 0; border-radius: 3px; padding: 5px; color: var(--accent); font-size: 12px; font-weight: 610; line-height: 1.3; min-height: 31px; }
+  .future-board[data-layout="vertical"] .future-bridge { justify-self: start; }
+  .future-row.current .future-node { border-color: var(--accent); background: var(--wash); }
+  .future-era { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; padding: 6px 12px; border-top: 1px solid var(--line); }
+  .future-era p { flex: 1 1 220px; color: var(--muted); font-size: 13px; }
+  .future-era .text-button { min-height: 31px; }
+  .future-copy section { margin: 10px 0; }
+  .future-copy section > p { font-size: 14px; }
+  .future-copy .references { margin: 5px 0 10px; }
+  .future-action { position: relative; display: grid; justify-items: center; align-items: center; min-width: 0; }
+  .future-board[data-layout="vertical"] .future-action { margin-inline-start: 14px; justify-items: start; }
+  .future-trend { position: relative; z-index: 1; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--accent); padding: 3px 6px; font-size: 12px; font-weight: 660; text-align: start; overflow-wrap: anywhere; }
+  .climate { margin: 4px 0 8px; border-bottom: 1px solid var(--line); }
+  .climate-toggle { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 1px; border: 0; background: transparent; color: var(--accent); font-weight: 650; font-size: 14px; }
+  .climate-toggle::before { content: '▸'; font-size: 11px; }
+  .climate-toggle[aria-expanded="true"]::before { content: '▾'; }
+  .climate-body { padding: 2px 0 13px; }
+  .climate-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 14px; margin: 5px 0; }
+  .climate-tools select { max-width: 100%; color: var(--ink); background: var(--surface); font: inherit; }
+  .climate-year h3 { margin: 10px 0 3px; font-size: 15px; }
+  .climate-item { display: grid; grid-template-columns: minmax(115px, .6fr) minmax(0,1.7fr) minmax(90px,.55fr); gap: 3px 9px; align-items: center; width: 100%; min-height: 40px; border: 0; border-top: 1px solid var(--guide); padding: 5px; text-align: start; color: var(--ink); background: transparent; font-size: 13px; overflow-wrap: anywhere; }
+  .climate-item[aria-expanded="true"] { background: var(--wash); }
+  .climate-item .climate-status { color: var(--muted); font-size: 12px; }
+  .climate-item .climate-fact { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .climate-detail { padding: 8px 12px 12px; border-inline-start: 3px solid var(--accent); background: var(--surface); overflow-wrap: anywhere; }
+  .climate-detail h4,.climate-detail h3 { margin: 4px 0; font-size: 14px; }
+  .climate-detail p { font-size: 13px; }
+  .climate-detail .references { margin: 8px 0; }
+  .climate-detail .references h3 { color: var(--muted); font-size: 12px; }
+  .climate-route { display: block; }
+  @media (max-width: 600px) {
+    .climate-item { grid-template-columns: minmax(0,1fr) auto; }
+    .climate-item .climate-fact { grid-row: 2; grid-column: 1 / -1; }
+  }
   @media (max-width: 760px) {
     .shell { padding: 10px 12px 30px; }
     .shell.with-sheet { padding-bottom: 50vh; }
@@ -172,6 +234,47 @@
     .chart .select-ring, .chart .edge-glow { stroke: Highlight; }
   }
 </style>
+<style id="question-style">
+#application.question-active > #history-pane,#application.question-active > #future-pane{display:none!important}
+#atlas.qfocus .intro #guide,#atlas.qfocus .intro #question{display:none}
+#atlas.qfocus .intro{display:block}
+.qroom{margin-top:12px;color:var(--ink)}
+.qroom [hidden]{display:none!important}
+.qcontrols{display:flex;align-items:flex-end;gap:8px 18px;flex-wrap:wrap;margin-bottom:12px}
+.qcontrols label{display:grid;gap:3px;flex:1 1 14rem;min-width:0;color:var(--muted);font-size:12px}
+.qcontrols select{width:100%;max-width:100%;font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface);color:var(--ink);min-height:42px}
+.qplotwrap{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:43rem;background:var(--surface);scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain}
+.qplot{display:block;min-width:100%}
+.qline{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.qstop{cursor:pointer}
+.qstop:focus-visible{outline:0}
+.qstop:focus-visible .qring{stroke:var(--focus);stroke-width:4}
+.qaxis,.qlane{font-family:inherit;font-size:11px;fill:var(--muted)}
+.qaxis{font-variant-numeric:tabular-nums}
+.qname{font-family:inherit;font-size:13px;font-weight:680;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.qleg{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin:.4rem 0 .8rem;color:var(--muted);font-size:12px}
+.qread{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.qsummary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.qsummary strong{font-size:17px;color:var(--ink)}
+.qstatus{font-size:12px;color:var(--accent);font-weight:650}
+.qstatus[data-status="proposal"]{color:var(--r1)}
+.qstatus[data-status="unlinked"]{color:var(--muted)}
+.qjourney{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.qjourney div{position:relative;padding:10px 8px 0 0;border-top:2px solid var(--guide);color:var(--ink);font-size:14px;line-height:1.55}
+.qjourney div:before{content:"";position:absolute;left:0;top:-5px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.qjourney small{display:block;font-size:12px;color:var(--muted)}
+.qsources{margin-top:11px;font-size:13px;color:var(--muted)}
+.qsources summary{cursor:pointer;width:fit-content;min-height:28px}
+.qsources a{display:block;width:fit-content;margin:.35rem 0;overflow-wrap:anywhere}
+.qcross{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.qcross button{font-size:13px;border:1px solid var(--line);background:var(--soft);padding:5px 8px;border-radius:7px;color:var(--ink)}
+.qcross a{font-size:13px;padding:4px 5px}
+.qkeys{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;margin:0 0 9px}
+.qkey{display:inline-flex;align-items:center;gap:5px;padding:4px 1px;background:transparent;border:0;color:var(--muted);font-size:12px}
+.qkey:before{content:"";width:15px;height:3px;border-radius:2px;background:var(--track)}
+.qkey[aria-pressed="true"]{font-weight:700;color:var(--ink)}
+@media(max-width:600px){.qcontrols{gap:7px}.qcontrols label{flex-basis:100%}.qjourney{grid-template-columns:1fr;gap:0}.qjourney div{padding:2px 0 6px 12px;border-top:0;border-left:2px solid var(--guide)}.qjourney div:before{left:-4.5px;top:7px}.qplotwrap{max-height:23rem}.qleg{font-size:11px}.qread{padding:10px 12px}}
+</style>
 </head>
 <body>
 <main class="shell" id="atlas">
@@ -188,12 +291,21 @@
   <noscript>请启用 JavaScript 查看交互图。 Enable JavaScript to open the interactive map.</noscript>
   <p id="notice" class="notice" role="status" hidden></p>
   <div id="application" hidden>
+    <div id="map-switch" class="map-switch" role="group" hidden><button type="button" id="history-toggle" aria-controls="history-pane"></button><button type="button" id="future-toggle" aria-controls="future-pane"></button></div>
+    <div id="history-pane">
+    <section id="climate-panel" class="climate" hidden>
+      <button type="button" id="climate-toggle" class="climate-toggle" aria-controls="climate-body" aria-expanded="false"></button>
+      <div id="climate-body" class="climate-body" hidden>
+        <div class="climate-tools"><div id="climate-periods" class="directions" role="group"><button type="button" data-period="6"></button><button type="button" data-period="12"></button><button type="button" data-period="year"></button></div><select id="climate-year"></select></div>
+        <p class="meta" id="climate-caption"></p><div id="climate-results"></div>
+      </div>
+    </section>
     <div class="filters" id="filters" role="group"></div>
     <div class="layout">
       <section class="map" id="map">
         <div class="mapbar">
           <button type="button" class="seed-control" id="seed-control"><span id="seed-label"></span><b id="seed-name"></b></button>
-          <div class="directions" id="directions" role="group"><button type="button" id="layout-horizontal" data-layout-choice="horizontal" aria-controls="chart"></button><button type="button" id="layout-vertical" data-layout-choice="vertical" aria-controls="chart"></button></div>
+          <div id="history-direction-slot"><div class="directions" id="directions" role="group"><button type="button" id="layout-horizontal" data-layout-choice="horizontal" aria-controls="chart"></button><button type="button" id="layout-vertical" data-layout-choice="vertical" aria-controls="chart"></button></div></div>
           <span class="axis-note" id="axis-note"></span>
         </div>
         <div id="operation-fallback" class="operation-fallback" hidden></div>
@@ -208,626 +320,28 @@
     </div>
     <details class="survey" id="outlook" hidden><summary id="outlook-label"></summary><div id="outlook-copy"></div></details>
     <details class="survey" id="survey" hidden><summary id="survey-label"></summary><div id="survey-copy"></div></details>
+    </div>
+    <section id="future-pane" hidden>
+      <div id="snapshot-switch" class="snapshot-switch" role="group"></div>
+      <div class="layout">
+        <section class="map" id="future-map">
+          <div class="mapbar"><span class="axis-note" id="future-legend"></span><div id="future-direction-slot"></div></div>
+          <div class="future-window" id="future-window" role="region"><div class="future-board" id="future-board"></div></div>
+          <div class="future-era"><p id="future-era"></p><button id="era-button" type="button" class="text-button"></button></div>
+        </section>
+        <aside class="dock" id="future-dock" aria-labelledby="future-title">
+          <div class="panel-top"><span class="eyebrow" id="future-kicker"></span><button type="button" class="close" id="future-close"><span aria-hidden="true">×</span></button></div>
+          <div class="panel-body"><h2 id="future-title" tabindex="-1"></h2><div class="future-copy" id="future-copy"></div></div>
+        </aside>
+      </div>
+    </section>
   </div>
 </main>
 
 <!-- Replace this block with one map, or {"zh": mapInChinese, "en": mapInEnglish}.
      Keep node/edge IDs and story order stable across languages. Encode < as \u003c in JSON strings. -->
 <script id="map-data" type="application/json">
-{
- "zh": {
-  "title": "ResNet 的方法地铁图",
-  "question": "多加几层，为什么连训练集都学得更差？",
-  "seed": "resnet",
-  "lanes": [
-   {
-    "id": "depth",
-    "label": "加深卷积网"
-   },
-   {
-    "id": "path",
-    "label": "让信息跨层"
-   },
-   {
-    "id": "opt",
-    "label": "训练条件"
-   }
-  ],
-  "nodes": [
-   {
-    "id": "lstm",
-    "label": "LSTM",
-    "year": 1997,
-    "lane": "path",
-    "title": "Long Short-Term Memory",
-    "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
-    "change": "输入门和输出门控制记忆读写，让信息能在时间上保留。",
-    "sources": [
-     "l-gate"
-    ]
-   },
-   {
-    "id": "vgg",
-    "label": "VGG",
-    "year": 2014,
-    "lane": "depth",
-    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
-    "authors": "Karen Simonyan & Andrew Zisserman",
-    "change": "连续堆叠小卷积核，系统比较不同深度的图像分类网络。",
-    "sources": [
-     "v-depth"
-    ]
-   },
-   {
-    "id": "bn",
-    "label": "批归一化",
-    "year": 2015,
-    "lane": "opt",
-    "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
-    "authors": "Sergey Ioffe & Christian Szegedy",
-    "change": "按小批数据归一化中间激活，让网络在训练时更容易使用较大学习率。",
-    "sources": [
-     "bn-paper"
-    ]
-   },
-   {
-    "id": "highway",
-    "label": "Highway Networks",
-    "year": 2015,
-    "lane": "path",
-    "title": "Highway Networks",
-    "authors": "Rupesh Kumar Srivastava, Klaus Greff & Jürgen Schmidhuber",
-    "change": "一个随输入变化的门调节哪些值直接通过、哪些值经过变换。",
-    "sources": [
-     "h-gate"
-    ]
-   },
-   {
-    "id": "resnet",
-    "label": "ResNet",
-    "year": 2015,
-    "lane": "depth",
-    "title": "Deep Residual Learning for Image Recognition",
-    "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun",
-    "change": "维度相同时，把输入直接加回支路的输出。即使支路学到零，输入也能传到下一块。",
-    "sources": [
-     "r-block",
-     "r-train"
-    ],
-    "choice": "保留输入 x，让支路学目标映射与 x 的差，再相加。匹配维度时，捷径无需训练参数。"
-   },
-   {
-    "id": "preact",
-    "label": "预激活残差块",
-    "year": 2016,
-    "lane": "path",
-    "title": "Identity Mappings in Deep Residual Networks",
-    "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun",
-    "change": "把激活和归一化移到权重层之前，给加法之后留出直接传递的路径。",
-    "sources": [
-     "i-ablate"
-    ]
-   }
-  ],
-  "edges": [
-   {
-    "id": "lstm-highway",
-    "from": "lstm",
-    "to": "highway",
-    "kind": "inspire",
-    "label": "把时间上的门控移到深度方向",
-    "why": "Highway 作者明确说受到 LSTM 启发，提出在前馈网络的层之间控制信息通行。",
-    "sources": [
-     "h-gate"
-    ],
-    "delta": "换到层间"
-   },
-   {
-    "id": "vgg-resnet",
-    "from": "vgg",
-    "to": "resnet",
-    "kind": "inspire",
-    "label": "沿用堆小卷积的思路搭普通基线",
-    "why": "ResNet 的普通网络沿着 VGG 的设计思路搭建。作者随后给它加上捷径，以比较两种训练结果。",
-    "sources": [
-     "r-vgg",
-     "v-depth"
-    ],
-    "delta": "沿用小卷积"
-   },
-   {
-    "id": "bn-resnet",
-    "from": "bn",
-    "to": "resnet",
-    "kind": "build",
-    "label": "在卷积后加入批归一化",
-    "why": "ResNet 的实现用批归一化训练网络。普通网络与残差网络的比较保留了这项训练条件。",
-    "sources": [
-     "r-bn",
-     "bn-paper"
-    ],
-    "delta": "＋归一化"
-   },
-   {
-    "id": "highway-resnet",
-    "from": "highway",
-    "to": "resnet",
-    "kind": "context",
-    "label": "同是跨层传递，门控方式不同",
-    "why": "ResNet 将 Highway 列为同期相关工作。Highway 学门值，ResNet 的等维恒等捷径直接相加。",
-    "sources": [
-     "r-context",
-     "h-gate"
-    ],
-    "delta": "同期对照"
-   },
-   {
-    "id": "resnet-preact",
-    "from": "resnet",
-    "to": "preact",
-    "kind": "build",
-    "label": "把激活移到权重层之前",
-    "why": "后作在同一类残差块中移动激活位置，通过对照实验检验直接通路。",
-    "sources": [
-     "i-ablate"
-    ],
-    "delta": "移激活位置"
-   }
-  ],
-  "sources": [
-   {
-    "id": "l-gate",
-    "title": "Long Short-Term Memory",
-    "where": "§4.1，PDF 第 9 页",
-    "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"
-   },
-   {
-    "id": "v-depth",
-    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
-    "where": "§2.1，PDF 第 2 页",
-    "url": "https://arxiv.org/pdf/1409.1556#page=2"
-   },
-   {
-    "id": "bn-paper",
-    "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
-    "where": "摘要，PDF 第 1 页",
-    "url": "https://proceedings.mlr.press/v37/ioffe15.pdf#page=1"
-   },
-   {
-    "id": "h-gate",
-    "title": "Highway Networks",
-    "where": "摘要，PDF 第 1 页",
-    "url": "https://arxiv.org/pdf/1505.00387#page=1"
-   },
-   {
-    "id": "r-train",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "首版图 1，PDF 第 1 页",
-    "url": "https://arxiv.org/pdf/1512.03385v1#page=1"
-   },
-   {
-    "id": "r-block",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "图 2，PDF 第 2 页",
-    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"
-   },
-   {
-    "id": "r-choice",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "首版 §3.1–3.2，PDF 第 3 页",
-    "url": "https://arxiv.org/pdf/1512.03385v1#page=3"
-   },
-   {
-    "id": "r-context",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "§2，PDF 第 2 页",
-    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"
-   },
-   {
-    "id": "r-vgg",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "§3.3，PDF 第 3 页",
-    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=3"
-   },
-   {
-    "id": "r-bn",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "§3.4，PDF 第 4 页",
-    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=4"
-   },
-   {
-    "id": "r-then",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "首版 §4.2，PDF 第 8 页",
-    "url": "https://arxiv.org/pdf/1512.03385v1#page=8"
-   },
-   {
-    "id": "i-ablate",
-    "title": "Identity Mappings in Deep Residual Networks",
-    "where": "表 2、图 4，PDF 第 8 页",
-    "url": "https://arxiv.org/pdf/1603.05027#page=8"
-   }
-  ],
-  "story": [
-   {
-    "key": "origins",
-    "title": "先搭一张没有捷径的深网",
-    "body": "VGG 说明小卷积可以堆深。ResNet 先按这个思路搭普通网络，才有了可以加上捷径的对照。",
-    "voice": "作者明确引用",
-    "asOf": "2014 → 2015",
-    "target": "vgg-resnet",
-    "sources": [
-     "r-vgg",
-     "v-depth"
-    ]
-   },
-   {
-    "key": "idea",
-    "title": "让新增的层容易学会“原样传过”",
-    "body": "图 1 里，56 层普通网络的训练误差比 20 层高。作者问：如果额外的层只需学一个零修正，恒等映射会不会更容易？",
-    "voice": "作者的动机",
-    "asOf": "2015",
-    "target": "resnet",
-    "sources": [
-     "r-train",
-     "r-choice"
-    ]
-   },
-   {
-    "key": "timing",
-    "title": "深网已经训练得动，退化才看得清",
-    "body": "小卷积、合适的初始化和归一化让几十层普通网能收敛。加深仍让训练误差升高，作者于是能单独检验捷径带来的变化。",
-    "voice": "依据实验设置重建",
-    "asOf": "2015",
-    "target": "bn-resnet",
-    "sources": [
-     "r-train",
-     "r-bn",
-     "v-depth"
-    ]
-   },
-   {
-    "key": "horizon",
-    "title": "当时可试：深到能拟合以后呢？",
-    "body": "首版中，1202 层网络能拟合训练集，测试误差高于 110 层。下一步可固定模型和数据，改变正则化，看测试差距是否缩小。",
-    "voice": "依据首版提出的实验",
-    "asOf": "2015-12-10",
-    "target": "resnet",
-    "sources": [
-     "r-then"
-    ]
-   },
-   {
-    "key": "today",
-    "title": "今天改残差块，先画清直接通路",
-    "body": "后作只改变激活的位置就得到不同结果。今天比较残差块时，可以固定深度和训练设置，单独检验加法后的操作。",
-    "voice": "后续对照与研究启发",
-    "asOf": "2026-12-04",
-    "target": "preact",
-    "sources": [
-     "i-ablate",
-     "r-choice"
-    ]
-   }
-  ],
-  "survey": {
-   "scope": "聚焦图像分类中的训练退化与跨层通路。站点按首次公开年排，ResNet 预印本为 2015 年，会议版为 2016 年。调研截至 2026-12-04。",
-   "queries": [
-    "沿 ResNet §2–3 核查 Highway、VGG 与批归一化",
-    "从 Highway 回查门控来源，再向前追预激活的对照"
-   ],
-   "gaps": [
-    "多重网格与残差编码在原文是另一组类比，可从 §2 另行展开。"
-   ]
-  }
- },
- "en": {
-  "title": "The ResNet lineage",
-  "question": "Why can adding layers make a network fit even its training data worse?",
-  "seed": "resnet",
-  "lanes": [
-   {
-    "id": "depth",
-    "label": "Deeper convolutional networks"
-   },
-   {
-    "id": "path",
-    "label": "Paths through layers"
-   },
-   {
-    "id": "opt",
-    "label": "Training conditions"
-   }
-  ],
-  "nodes": [
-   {
-    "id": "lstm",
-    "label": "LSTM",
-    "year": 1997,
-    "lane": "path",
-    "title": "Long Short-Term Memory",
-    "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
-    "change": "Input and output gates control access to a memory cell across time.",
-    "sources": [
-     "l-gate"
-    ]
-   },
-   {
-    "id": "vgg",
-    "label": "VGG",
-    "year": 2014,
-    "lane": "depth",
-    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
-    "authors": "Karen Simonyan & Andrew Zisserman",
-    "change": "Stacks small convolution filters and compares image classifiers at several depths.",
-    "sources": [
-     "v-depth"
-    ]
-   },
-   {
-    "id": "bn",
-    "label": "Batch Normalization",
-    "year": 2015,
-    "lane": "opt",
-    "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
-    "authors": "Sergey Ioffe & Christian Szegedy",
-    "change": "Normalizes activations over a mini-batch and permits higher learning rates in the reported experiments.",
-    "sources": [
-     "bn-paper"
-    ]
-   },
-   {
-    "id": "highway",
-    "label": "Highway Networks",
-    "year": 2015,
-    "lane": "path",
-    "title": "Highway Networks",
-    "authors": "Rupesh Kumar Srivastava, Klaus Greff & Jürgen Schmidhuber",
-    "change": "An input-dependent gate controls how much information passes directly across layers.",
-    "sources": [
-     "h-gate"
-    ]
-   },
-   {
-    "id": "resnet",
-    "label": "ResNet",
-    "year": 2015,
-    "lane": "depth",
-    "title": "Deep Residual Learning for Image Recognition",
-    "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun",
-    "change": "When dimensions match, the block adds its input to the branch output. A zero branch can still pass the input through the sum.",
-    "sources": [
-     "r-block",
-     "r-train"
-    ],
-    "choice": "Pass x directly through the shortcut. Train the branch to learn a correction. The shortcut needs no parameters when dimensions match."
-   },
-   {
-    "id": "preact",
-    "label": "Pre-activation ResNet",
-    "year": 2016,
-    "lane": "path",
-    "title": "Identity Mappings in Deep Residual Networks",
-    "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun",
-    "change": "Moves activation and normalization before the weight layers to leave a direct path after addition.",
-    "sources": [
-     "i-ablate"
-    ]
-   }
-  ],
-  "edges": [
-   {
-    "id": "lstm-highway",
-    "from": "lstm",
-    "to": "highway",
-    "kind": "inspire",
-    "label": "Use a gate across layers",
-    "why": "The Highway authors credit LSTM and use a gate to regulate flow across feed-forward layers.",
-    "sources": [
-     "h-gate"
-    ],
-    "delta": "Gate layers"
-   },
-   {
-    "id": "vgg-resnet",
-    "from": "vgg",
-    "to": "resnet",
-    "kind": "inspire",
-    "label": "Stack small filters for the plain baseline",
-    "why": "ResNet credits VGG for the design of its plain baseline. The authors then add shortcuts to compare training.",
-    "sources": [
-     "r-vgg",
-     "v-depth"
-    ],
-    "delta": "Keep small filters"
-   },
-   {
-    "id": "bn-resnet",
-    "from": "bn",
-    "to": "resnet",
-    "kind": "build",
-    "label": "Normalize after each convolution",
-    "why": "The authors use batch normalization after convolutions. It is part of the training setup for the plain and residual networks.",
-    "sources": [
-     "r-bn",
-     "bn-paper"
-    ],
-    "delta": "+ normalization"
-   },
-   {
-    "id": "highway-resnet",
-    "from": "highway",
-    "to": "resnet",
-    "kind": "context",
-    "label": "Compare two ways to pass a signal",
-    "why": "ResNet describes Highway as concurrent work. Highway learns a gate. ResNet uses direct addition on an identity shortcut.",
-    "sources": [
-     "r-context",
-     "h-gate"
-    ],
-    "delta": "Related work"
-   },
-   {
-    "id": "resnet-preact",
-    "from": "resnet",
-    "to": "preact",
-    "kind": "build",
-    "label": "Move activation before the weights",
-    "why": "The follow-up moves the activation and compares block designs to test the direct path.",
-    "sources": [
-     "i-ablate"
-    ],
-    "delta": "Move activation"
-   }
-  ],
-  "sources": [
-   {
-    "id": "l-gate",
-    "title": "Long Short-Term Memory",
-    "where": "§4.1, PDF p. 9",
-    "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"
-   },
-   {
-    "id": "v-depth",
-    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
-    "where": "§2.1, PDF p. 2",
-    "url": "https://arxiv.org/pdf/1409.1556#page=2"
-   },
-   {
-    "id": "bn-paper",
-    "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
-    "where": "Abstract, PDF p. 1",
-    "url": "https://proceedings.mlr.press/v37/ioffe15.pdf#page=1"
-   },
-   {
-    "id": "h-gate",
-    "title": "Highway Networks",
-    "where": "Abstract, PDF p. 1",
-    "url": "https://arxiv.org/pdf/1505.00387#page=1"
-   },
-   {
-    "id": "r-train",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "First version, Fig. 1, PDF p. 1",
-    "url": "https://arxiv.org/pdf/1512.03385v1#page=1"
-   },
-   {
-    "id": "r-block",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "Fig. 2, PDF p. 2",
-    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"
-   },
-   {
-    "id": "r-choice",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "First version, §§3.1–3.2, PDF p. 3",
-    "url": "https://arxiv.org/pdf/1512.03385v1#page=3"
-   },
-   {
-    "id": "r-context",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "§2, PDF p. 2",
-    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"
-   },
-   {
-    "id": "r-vgg",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "§3.3, PDF p. 3",
-    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=3"
-   },
-   {
-    "id": "r-bn",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "§3.4, PDF p. 4",
-    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=4"
-   },
-   {
-    "id": "r-then",
-    "title": "Deep Residual Learning for Image Recognition",
-    "where": "First version, §4.2, PDF p. 8",
-    "url": "https://arxiv.org/pdf/1512.03385v1#page=8"
-   },
-   {
-    "id": "i-ablate",
-    "title": "Identity Mappings in Deep Residual Networks",
-    "where": "Table 2 and Fig. 4, PDF p. 8",
-    "url": "https://arxiv.org/pdf/1603.05027#page=8"
-   }
-  ],
-  "story": [
-   {
-    "key": "origins",
-    "title": "Start with a deep network without shortcuts",
-    "body": "VGG showed how to stack small filters. ResNet used that design for a plain baseline, then added shortcuts for comparison.",
-    "voice": "Credited in the paper",
-    "asOf": "2014 → 2015",
-    "target": "vgg-resnet",
-    "sources": [
-     "r-vgg",
-     "v-depth"
-    ]
-   },
-   {
-    "key": "idea",
-    "title": "Make it easy for extra layers to pass the input",
-    "body": "Figure 1 shows higher training error at 56 plain layers than at 20. The authors ask whether a zero correction makes the identity easier to learn.",
-    "voice": "Authors’ motivation",
-    "asOf": "2015",
-    "target": "resnet",
-    "sources": [
-     "r-train",
-     "r-choice"
-    ]
-   },
-   {
-    "key": "timing",
-    "title": "Trainable deep baselines made the failure visible",
-    "body": "Small filters, initialization, and normalization made deep plain networks trainable. Their rising training error gave the authors a way to test shortcuts.",
-    "voice": "Reconstruction from the setup",
-    "asOf": "2015",
-    "target": "bn-resnet",
-    "sources": [
-     "r-train",
-     "r-bn",
-     "v-depth"
-    ]
-   },
-   {
-    "key": "horizon",
-    "title": "A 2015 question: what happens once a deep net fits?",
-    "body": "At 1,202 layers the network fit the training set but tested worse than at 110. One next test was to vary regularization at fixed depth and data.",
-    "voice": "Proposed test from the first paper",
-    "asOf": "2015-12-10",
-    "target": "resnet",
-    "sources": [
-     "r-then"
-    ]
-   },
-   {
-    "key": "today",
-    "title": "Trace the direct path before changing a block",
-    "body": "Later experiments found that moving the activation changed the result. To compare blocks today, hold depth and training fixed and vary the operation after addition.",
-    "voice": "Later comparison and research lesson",
-    "asOf": "2026-12-04",
-    "target": "preact",
-    "sources": [
-     "i-ablate",
-     "r-choice"
-    ]
-   }
-  ],
-  "survey": {
-   "scope": "The map traces training degradation and shortcuts in image classification. Dates use first public versions. ResNet appeared in 2015 and at CVPR in 2016. Survey date: 2026-12-04.",
-   "queries": [
-    "Checked Highway, VGG, and batch normalization against ResNet §§2–3.",
-    "Traced gates through Highway and followed later pre-activation comparisons."
-   ],
-   "gaps": [
-    "ResNet §2 also discusses multigrid and residual coding as analogies. They form a separate line of inquiry."
-   ]
-  }
- }
-}
+{"zh": {"title": "ResNet 的方法地铁图", "question": "多加几层，为什么连训练集都学得更差？", "seed": "resnet", "lanes": [{"id": "depth", "label": "小卷积核堆叠"}, {"id": "path", "label": "门控信息通路"}, {"id": "opt", "label": "批归一化"}, {"id": "residual", "label": "恒等残差连接"}], "nodes": [{"id": "lstm", "label": "LSTM", "year": 1997, "lane": "path", "title": "Long Short-Term Memory", "authors": "Sepp Hochreiter & Jürgen Schmidhuber", "change": "输入门和输出门控制记忆读写，让信息能在时间上保留。", "sources": ["l-gate"]}, {"id": "vgg", "label": "VGG", "year": 2014, "lane": "depth", "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition", "authors": "Karen Simonyan & Andrew Zisserman", "change": "连续堆叠小卷积核，系统比较不同深度的图像分类网络。", "sources": ["v-depth"]}, {"id": "bn", "label": "批归一化", "year": 2015, "lane": "opt", "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift", "authors": "Sergey Ioffe & Christian Szegedy", "change": "按小批数据归一化中间激活，让网络在训练时更容易使用较大学习率。", "sources": ["bn-paper"]}, {"id": "highway", "label": "Highway Networks", "year": 2015, "lane": "path", "title": "Highway Networks", "authors": "Rupesh Kumar Srivastava, Klaus Greff & Jürgen Schmidhuber", "change": "一个随输入变化的门调节哪些值直接通过、哪些值经过变换。", "sources": ["h-gate"]}, {"id": "resnet", "label": "ResNet", "year": 2015, "lane": "residual", "title": "Deep Residual Learning for Image Recognition", "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun", "change": "维度相同时，把输入直接加回支路的输出。即使支路学到零，输入也能传到下一块。", "sources": ["r-block", "r-train"], "choice": "保留输入 x，让支路学目标映射与 x 的差，再相加。匹配维度时，捷径无需训练参数。"}, {"id": "preact", "label": "预激活残差块", "year": 2016, "lane": "residual", "title": "Identity Mappings in Deep Residual Networks", "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun", "change": "把激活和归一化移到权重层之前，给加法之后留出直接传递的路径。", "sources": ["i-ablate"]}], "edges": [{"id": "lstm-highway", "from": "lstm", "to": "highway", "kind": "inspire", "label": "把时间上的门控移到深度方向", "why": "Highway 作者明确说受到 LSTM 启发，提出在前馈网络的层之间控制信息通行。", "sources": ["h-gate"], "delta": "换到层间"}, {"id": "vgg-resnet", "from": "vgg", "to": "resnet", "kind": "inspire", "label": "沿用堆小卷积的思路搭普通基线", "why": "ResNet 的普通网络沿着 VGG 的设计思路搭建。作者随后给它加上捷径，以比较两种训练结果。", "sources": ["r-vgg", "v-depth"], "delta": "沿用小卷积"}, {"id": "bn-resnet", "from": "bn", "to": "resnet", "kind": "build", "label": "在卷积后加入批归一化", "why": "ResNet 的实现用批归一化训练网络。普通网络与残差网络的比较保留了这项训练条件。", "sources": ["r-bn", "bn-paper"], "delta": "＋归一化"}, {"id": "highway-resnet", "from": "highway", "to": "resnet", "kind": "context", "label": "同是跨层传递，门控方式不同", "why": "ResNet 将 Highway 列为同期相关工作。Highway 学门值，ResNet 的等维恒等捷径直接相加。", "sources": ["r-context", "h-gate"], "delta": "同期对照"}, {"id": "resnet-preact", "from": "resnet", "to": "preact", "kind": "build", "label": "把激活移到权重层之前", "why": "后作在同一类残差块中移动激活位置，通过对照实验检验直接通路。", "sources": ["i-ablate"], "delta": "移激活位置"}], "sources": [{"id": "l-gate", "title": "Long Short-Term Memory", "where": "§4.1，PDF 第 9 页", "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"}, {"id": "v-depth", "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition", "where": "§2.1，PDF 第 2 页", "url": "https://arxiv.org/pdf/1409.1556#page=2"}, {"id": "bn-paper", "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift", "where": "摘要，PDF 第 1 页", "url": "https://proceedings.mlr.press/v37/ioffe15.pdf#page=1"}, {"id": "h-gate", "title": "Highway Networks", "where": "摘要，PDF 第 1 页", "url": "https://arxiv.org/pdf/1505.00387#page=1"}, {"id": "r-train", "title": "Deep Residual Learning for Image Recognition", "where": "首版图 1，PDF 第 1 页", "url": "https://arxiv.org/pdf/1512.03385v1#page=1"}, {"id": "r-block", "title": "Deep Residual Learning for Image Recognition", "where": "图 2，PDF 第 2 页", "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"}, {"id": "r-choice", "title": "Deep Residual Learning for Image Recognition", "where": "首版 §3.1–3.2，PDF 第 3 页", "url": "https://arxiv.org/pdf/1512.03385v1#page=3"}, {"id": "r-context", "title": "Deep Residual Learning for Image Recognition", "where": "§2，PDF 第 2 页", "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"}, {"id": "r-vgg", "title": "Deep Residual Learning for Image Recognition", "where": "§3.3，PDF 第 3 页", "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=3"}, {"id": "r-bn", "title": "Deep Residual Learning for Image Recognition", "where": "§3.4，PDF 第 4 页", "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=4"}, {"id": "r-then", "title": "Deep Residual Learning for Image Recognition", "where": "首版 §4.2，PDF 第 8 页", "url": "https://arxiv.org/pdf/1512.03385v1#page=8"}, {"id": "i-ablate", "title": "Identity Mappings in Deep Residual Networks", "where": "表 2、图 4，PDF 第 8 页", "url": "https://arxiv.org/pdf/1603.05027#page=8"}, {"id": "ns-res-seed-add", "title": "Deep Residual Learning for Image Recognition", "date": "2015-12-10", "url": "https://arxiv.org/pdf/1512.03385v1#page=3", "where": "首版 §3.2、式 1，PDF 第 3 页。相同尺寸的块可直接加回 x。"}, {"id": "ns-res-seed-table", "title": "Deep Residual Learning for Image Recognition", "date": "2015-12-10", "url": "https://arxiv.org/pdf/1512.03385v1#page=7", "where": "首版 §4.2、表 6，PDF 第 7 页。110 层给出五次的最好值、均值与标准差，1202 层列出 7.93%。"}, {"id": "ns-res-seed-reg", "title": "Deep Residual Learning for Image Recognition", "date": "2015-12-10", "url": "https://arxiv.org/pdf/1512.03385v1#page=8", "where": "首版 §4.2、图 6 右栏及结尾，PDF 第 8 页。作者提出测试更强的正则化。"}, {"id": "ns-res-drop-units", "title": "Improving neural networks by preventing co-adaptation of feature detectors", "date": "2012-07-03", "url": "https://arxiv.org/pdf/1207.0580v1#page=1", "where": "v1 摘要和正文第 1 至 2 页。Hinton 等人针对每个训练样本随机屏蔽隐单元。"}, {"id": "ns-res-stoch-depth", "title": "Deep Networks with Stochastic Depth", "date": "2016-03-30", "url": "https://arxiv.org/pdf/1603.09382v1#page=11", "where": "v1 图 5 及相邻段落，PDF 第 11 页。作者复现的 1202 层 CIFAR-10 测试错误率，固定深度 6.72%，随机深度 4.91%。"}, {"id": "ns-res-mhc-mix", "title": "mHC: Manifold-Constrained Hyper-Connections", "date": "2025-12-31", "url": "https://arxiv.org/pdf/2512.24880v1#page=8", "where": "v1 §4.1，PDF 第 8 页。非负残差混合矩阵的各行、各列之和为 1。"}, {"id": "ns-res-mhc-gain", "title": "mHC: Manifold-Constrained Hyper-Connections", "date": "2025-12-31", "url": "https://arxiv.org/pdf/2512.24880v1#page=14", "where": "v1 §5.4、图 7 与图 8，PDF 第 14 页。270 亿参数模型，跨层组合映射的最大增益约 1.6，对应 HC 近 3000。"}, {"id": "ns-res-hc-vision", "title": "Hyper-Connections", "date": "2024-09-29", "url": "https://arxiv.org/pdf/2409.19606v1#page=16", "where": "v1 视觉实验，PDF 第 16 页、表 8。作者已在 ImageNet 的 ViT 上比较过多残差流。"}, {"id": "ns-res-agent-slots", "title": "Agentic Neural Architecture Search", "date": "2026-07-08", "url": "https://arxiv.org/pdf/2607.07984v1#page=5", "where": "首版图 2，PDF 第 5 页。Spherical 实例展示代理设计的可互换模块与架构搜索选出的组合。"}, {"id": "ns-res-agent-ctrl", "title": "Agentic Neural Architecture Search", "date": "2026-11-16", "url": "https://arxiv.org/pdf/2607.07984v2#page=7", "where": "修订版 v2，表 3 的 CIFARTile 行，PDF 第 7 页。固定 ResNet-18，复现起点 52.87%，第 2、3 阶段 21.99%，搜索上限 160 次。"}, {"id": "ns-res-agent-metric", "title": "Agentic Neural Architecture Search", "date": "2026-11-16", "url": "https://arxiv.org/pdf/2607.07984v2#page=6", "where": "v2 表 2，PDF 第 6 页。Unseen NAS 的指标是测试错误率，主表采用随机种子 42 的一次运行。"}, {"id": "ns-res-transfer-cell", "title": "Learning Transferable Architectures for Scalable Image Recognition", "date": "2017-07-21", "url": "https://arxiv.org/pdf/1707.07012v1#page=1", "where": "v1 摘要及引言，PDF 第 1 页。已把在 CIFAR-10 搜到的完整卷积单元迁移到 ImageNet。"}, {"id": "yr-res-vgg", "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition", "where": "v1，PDF 第 2 页。§2.1，连续堆叠 3×3 卷积。", "url": "https://arxiv.org/pdf/1409.1556v1#page=2", "date": "2014-09-04"}, {"id": "yr-res-inception", "title": "Going Deeper with Convolutions", "where": "v1，PDF 第 5 页。图 2，不同卷积分支并行计算并拼接。", "url": "https://arxiv.org/pdf/1409.4842v1#page=5", "date": "2014-09-17"}, {"id": "yr-res-rnn-drop", "title": "Recurrent Neural Network Regularization", "where": "v1，PDF 第 2 页。§3.2、图 2，在 LSTM 的非循环连接上使用 dropout。", "url": "https://arxiv.org/pdf/1409.2329v1#page=2", "date": "2014-09-08"}, {"id": "yr-res-spatial-drop", "title": "Efficient Object Localization Using Convolutional Networks", "where": "v1，PDF 第 3 页。§3.2 最后一段把同一个随机屏蔽值扩展到整张特征图。", "url": "https://arxiv.org/pdf/1411.4280v1#page=3", "date": "2014-11-16"}, {"id": "yr-res-rnn-enc", "title": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation", "where": "v1，PDF 第 2 页。§2.2，用循环编码器和解码器建模源、目标短语。", "url": "https://arxiv.org/pdf/1406.1078v1#page=2", "date": "2014-06-03"}, {"id": "yr-res-seq2seq", "title": "Sequence to Sequence Learning with Neural Networks", "where": "v1，PDF 第 2 页。图 1，用两个 LSTM 读入源序列并生成译文。", "url": "https://arxiv.org/pdf/1409.3215v1#page=2", "date": "2014-09-10"}, {"id": "yr-res-gan", "title": "Generative Adversarial Networks", "where": "v1，PDF 第 1 页。摘要，在生成模型和判别模型之间建立对抗训练过程。", "url": "https://arxiv.org/pdf/1406.2661v1#page=1", "date": "2014-06-10"}, {"id": "yr-res-latent-gaussian", "title": "Stochastic Back-propagation and Variational Inference in Deep Latent Gaussian Models", "where": "v1，PDF 第 1 页。摘要，用随机反向传播训练深层潜在高斯生成模型。", "url": "https://arxiv.org/pdf/1401.4082v1#page=1", "date": "2014-01-16"}, {"id": "yr-res-show-tell", "title": "Show and Tell: A Neural Image Caption Generator", "where": "v1，PDF 第 2 页。模型概述，以视觉特征为条件逐词生成图像描述。", "url": "https://arxiv.org/pdf/1411.4555v1#page=2", "date": "2014-11-17"}, {"id": "yr-res-visual-align", "title": "Deep Visual-Semantic Alignments for Generating Image Descriptions", "where": "v1，PDF 第 3 页。§3，学习图像区域与文本片段的匹配。", "url": "https://arxiv.org/pdf/1412.2306v1#page=3", "date": "2014-12-07"}, {"id": "yr-res-saddles", "title": "Identifying and attacking the saddle point problem in high-dimensional non-convex optimization", "where": "v1，PDF 第 1 页。摘要，研究高维非凸目标中的鞍点及相应的优化方法。", "url": "https://arxiv.org/pdf/1406.2572v1#page=1", "date": "2014-06-10"}, {"id": "yr-res-adam", "title": "Adam: A Method for Stochastic Optimization", "where": "v1，PDF 第 2 页。算法 1，维护梯度一阶与二阶矩的估计来调整更新量。", "url": "https://arxiv.org/pdf/1412.6980v1#page=2", "date": "2014-12-22"}, {"id": "yr-res-bn", "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift", "where": "v1，PDF 第 4 页。算法 1，用小批次均值和方差归一化隐藏单元输入。", "url": "https://arxiv.org/pdf/1502.03167v1#page=4", "date": "2015-02-11"}, {"id": "yr-res-highway", "title": "Highway Networks", "where": "v1，PDF 第 2 页。§2，分别控制变换输出与直通输入的门。", "url": "https://arxiv.org/pdf/1505.00387v1#page=2", "date": "2015-05-03"}, {"id": "yr-res-highway-train", "title": "Training Very Deep Networks", "where": "v1，PDF 第 1 页。摘要，报告以自适应门训练数百层前馈网络。", "url": "https://arxiv.org/pdf/1507.06228v1#page=1", "date": "2015-07-22"}, {"id": "yr-res-multiregion", "title": "Object detection via a multi-region & semantic segmentation-aware CNN model", "where": "v1，PDF 第 1 页。摘要，多区域描述和迭代框定位改善目标检测。", "url": "https://arxiv.org/pdf/1505.01749v1#page=1", "date": "2015-05-07"}, {"id": "yr-res-faster", "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks", "where": "v1，PDF 第 3 页。图 1，区域提议网络为检测器产生候选框。", "url": "https://arxiv.org/pdf/1506.01497v1#page=3", "date": "2015-06-04"}, {"id": "yr-res-ion", "title": "Inside-Outside Net: Detecting Objects in Context with Skip Pooling and Recurrent Neural Networks", "where": "v1，PDF 第 3 页。§3，组合候选框内部的跨层特征与外部空间上下文。此版本晚于种子。", "url": "https://arxiv.org/pdf/1512.04143v1#page=3", "date": "2015-12-14"}, {"id": "yr-res-trpo", "title": "Trust Region Policy Optimization", "where": "v1，PDF 第 1 页。摘要，约束相邻策略的更新并在连续控制任务上测试。", "url": "https://arxiv.org/pdf/1502.05477v1#page=1", "date": "2015-02-19"}, {"id": "yr-res-double-q", "title": "Deep Reinforcement Learning with Double Q-learning", "where": "v1，PDF 第 2 页。方法说明，分开选择与估计动作价值以降低高估。", "url": "https://arxiv.org/pdf/1509.06461v1#page=2", "date": "2015-09-22"}, {"id": "yr-res-vqa", "title": "VQA: Visual Question Answering", "where": "v1，PDF 第 1 页。摘要，以图像、开放式问题和人工答案构建视觉问答任务。", "url": "https://arxiv.org/pdf/1505.00468v1#page=1", "date": "2015-05-03"}, {"id": "yr-res-stacked-attn", "title": "Stacked Attention Networks for Image Question Answering", "where": "v1，PDF 第 4 页。§3.3，按问题多次选择图像中的相关区域。", "url": "https://arxiv.org/pdf/1511.02274v1#page=4", "date": "2015-11-07"}, {"id": "yr-res-lapgan", "title": "Deep Generative Image Models using a Laplacian Pyramid of Adversarial Networks", "where": "v1，PDF 第 3 页。§2.2–2.3、式 4 与图 1，生成细节差值并加回到上采样的粗图。", "url": "https://arxiv.org/pdf/1506.05751v1#page=3", "date": "2015-06-18"}, {"id": "yr-res-aae", "title": "Adversarial Autoencoders", "where": "v1，PDF 第 2 页。方法说明，用判别器令编码器的聚合后验匹配指定先验。", "url": "https://arxiv.org/pdf/1511.05644v1#page=2", "date": "2015-11-18"}, {"id": "yr-res-unet", "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation", "where": "v1，PDF 第 2 页。架构概述，把收缩路径的特征与上采样特征结合，恢复像素定位。", "url": "https://arxiv.org/pdf/1505.04597v1#page=2", "date": "2015-05-18"}, {"id": "yr-res-dilated", "title": "Multi-Scale Context Aggregation by Dilated Convolutions", "where": "v1，PDF 第 3 页。§3、图 1，用空洞卷积聚合多尺度上下文并保持分辨率。", "url": "https://arxiv.org/pdf/1511.07122v1#page=3", "date": "2015-11-23"}, {"id": "yr-res-seed-scope", "title": "Deep Residual Learning for Image Recognition", "where": "v1，PDF 第 1 页。摘要与引言，列出图像分类、定位、检测和 COCO 分割任务。", "url": "https://arxiv.org/pdf/1512.03385v1#page=1", "date": "2015-12-10"}, {"id": "yr-res-seed-prior", "title": "Deep Residual Learning for Image Recognition", "where": "v1，PDF 第 2 页。§2 的 Shortcut Connections，将 Inception 多分支和带门的 Highway 放入相关工作。", "url": "https://arxiv.org/pdf/1512.03385v1#page=2", "date": "2015-12-10"}, {"id": "yr-res-seed-vgg", "title": "Deep Residual Learning for Image Recognition", "where": "v1，PDF 第 3 页。§3.2–3.3、式 1，记录无门加法短接和以 VGG 为参照的小卷积基线。", "url": "https://arxiv.org/pdf/1512.03385v1#page=3", "date": "2015-12-10"}, {"id": "yr-res-seed-train", "title": "Deep Residual Learning for Image Recognition", "where": "v1，PDF 第 4 页。§3.4，逐卷积使用 BN，以动量 SGD 训练，说明未使用 dropout。", "url": "https://arxiv.org/pdf/1512.03385v1#page=4", "date": "2015-12-10"}, {"id": "yr-res-seed-depth", "title": "Deep Residual Learning for Image Recognition", "where": "v1，PDF 第 5 页。§4.1、表 2 和图 4，同深度普通网络与残差网络的图像分类对照。", "url": "https://arxiv.org/pdf/1512.03385v1#page=5", "date": "2015-12-10"}, {"id": "yr-res-seed-reg", "title": "Deep Residual Learning for Image Recognition", "where": "v1，PDF 第 8 页。§4.2、图 6，1202 层的训练与测试差距，以及更强正则化的后续设想。", "url": "https://arxiv.org/pdf/1512.03385v1#page=8", "date": "2015-12-10"}, {"id": "yr-res-seed-det", "title": "Deep Residual Learning for Image Recognition", "where": "v1，PDF 第 8 页。§4.3，对固定 Faster R-CNN 检测器替换分类骨干，并报告 COCO 分割竞赛名次。", "url": "https://arxiv.org/pdf/1512.03385v1#page=8", "date": "2015-12-10"}, {"id": "yr-res-seed-box", "title": "Deep Residual Learning for Image Recognition", "where": "v1，PDF 第 10 页。附录 B 的 Box refinement 段，明确说明部分沿用 [6] 的迭代定位。", "url": "https://arxiv.org/pdf/1512.03385v1#page=10", "date": "2015-12-10"}, {"id": "yr-res-seed-multigrid", "title": "Deep Residual Learning for Image Recognition", "where": "v1，PDF 第 2 页。§2 的 Residual Representations 段，以多重网格法说明跨尺度求解修正量。", "url": "https://arxiv.org/pdf/1512.03385v1#page=2", "date": "2015-12-10"}, {"id": "q-r-train", "title": "Deep Residual Learning for Image Recognition", "date": "2015-12-10", "url": "https://arxiv.org/pdf/1512.03385v1#page=5", "where": "首版表 2、图 4，ImageNet 同深度对照"}, {"id": "q-r-block", "title": "Deep Residual Learning for Image Recognition", "date": "2015-12-10", "url": "https://arxiv.org/pdf/1512.03385v1#page=1", "where": "首版图 1，平直网络的训练和测试曲线"}, {"id": "q-r-preact", "title": "Identity Mappings in Deep Residual Networks", "date": "2016-03-16", "url": "https://arxiv.org/pdf/1603.05027v1#page=10", "where": "首版图 5、表 3，预激活"}, {"id": "q-r-stoch", "title": "Deep Networks with Stochastic Depth", "date": "2016-03-30", "url": "https://arxiv.org/pdf/1603.09382v1#page=1", "where": "首版摘要，训练时间与测试时深度"}], "story": [{"key": "origins", "title": "先搭一张没有捷径的深网", "body": "VGG 说明小卷积可以堆深。ResNet 先按这个思路搭普通网络，才有了可以加上捷径的对照。", "voice": "作者明确引用", "asOf": "2014 → 2015", "target": "vgg-resnet", "sources": ["r-vgg", "v-depth"]}, {"key": "idea", "title": "让新增的层容易学会“原样传过”", "body": "图 1 里，56 层普通网络的训练误差比 20 层高。作者问：如果额外的层只需学一个零修正，恒等映射会不会更容易？", "voice": "作者的动机", "asOf": "2015", "target": "resnet", "sources": ["r-train", "r-choice"]}, {"key": "timing", "title": "几十层已经训得动，为什么加深反而更差？", "body": "2014 年，VGG 用小卷积核堆深网络；2015 年，批归一化让几十层普通网络也能训练。深网在训练集上反而更差，作者由此能做一个干净的对照：同样的深度，加回输入会怎样？", "voice": "按当时的论文重建，作者的选择见原文", "asOf": "2015-12-10", "target": "bn-resnet", "sources": ["yr-res-vgg", "yr-res-bn", "yr-res-seed-train", "r-train", "q-r-train"]}, {"key": "horizon", "title": "当时可试：深到能拟合以后呢？", "body": "首版中，1202 层网络能拟合训练集，测试误差高于 110 层。下一步可固定模型和数据，改变正则化，看测试差距是否缩小。", "voice": "依据首版提出的实验", "asOf": "2015-12-10", "target": "resnet", "sources": ["r-then"]}, {"key": "today", "title": "今天改残差块，先画清直接通路", "body": "后作只改变激活的位置就得到不同结果。今天比较残差块时，可以固定深度和训练设置，单独检验加法后的操作。", "voice": "后续对照与研究启发", "asOf": "2026-12-04", "target": "preact", "sources": ["i-ablate", "r-choice"]}], "outlook": {"field": "多出来的层，什么时候真的能改善新图像的分类？", "era": "2015 年，同一套小图像实验已经能训练 1202 层残差网络；它的训练误差很低，测试误差却高于 110 层。", "alternative": "后来有一条可用的结构路线。2016 年的预激活残差块改了激活位置，让加法之后保留直接通路。", "bet": "从 2015 年出发，一件可做的事是给极深的小图像分类器换用更强的正则化。前提是限制过拟合能改善深模型在新样本上的表现。", "test": "固定数据、训练预算和残差块，分别调节 110 层与 1202 层的正则化。若深网的测试差距仍在，单靠正则化的解释就需要调整。", "sources": ["r-then", "r-choice", "i-ablate"]}, "survey": {"scope": "聚焦图像分类中的训练退化与跨层通路。站点按首次公开年排，ResNet 预印本为 2015 年，会议版为 2016 年。调研截至 2026-12-04。 年度关键词取自首发前一年跨到的两个自然年，范围为 AI 与深度学习。点开年度词可看当时已经公开的依据。", "queries": ["沿 ResNet §2–3 核查 Highway、VGG 与批归一化", "从 Highway 回查门控来源，再向前追预激活的对照"], "gaps": ["多重网格与残差编码在原文是另一组类比，可从 §2 另行展开。"]}, "future": {"snapshots": [{"id": "publication", "asOf": "2015-12-10", "era": "2015 年 12 月 10 日，ResNet 首版在 CIFAR-10 报告了几乎能拟合训练集的 1202 层网络，测试错误率却有 7.93%。110 层五次训练平均为 6.61%。作者因此提出试用更强的正则化。", "sources": ["ns-res-seed-table", "ns-res-seed-reg"], "branches": [{"id": "res-mask-order", "paper": {"label": "Dropout", "date": "2012-07-03", "sources": ["ns-res-drop-units"]}, "bridge": "把遮罩移到残差支路", "outcome": "随机跳块能否胜过轮换", "why": "Dropout 会随机遮住隐单元，ResNet 的等形短接能原样传入 x，把遮罩移到整个 F(x) 就能单独改变哪些块参与这一步。", "condition": "在 CIFAR-10 上分别训练 110 层与 1202 层，只跳过尺寸相同的块，预测时启用全网。", "test": "每轮用同一组掩码，一组打乱顺序，一组固定轮换。匹配每步活跃块数和每块更新次数，并保留全深度基线。若多次重复的两种次序在预定误差范围内等效，随机顺序的额外收益就很小。", "sources": ["ns-res-seed-add", "ns-res-drop-units", "ns-res-seed-reg"], "trend": {"id": "regularization", "label": "随机正则化", "status": "proposal", "mechanism": "随机屏蔽已有单元级做法。残差短路让人可以尝试把屏蔽单位扩大到整块。", "sources": ["ns-res-drop-units", "ns-res-seed-reg"], "historyIds": ["yr-res-2014-dropout"]}}]}, {"id": "2016-03-30", "asOf": "2016-03-30", "era": "随机深度在 CIFAR 上用同一残差主干比较了固定深度与随机跳块。", "sources": ["ns-res-stoch-depth"], "branches": [{"id": "res-tested-depth", "paper": {"label": "Stochastic Depth", "date": "2016-03-30", "sources": ["ns-res-stoch-depth"]}, "bridge": "随机跳过整块", "why": "ResNet 留下恒等路径，后作让随机屏蔽作用于整条残差分支。", "outcome": "1202 层的随机深度网络", "condition": "这里的数字来自后作自己的固定深度对照。", "test": "CIFAR-10 测试错误率为 6.72% 和 4.91%。配平掩码次数后改变次序仍是另一项实验。", "sources": ["ns-res-stoch-depth"], "trend": {"id": "stochastic-depth", "label": "训练时随机跳层", "status": "observed", "mechanism": "残差通路允许整块跳过。后作直接比较了 1202 层的固定深度与随机深度。", "sources": ["ns-res-stoch-depth"], "historyIds": ["yr-res-2014-dropout", "yr-res-2015-deep-optimization"]}}]}, {"id": "today", "asOf": "2026-12-04", "era": "到 2026 年，研究者能测多路残差信号放大多少，也能让编程 Agent 为固定的 ResNet-18 设计候选模块。", "sources": ["ns-res-stoch-depth", "ns-res-mhc-gain", "ns-res-agent-ctrl"], "branches": [{"id": "res-two-streams", "paper": {"label": "mHC", "date": "2025-12-31", "sources": ["ns-res-mhc-mix", "ns-res-mhc-gain"]}, "bridge": "约束两条短接的混合", "outcome": "双流约束能降低错分吗", "why": "mHC 让残差混合矩阵各行、各列之和为 1，ResNet 提供同尺寸卷积块，可以只在这些块里用受约束的矩阵混合两路输入。", "condition": "图像分类的泛化差距须有一部分来自跨层放大。已有 ImageNet 视觉 Transformer 做过多流实验，这里固定为深卷积网络。", "test": "在 CIFAR-10 的 110、1202 层网络比较固定单位矩阵、自由混合、受约束混合。三组用相同双流宽度、读写方式和更新预算。若只降低传播增益，验证错误率与单位矩阵相当，便不支持泛化收益。", "sources": ["ns-res-seed-add", "ns-res-mhc-gain", "ns-res-hc-vision"], "trend": {"id": "multistream", "label": "多路残差流", "status": "proposal", "mechanism": "mHC 在语言模型中约束多路混合。把相同约束搬到深卷积网络，能分开看增益和分类表现。", "sources": ["ns-res-mhc-gain"], "historyIds": ["yr-res-2015-deep-optimization"]}}, {"id": "res-shortcut-transfer", "paper": {"label": "AgentNAS", "date": "2026-07-08", "sources": ["ns-res-agent-slots", "ns-res-agent-ctrl"]}, "bridge": "只让代理改短接", "outcome": "短接布局能迁移吗", "why": "把 AgentNAS 编写可换模块的能力用在 ResNet 的等形块上，候选之间只改哪些块加回 x，就能检验短接位置能否跨任务复用。", "condition": "固定卷积块、短接总数和训练配方。完整卷积单元跨数据集迁移已有演示，这里只迁移短接位置。", "test": "在 CIFAR-10 上按相同候选数比较代理生成的布局与均匀随机搜索，保留等间距短接基线。冻结各自的最佳位置，在 CIFAR-100 从头训练。若多次重复均未超过两种对照，就缺少迁移收益。", "sources": ["ns-res-seed-add", "ns-res-agent-ctrl", "ns-res-agent-metric", "ns-res-transfer-cell"], "trend": {"id": "agent-search", "label": "编程 Agent 搜索架构", "status": "proposal", "mechanism": "Agent 能为固定主干生成可测试模块。现在可以把搜索限制在短接位置，考察它本身的作用。", "sources": ["ns-res-agent-slots", "ns-res-agent-ctrl"], "historyIds": ["yr-res-2014-deep-conv", "yr-res-2015-deep-optimization"]}}]}]}, "climate": {"published": "2015-12-10", "years": [{"year": 2014, "trends": [{"id": "yr-res-2014-deep-conv", "label": "深层卷积视觉网络", "signals": ["yr-res-vgg", "yr-res-inception"], "relation": "documented", "note": "§3.3 明说普通网络基线借鉴 VGG 的 3×3 堆叠。§2 还把 Inception 的短分支列为相关结构。", "paperSources": ["yr-res-seed-vgg", "yr-res-seed-prior"]}, {"id": "yr-res-2014-dropout", "label": "随机屏蔽与正则化", "signals": ["yr-res-rnn-drop", "yr-res-spatial-drop"], "relation": "documented", "note": "§3.4 明写训练没有使用 dropout。§4.2 将更强的正则化列为 1202 层过拟合后值得尝试的办法。", "paperSources": ["yr-res-seed-train", "yr-res-seed-reg"]}, {"id": "yr-res-2014-translation", "label": "序列到序列翻译", "signals": ["yr-res-rnn-enc", "yr-res-seq2seq"], "relation": "none", "note": "两篇工作学习源序列到目标序列的映射。种子提到的 LSTM 门用于介绍 Highway 的来路，查不到翻译方法或任务的承接。", "paperSources": ["yr-res-seed-prior", "yr-res-seed-scope"]}, {"id": "yr-res-2014-generative", "label": "深度生成模型", "signals": ["yr-res-latent-gaussian", "yr-res-gan"], "relation": "none", "note": "两个信号分别学习潜变量模型和生成器。种子的训练与图像识别实验中，未见潜变量后验或生成器训练。", "paperSources": ["yr-res-seed-scope", "yr-res-seed-train"]}, {"id": "yr-res-2014-caption", "label": "自动图像描述", "signals": ["yr-res-show-tell", "yr-res-visual-align"], "relation": "none", "note": "这条线从图像生成句子。种子在 COCO 上评测检测与分割，未见描述生成目标或语言解码器。", "paperSources": ["yr-res-seed-scope", "yr-res-seed-det"]}, {"id": "yr-res-2014-optimizers", "label": "非凸优化与梯度更新", "signals": ["yr-res-saddles", "yr-res-adam"], "relation": "plausible", "note": "换用自适应更新或利用曲率，可能改变普通深网的训练误差。§3.4 实际采用带动量的 SGD，论文没有用这两种方法解释加法短接。", "paperSources": ["yr-res-seed-train", "yr-res-seed-depth"]}]}, {"year": 2015, "trends": [{"id": "yr-res-2015-deep-optimization", "label": "归一化与深层信息传递", "signals": ["yr-res-bn", "yr-res-highway", "yr-res-highway-train"], "relation": "documented", "note": "§3.4 在卷积之后使用 BN。§2 将 Highway 的带门通路列为同期工作，并说明 ResNet 的恒等短接始终开放。", "paperSources": ["yr-res-seed-train", "yr-res-seed-prior", "yr-res-seed-vgg"]}, {"id": "yr-res-2015-region-detection", "label": "候选区域与目标检测", "signals": ["yr-res-multiregion", "yr-res-faster", "yr-res-ion"], "relation": "documented", "note": "§4.3 用 Faster R-CNN 检验骨干迁移，附录的框细化借鉴 Gidaris 等人的迭代定位。ION 的 12 月 14 日首版只属于全年记录。", "paperSources": ["yr-res-seed-det", "yr-res-seed-box"]}, {"id": "yr-res-2015-rl", "label": "深度强化学习", "signals": ["yr-res-trpo", "yr-res-double-q"], "relation": "none", "note": "TRPO 和 Double Q-learning 从动作与奖励学习。ResNet 的训练协议和评测均未出现策略更新或动作价值学习。", "paperSources": ["yr-res-seed-scope", "yr-res-seed-train"]}, {"id": "yr-res-2015-vqa", "label": "视觉问答", "signals": ["yr-res-vqa", "yr-res-stacked-attn"], "relation": "none", "note": "这些系统用问题选择图像证据。种子的定位与检测从图像预测类别和位置，未引入自然语言问题或问答指标。", "paperSources": ["yr-res-seed-scope", "yr-res-seed-det"]}, {"id": "yr-res-2015-adversarial-generation", "label": "对抗式图像生成", "signals": ["yr-res-lapgan", "yr-res-aae"], "relation": "plausible", "note": "LAPGAN 把生成的细节加回粗图，与 F(x) + x 都在学习修正量。ResNet 举的跨尺度前例是多重网格法，未将想法归给对抗生成。", "paperSources": ["yr-res-seed-multigrid", "yr-res-seed-vgg"]}, {"id": "yr-res-2015-dense-seg", "label": "分割解码与多尺度上下文", "signals": ["yr-res-unet", "yr-res-dilated"], "relation": "plausible", "note": "残差骨干的特征可以供解码器或空洞卷积做逐像素预测。首版报告 COCO 分割竞赛名次，未给出采用这两种分割模块的证据。", "paperSources": ["yr-res-seed-scope", "yr-res-seed-det"]}]}]}, "problems": {"items": [{"id": "deep-train", "label": "多加几层，为什么反而难学？", "origin": "相同训练集上，更深的平直网络会有更高训练误差。", "sources": ["q-r-block"], "steps": [{"id": "skip", "date": "2015-12-10", "keyword": "残差短接", "status": "tested", "operation": "给输入一条绕过两层卷积的直路。", "result": "同为 34 层，ImageNet 验证错误率从 28.54% 降到 25.03%。", "remaining": "更多层也能改善新数据上的结果吗？", "sources": ["q-r-train", "ns-res-seed-add"]}, {"id": "preact", "date": "2016-03-16", "keyword": "预激活", "status": "tested", "operation": "把归一化和激活移到权重层之前。", "result": "164 层模型的 CIFAR-10 测试错误率从 5.93% 降到 5.46%。", "remaining": "操作换位置和泛化改善各贡献多少？", "sources": ["q-r-preact"]}], "short": "训练退化"}, {"id": "generalize", "label": "训练得动，泛化也更好吗？", "origin": "原作者发现 1202 层已能拟合训练集，测试误差却高于 110 层。", "sources": ["ns-res-seed-reg"], "steps": [{"id": "skip", "date": "2015-12-10", "keyword": "残差短接", "status": "tested", "operation": "让 1202 层也有恒等短接。", "result": "CIFAR-10 测试错误率为 7.93%。110 层五次里最好一次为 6.43%。", "remaining": "作者提出试更强的正则化。", "sources": ["ns-res-seed-table", "ns-res-seed-reg"]}, {"id": "stoch", "date": "2016-03-30", "keyword": "随机深度", "status": "tested", "operation": "训练时随机跳过整个残差分支。", "result": "后作自己的 1202 层对照从 6.72% 降到 4.91%。", "remaining": "匹配每层更新次数后，随机跳过还比轮换好吗？", "sources": ["ns-res-stoch-depth"]}], "short": "泛化"}, {"id": "signal", "label": "信号能穿过几百层吗？", "origin": "深层网络需要一条可持续传递输入的路径。", "sources": ["ns-res-seed-add"], "steps": [{"id": "skip", "date": "2015-12-10", "keyword": "残差短接", "status": "tested", "operation": "相加时直接保留输入 x。", "result": "式 1 给出直通项，表 2 提供同深度的训练对照。", "remaining": "加法之后的激活还能改变信号。", "sources": ["ns-res-seed-add", "q-r-train"]}, {"id": "preact", "date": "2016-03-16", "keyword": "预激活", "status": "tested", "operation": "把加法后的激活移开。", "result": "后作在多种深度实测了这条畅通的路径。", "remaining": "并行保留多路信号时，混合会不会放大误差？", "sources": ["q-r-preact"]}, {"id": "mhc", "date": "2026-12-04", "keyword": "受约束的多路短接", "status": "proposal", "operation": "借用 mHC 的矩阵约束，限制双路残差的放大。", "result": "在相同宽度的深卷积网络上同时测信号增益与验证错误率。", "remaining": "语言模型里较小的增益能否转成分类收益？", "sources": ["ns-res-mhc-gain", "ns-res-mhc-mix"]}], "short": "信号传递"}, {"id": "budget", "label": "训练能更省，还保留深度吗？", "origin": "深模型的每次参数更新要运行很多层。", "sources": ["q-r-stoch"], "steps": [{"id": "stoch", "date": "2016-03-30", "keyword": "随机深度", "status": "tested", "operation": "每个批次只训练部分层，测试时恢复全深。", "result": "原文报告训练时间缩短，也给出了测试错误率。", "remaining": "公平比较时，每层更新次数如何配平？", "sources": ["q-r-stoch", "ns-res-stoch-depth"]}], "short": "训练成本"}, {"id": "search", "label": "哪些位置值得放短接？", "origin": "ResNet 选择了一种短接布局。换一组位置还能不能迁移，是另一道题。", "sources": ["ns-res-seed-add"], "steps": [{"id": "skip", "date": "2015-12-10", "keyword": "残差短接", "status": "tested", "operation": "把短接加到成组的卷积层周围。", "result": "固定架构的同深度对照测到了收益。", "remaining": "对照没有逐一搜索短接的位置。", "sources": ["q-r-train", "ns-res-seed-add"]}, {"id": "agentnas", "date": "2026-12-04", "keyword": "编程 Agent 搜架构", "status": "proposal", "operation": "固定卷积块和短接数量，只让 Agent 提议位置。", "result": "把挑出的布局移到另一个数据集，同预算比较随机与等距布局。", "remaining": "已有 AgentNAS 也改了其他模块，尚不能归因给短接。", "sources": ["ns-res-agent-ctrl", "ns-res-agent-slots", "ns-res-transfer-cell"]}], "short": "短接布局"}], "transfers": [{"step": "2015-12-10~skip", "historyIds": ["yr-res-2014-deep-conv", "yr-res-2015-deep-optimization"], "routes": []}, {"step": "2016-03-16~preact", "historyIds": ["yr-res-2015-deep-optimization"], "routes": []}, {"step": "2016-03-30~stoch", "historyIds": ["yr-res-2014-dropout"], "routes": [{"snapshot": "2016-03-30", "branch": "res-tested-depth"}]}, {"step": "2026-12-04~mhc", "historyIds": ["yr-res-2015-deep-optimization"], "routes": [{"snapshot": "today", "branch": "res-two-streams"}]}, {"step": "2026-12-04~agentnas", "historyIds": ["yr-res-2014-deep-conv"], "routes": [{"snapshot": "today", "branch": "res-shortcut-transfer"}]}]}}, "en": {"title": "The ResNet lineage", "question": "Why can adding layers make a network fit even its training data worse?", "seed": "resnet", "lanes": [{"id": "depth", "label": "Stacks of small convolutions"}, {"id": "path", "label": "Gated information paths"}, {"id": "opt", "label": "Batch normalization"}, {"id": "residual", "label": "Identity shortcuts"}], "nodes": [{"id": "lstm", "label": "LSTM", "year": 1997, "lane": "path", "title": "Long Short-Term Memory", "authors": "Sepp Hochreiter & Jürgen Schmidhuber", "change": "Input and output gates control access to a memory cell across time.", "sources": ["l-gate"]}, {"id": "vgg", "label": "VGG", "year": 2014, "lane": "depth", "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition", "authors": "Karen Simonyan & Andrew Zisserman", "change": "Stacks small convolution filters and compares image classifiers at several depths.", "sources": ["v-depth"]}, {"id": "bn", "label": "Batch Normalization", "year": 2015, "lane": "opt", "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift", "authors": "Sergey Ioffe & Christian Szegedy", "change": "Normalizes activations over a mini-batch and permits higher learning rates in the reported experiments.", "sources": ["bn-paper"]}, {"id": "highway", "label": "Highway Networks", "year": 2015, "lane": "path", "title": "Highway Networks", "authors": "Rupesh Kumar Srivastava, Klaus Greff & Jürgen Schmidhuber", "change": "An input-dependent gate controls how much information passes directly across layers.", "sources": ["h-gate"]}, {"id": "resnet", "label": "ResNet", "year": 2015, "lane": "residual", "title": "Deep Residual Learning for Image Recognition", "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun", "change": "When dimensions match, the block adds its input to the branch output. A zero branch can still pass the input through the sum.", "sources": ["r-block", "r-train"], "choice": "Pass x directly through the shortcut. Train the branch to learn a correction. The shortcut needs no parameters when dimensions match."}, {"id": "preact", "label": "Pre-activation ResNet", "year": 2016, "lane": "residual", "title": "Identity Mappings in Deep Residual Networks", "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun", "change": "Moves activation and normalization before the weight layers to leave a direct path after addition.", "sources": ["i-ablate"]}], "edges": [{"id": "lstm-highway", "from": "lstm", "to": "highway", "kind": "inspire", "label": "Use a gate across layers", "why": "The Highway authors credit LSTM and use a gate to regulate flow across feed-forward layers.", "sources": ["h-gate"], "delta": "Gate layers"}, {"id": "vgg-resnet", "from": "vgg", "to": "resnet", "kind": "inspire", "label": "Stack small filters for the plain baseline", "why": "ResNet credits VGG for the design of its plain baseline. The authors then add shortcuts to compare training.", "sources": ["r-vgg", "v-depth"], "delta": "Keep small filters"}, {"id": "bn-resnet", "from": "bn", "to": "resnet", "kind": "build", "label": "Normalize after each convolution", "why": "The authors use batch normalization after convolutions. It is part of the training setup for the plain and residual networks.", "sources": ["r-bn", "bn-paper"], "delta": "+ normalization"}, {"id": "highway-resnet", "from": "highway", "to": "resnet", "kind": "context", "label": "Compare two ways to pass a signal", "why": "ResNet describes Highway as concurrent work. Highway learns a gate. ResNet uses direct addition on an identity shortcut.", "sources": ["r-context", "h-gate"], "delta": "Related work"}, {"id": "resnet-preact", "from": "resnet", "to": "preact", "kind": "build", "label": "Move activation before the weights", "why": "The follow-up moves the activation and compares block designs to test the direct path.", "sources": ["i-ablate"], "delta": "Move activation"}], "sources": [{"id": "l-gate", "title": "Long Short-Term Memory", "where": "§4.1, PDF p. 9", "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"}, {"id": "v-depth", "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition", "where": "§2.1, PDF p. 2", "url": "https://arxiv.org/pdf/1409.1556#page=2"}, {"id": "bn-paper", "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift", "where": "Abstract, PDF p. 1", "url": "https://proceedings.mlr.press/v37/ioffe15.pdf#page=1"}, {"id": "h-gate", "title": "Highway Networks", "where": "Abstract, PDF p. 1", "url": "https://arxiv.org/pdf/1505.00387#page=1"}, {"id": "r-train", "title": "Deep Residual Learning for Image Recognition", "where": "First version, Fig. 1, PDF p. 1", "url": "https://arxiv.org/pdf/1512.03385v1#page=1"}, {"id": "r-block", "title": "Deep Residual Learning for Image Recognition", "where": "Fig. 2, PDF p. 2", "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"}, {"id": "r-choice", "title": "Deep Residual Learning for Image Recognition", "where": "First version, §§3.1–3.2, PDF p. 3", "url": "https://arxiv.org/pdf/1512.03385v1#page=3"}, {"id": "r-context", "title": "Deep Residual Learning for Image Recognition", "where": "§2, PDF p. 2", "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"}, {"id": "r-vgg", "title": "Deep Residual Learning for Image Recognition", "where": "§3.3, PDF p. 3", "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=3"}, {"id": "r-bn", "title": "Deep Residual Learning for Image Recognition", "where": "§3.4, PDF p. 4", "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=4"}, {"id": "r-then", "title": "Deep Residual Learning for Image Recognition", "where": "First version, §4.2, PDF p. 8", "url": "https://arxiv.org/pdf/1512.03385v1#page=8"}, {"id": "i-ablate", "title": "Identity Mappings in Deep Residual Networks", "where": "Table 2 and Fig. 4, PDF p. 8", "url": "https://arxiv.org/pdf/1603.05027#page=8"}, {"id": "ns-res-seed-add", "title": "Deep Residual Learning for Image Recognition", "date": "2015-12-10", "url": "https://arxiv.org/pdf/1512.03385v1#page=3", "where": "First version, §3.2, Eq. 1, PDF p. 3. A same-shape block can add x back directly."}, {"id": "ns-res-seed-table", "title": "Deep Residual Learning for Image Recognition", "date": "2015-12-10", "url": "https://arxiv.org/pdf/1512.03385v1#page=7", "where": "First version, §4.2, Table 6, PDF p. 7. The 110-layer entry reports the best, mean and SD over five runs. The 1,202-layer entry is 7.93%."}, {"id": "ns-res-seed-reg", "title": "Deep Residual Learning for Image Recognition", "date": "2015-12-10", "url": "https://arxiv.org/pdf/1512.03385v1#page=8", "where": "First version, §4.2, Fig. 6 right and closing paragraphs, PDF p. 8. The authors propose trying stronger regularization."}, {"id": "ns-res-drop-units", "title": "Improving neural networks by preventing co-adaptation of feature detectors", "date": "2012-07-03", "url": "https://arxiv.org/pdf/1207.0580v1#page=1", "where": "v1, abstract and opening text, PDF pp. 1–2. Hinton and colleagues randomly omit hidden units on each training case."}, {"id": "ns-res-stoch-depth", "title": "Deep Networks with Stochastic Depth", "date": "2016-03-30", "url": "https://arxiv.org/pdf/1603.09382v1#page=11", "where": "v1, Fig. 5 and adjacent text, PDF p. 11. On CIFAR-10, the authors’ 1,202-layer runs report 6.72% test error at fixed depth and 4.91% with stochastic depth."}, {"id": "ns-res-mhc-mix", "title": "mHC: Manifold-Constrained Hyper-Connections", "date": "2025-12-31", "url": "https://arxiv.org/pdf/2512.24880v1#page=8", "where": "v1, §4.1, PDF p. 8. The nonnegative residual mixing matrix has unit row and column sums."}, {"id": "ns-res-mhc-gain", "title": "mHC: Manifold-Constrained Hyper-Connections", "date": "2025-12-31", "url": "https://arxiv.org/pdf/2512.24880v1#page=14", "where": "v1, §5.4, Figs. 7–8, PDF p. 14. In the 27B model, peak gain of the composite mapping is about 1.6 for mHC versus nearly 3,000 for HC."}, {"id": "ns-res-hc-vision", "title": "Hyper-Connections", "date": "2024-09-29", "url": "https://arxiv.org/pdf/2409.19606v1#page=16", "where": "v1, vision experiments, PDF p. 16, Table 8. The authors already compare multiple residual streams in ImageNet vision transformers."}, {"id": "ns-res-agent-slots", "title": "Agentic Neural Architecture Search", "date": "2026-07-08", "url": "https://arxiv.org/pdf/2607.07984v1#page=5", "where": "First version, Fig. 2, PDF p. 5. The Spherical example shows interchangeable modules designed by the agent and the combination selected by architecture search."}, {"id": "ns-res-agent-ctrl", "title": "Agentic Neural Architecture Search", "date": "2026-11-16", "url": "https://arxiv.org/pdf/2607.07984v2#page=7", "where": "Revised v2, Table 3, CIFARTile row, PDF p. 7. Fixed ResNet-18, reproduced starting error 52.87%, Phases 2–3 error 21.99%, with a budget of 160 evaluations."}, {"id": "ns-res-agent-metric", "title": "Agentic Neural Architecture Search", "date": "2026-11-16", "url": "https://arxiv.org/pdf/2607.07984v2#page=6", "where": "v2, Table 2, PDF p. 6. Unseen NAS reports test error. The main table uses one run at random seed 42."}, {"id": "ns-res-transfer-cell", "title": "Learning Transferable Architectures for Scalable Image Recognition", "date": "2017-07-21", "url": "https://arxiv.org/pdf/1707.07012v1#page=1", "where": "v1 abstract and introduction, PDF p. 1. The complete convolutional cell found on CIFAR-10 was transferred to ImageNet."}, {"id": "yr-res-vgg", "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition", "where": "v1, PDF p. 2. §2.1, stacking small 3×3 convolutions.", "url": "https://arxiv.org/pdf/1409.1556v1#page=2", "date": "2014-09-04"}, {"id": "yr-res-inception", "title": "Going Deeper with Convolutions", "where": "v1, PDF p. 5. Fig. 2, parallel convolutional branches and concatenation.", "url": "https://arxiv.org/pdf/1409.4842v1#page=5", "date": "2014-09-17"}, {"id": "yr-res-rnn-drop", "title": "Recurrent Neural Network Regularization", "where": "v1, PDF p. 2. §3.2 and Fig. 2, dropout on the nonrecurrent connections of an LSTM.", "url": "https://arxiv.org/pdf/1409.2329v1#page=2", "date": "2014-09-08"}, {"id": "yr-res-spatial-drop", "title": "Efficient Object Localization Using Convolutional Networks", "where": "v1, PDF p. 3. The closing paragraph of §3.2 extends each random mask value across a whole feature map.", "url": "https://arxiv.org/pdf/1411.4280v1#page=3", "date": "2014-11-16"}, {"id": "yr-res-rnn-enc", "title": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation", "where": "v1, PDF p. 2. §2.2, a recurrent encoder and decoder for source and target phrases.", "url": "https://arxiv.org/pdf/1406.1078v1#page=2", "date": "2014-06-03"}, {"id": "yr-res-seq2seq", "title": "Sequence to Sequence Learning with Neural Networks", "where": "v1, PDF p. 2. Fig. 1, one LSTM reads a source sequence and another generates its translation.", "url": "https://arxiv.org/pdf/1409.3215v1#page=2", "date": "2014-09-10"}, {"id": "yr-res-gan", "title": "Generative Adversarial Networks", "where": "v1, PDF p. 1. Abstract, a training game between a generator and a discriminator.", "url": "https://arxiv.org/pdf/1406.2661v1#page=1", "date": "2014-06-10"}, {"id": "yr-res-latent-gaussian", "title": "Stochastic Back-propagation and Variational Inference in Deep Latent Gaussian Models", "where": "v1, PDF p. 1. Abstract, stochastic backpropagation for deep latent Gaussian generative models.", "url": "https://arxiv.org/pdf/1401.4082v1#page=1", "date": "2014-01-16"}, {"id": "yr-res-show-tell", "title": "Show and Tell: A Neural Image Caption Generator", "where": "v1, PDF p. 2. Model overview, generating a description word by word from visual features.", "url": "https://arxiv.org/pdf/1411.4555v1#page=2", "date": "2014-11-17"}, {"id": "yr-res-visual-align", "title": "Deep Visual-Semantic Alignments for Generating Image Descriptions", "where": "v1, PDF p. 3. §3, learning matches between image regions and sentence fragments.", "url": "https://arxiv.org/pdf/1412.2306v1#page=3", "date": "2014-12-07"}, {"id": "yr-res-saddles", "title": "Identifying and attacking the saddle point problem in high-dimensional non-convex optimization", "where": "v1, PDF p. 1. Abstract, saddle points in high-dimensional nonconvex objectives and an optimizer designed for them.", "url": "https://arxiv.org/pdf/1406.2572v1#page=1", "date": "2014-06-10"}, {"id": "yr-res-adam", "title": "Adam: A Method for Stochastic Optimization", "where": "v1, PDF p. 2. Algorithm 1, adapting parameter updates from first- and second-moment estimates of gradients.", "url": "https://arxiv.org/pdf/1412.6980v1#page=2", "date": "2014-12-22"}, {"id": "yr-res-bn", "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift", "where": "v1, PDF p. 4. Algorithm 1, normalizing hidden inputs with mini-batch moments.", "url": "https://arxiv.org/pdf/1502.03167v1#page=4", "date": "2015-02-11"}, {"id": "yr-res-highway", "title": "Highway Networks", "where": "v1, PDF p. 2. §2, gates controlling a transformed output and the input carried through.", "url": "https://arxiv.org/pdf/1505.00387v1#page=2", "date": "2015-05-03"}, {"id": "yr-res-highway-train", "title": "Training Very Deep Networks", "where": "v1, PDF p. 1. Abstract, adaptive gates for training feedforward networks hundreds of layers deep.", "url": "https://arxiv.org/pdf/1507.06228v1#page=1", "date": "2015-07-22"}, {"id": "yr-res-multiregion", "title": "Object detection via a multi-region & semantic segmentation-aware CNN model", "where": "v1, PDF p. 1. Abstract, multi-region representations and iterative box localization for detection.", "url": "https://arxiv.org/pdf/1505.01749v1#page=1", "date": "2015-05-07"}, {"id": "yr-res-faster", "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks", "where": "v1, PDF p. 3. Fig. 1, a region proposal network supplies candidate object boxes.", "url": "https://arxiv.org/pdf/1506.01497v1#page=3", "date": "2015-06-04"}, {"id": "yr-res-ion", "title": "Inside-Outside Net: Detecting Objects in Context with Skip Pooling and Recurrent Neural Networks", "where": "v1, PDF p. 3. §3, combining multi-layer features inside a region with spatial context outside. This version postdates the seed.", "url": "https://arxiv.org/pdf/1512.04143v1#page=3", "date": "2015-12-14"}, {"id": "yr-res-trpo", "title": "Trust Region Policy Optimization", "where": "v1, PDF p. 1. Abstract, constraining policy updates and testing on continuous control tasks.", "url": "https://arxiv.org/pdf/1502.05477v1#page=1", "date": "2015-02-19"}, {"id": "yr-res-double-q", "title": "Deep Reinforcement Learning with Double Q-learning", "where": "v1, PDF p. 2. Method, decoupling action selection from value evaluation to reduce overestimation.", "url": "https://arxiv.org/pdf/1509.06461v1#page=2", "date": "2015-09-22"}, {"id": "yr-res-vqa", "title": "VQA: Visual Question Answering", "where": "v1, PDF p. 1. Abstract, a visual question answering task with images, open-ended questions and human answers.", "url": "https://arxiv.org/pdf/1505.00468v1#page=1", "date": "2015-05-03"}, {"id": "yr-res-stacked-attn", "title": "Stacked Attention Networks for Image Question Answering", "where": "v1, PDF p. 4. §3.3, using several attention steps to localize regions relevant to a question.", "url": "https://arxiv.org/pdf/1511.02274v1#page=4", "date": "2015-11-07"}, {"id": "yr-res-lapgan", "title": "Deep Generative Image Models using a Laplacian Pyramid of Adversarial Networks", "where": "v1, PDF p. 3. §§2.2–2.3, Eq. 4 and Fig. 1, generating a detail image and adding it to the upsampled coarse image.", "url": "https://arxiv.org/pdf/1506.05751v1#page=3", "date": "2015-06-18"}, {"id": "yr-res-aae", "title": "Adversarial Autoencoders", "where": "v1, PDF p. 2. Method, using a discriminator to match the encoder’s aggregated posterior to a chosen prior.", "url": "https://arxiv.org/pdf/1511.05644v1#page=2", "date": "2015-11-18"}, {"id": "yr-res-unet", "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation", "where": "v1, PDF p. 2. Architecture overview, combining contracting-path features with upsampled features for pixel localization.", "url": "https://arxiv.org/pdf/1505.04597v1#page=2", "date": "2015-05-18"}, {"id": "yr-res-dilated", "title": "Multi-Scale Context Aggregation by Dilated Convolutions", "where": "v1, PDF p. 3. §3 and Fig. 1, aggregating multi-scale context with dilated convolutions while preserving resolution.", "url": "https://arxiv.org/pdf/1511.07122v1#page=3", "date": "2015-11-23"}, {"id": "yr-res-seed-scope", "title": "Deep Residual Learning for Image Recognition", "where": "v1, PDF p. 1. Abstract and introduction, listing image classification, localization, detection and COCO segmentation.", "url": "https://arxiv.org/pdf/1512.03385v1#page=1", "date": "2015-12-10"}, {"id": "yr-res-seed-prior", "title": "Deep Residual Learning for Image Recognition", "where": "v1, PDF p. 2. §2, Shortcut Connections, discussing Inception branches and gated Highway Networks as related work.", "url": "https://arxiv.org/pdf/1512.03385v1#page=2", "date": "2015-12-10"}, {"id": "yr-res-seed-vgg", "title": "Deep Residual Learning for Image Recognition", "where": "v1, PDF p. 3. §§3.2–3.3 and Eq. 1, ungated additive shortcuts and the VGG-inspired small-convolution baseline.", "url": "https://arxiv.org/pdf/1512.03385v1#page=3", "date": "2015-12-10"}, {"id": "yr-res-seed-train", "title": "Deep Residual Learning for Image Recognition", "where": "v1, PDF p. 4. §3.4, BN after convolutions, SGD with momentum and the explicit omission of dropout.", "url": "https://arxiv.org/pdf/1512.03385v1#page=4", "date": "2015-12-10"}, {"id": "yr-res-seed-depth", "title": "Deep Residual Learning for Image Recognition", "where": "v1, PDF p. 5. §4.1, Table 2 and Fig. 4, matched-depth plain and residual classifiers.", "url": "https://arxiv.org/pdf/1512.03385v1#page=5", "date": "2015-12-10"}, {"id": "yr-res-seed-reg", "title": "Deep Residual Learning for Image Recognition", "where": "v1, PDF p. 8. §4.2 and Fig. 6, the 1,202-layer train/test gap and the proposal to try stronger regularization.", "url": "https://arxiv.org/pdf/1512.03385v1#page=8", "date": "2015-12-10"}, {"id": "yr-res-seed-det", "title": "Deep Residual Learning for Image Recognition", "where": "v1, PDF p. 8. §4.3, changing the backbone of Faster R-CNN and reporting the COCO segmentation competition result.", "url": "https://arxiv.org/pdf/1512.03385v1#page=8", "date": "2015-12-10"}, {"id": "yr-res-seed-box", "title": "Deep Residual Learning for Image Recognition", "where": "v1, PDF p. 10. Appendix B, Box refinement, explicitly tracing part of the box refinement to the iterative localization in [6].", "url": "https://arxiv.org/pdf/1512.03385v1#page=10", "date": "2015-12-10"}, {"id": "yr-res-seed-multigrid", "title": "Deep Residual Learning for Image Recognition", "where": "v1, PDF p. 2. §2, Residual Representations, describes multigrid correction between scales.", "url": "https://arxiv.org/pdf/1512.03385v1#page=2", "date": "2015-12-10"}, {"id": "q-r-train", "title": "Deep Residual Learning for Image Recognition", "date": "2015-12-10", "url": "https://arxiv.org/pdf/1512.03385v1#page=5", "where": "First version, Table 2 and Fig. 4, matched depth on ImageNet"}, {"id": "q-r-block", "title": "Deep Residual Learning for Image Recognition", "date": "2015-12-10", "url": "https://arxiv.org/pdf/1512.03385v1#page=1", "where": "First version, Fig. 1, training and test curves"}, {"id": "q-r-preact", "title": "Identity Mappings in Deep Residual Networks", "date": "2016-03-16", "url": "https://arxiv.org/pdf/1603.05027v1#page=10", "where": "First version, Fig. 5 and Table 3, pre-activation"}, {"id": "q-r-stoch", "title": "Deep Networks with Stochastic Depth", "date": "2016-03-30", "url": "https://arxiv.org/pdf/1603.09382v1#page=1", "where": "First version, abstract, training time and depth at test time"}], "story": [{"key": "origins", "title": "Start with a deep network without shortcuts", "body": "VGG showed how to stack small filters. ResNet used that design for a plain baseline, then added shortcuts for comparison.", "voice": "Credited in the paper", "asOf": "2014 → 2015", "target": "vgg-resnet", "sources": ["r-vgg", "v-depth"]}, {"key": "idea", "title": "Make it easy for extra layers to pass the input", "body": "Figure 1 shows higher training error at 56 plain layers than at 20. The authors ask whether a zero correction makes the identity easier to learn.", "voice": "Authors’ motivation", "asOf": "2015", "target": "resnet", "sources": ["r-train", "r-choice"]}, {"key": "timing", "title": "Why did a deeper network fit its training data worse?", "body": "VGG stacked small filters in 2014. Batch normalization helped train deep plain networks in 2015. ResNet tested what changed when it added shortcuts at the same depth.", "voice": "Reconstruction from papers available at the time", "asOf": "2015-12-10", "target": "bn-resnet", "sources": ["yr-res-vgg", "yr-res-bn", "yr-res-seed-train", "r-train", "q-r-train"]}, {"key": "horizon", "title": "A 2015 question: what happens once a deep net fits?", "body": "At 1,202 layers the network fit the training set but tested worse than at 110. One next test was to vary regularization at fixed depth and data.", "voice": "Proposed test from the first paper", "asOf": "2015-12-10", "target": "resnet", "sources": ["r-then"]}, {"key": "today", "title": "Trace the direct path before changing a block", "body": "Later experiments found that moving the activation changed the result. To compare blocks today, hold depth and training fixed and vary the operation after addition.", "voice": "Later comparison and research lesson", "asOf": "2026-12-04", "target": "preact", "sources": ["i-ablate", "r-choice"]}], "outlook": {"field": "When do extra layers improve classification on new images?", "era": "In 2015, a 1,202-layer residual network reached low training error on CIFAR-10. Its test error exceeded that of the 110-layer network.", "alternative": "A 2016 paper changed the activation order to preserve a direct path after addition.", "bet": "In 2015, stronger regularization offered one experiment for a very deep image classifier. The idea depended on reducing errors on unseen images.", "test": "Hold data, training budget, and block design fixed. Vary regularization at both depths. A persistent test gap weakens the case for regularization alone.", "sources": ["r-then", "r-choice", "i-ablate"]}, "survey": {"scope": "The map traces training degradation and shortcuts in image classification. Dates use first public versions. ResNet appeared in 2015 and at CVPR in 2016. Survey date: 2026-12-04. Annual terms cover AI and deep learning in the two calendar years touching the twelve months before the first public version. Open the calendar to see the dated evidence.", "queries": ["Checked Highway, VGG, and batch normalization against ResNet §§2–3.", "Traced gates through Highway and followed later pre-activation comparisons."], "gaps": ["ResNet §2 also discusses multigrid and residual coding as analogies. They form a separate line of inquiry."]}, "future": {"snapshots": [{"id": "publication", "asOf": "2015-12-10", "era": "On 10 December 2015, the first ResNet paper reported that a 1,202-layer network nearly fit the CIFAR-10 training set yet had 7.93% test error. The 110-layer model averaged 6.61% across five runs. The authors proposed stronger regularization.", "sources": ["ns-res-seed-table", "ns-res-seed-reg"], "branches": [{"id": "res-mask-order", "paper": {"label": "Dropout", "date": "2012-07-03", "sources": ["ns-res-drop-units"]}, "bridge": "Mask the residual branch", "outcome": "Does shuffled skipping win?", "why": "Dropout supplies random masks and the ResNet shortcut carries x, so masking an entire F(x) selects which blocks participate in each step.", "condition": "Train 110- and 1,202-layer CIFAR-10 models, skip only same-shape blocks and use every block at inference.", "test": "Shuffle the same mask list each epoch or cycle through it in a fixed order. Match the active blocks per step and updates per block, and keep a full-depth baseline. If repeated runs meet a prespecified equivalence margin in validation error, shuffling adds little.", "sources": ["ns-res-seed-add", "ns-res-drop-units", "ns-res-seed-reg"], "trend": {"id": "regularization", "label": "Random regularization", "status": "proposal", "mechanism": "Random masks already worked on individual units. The residual path makes masking an entire block a testable choice.", "sources": ["ns-res-drop-units", "ns-res-seed-reg"], "historyIds": ["yr-res-2014-dropout"]}}]}, {"id": "2016-03-30", "asOf": "2016-03-30", "era": "Stochastic depth compared a fixed-depth residual network with random block skipping on CIFAR.", "sources": ["ns-res-stoch-depth"], "branches": [{"id": "res-tested-depth", "paper": {"label": "Stochastic Depth", "date": "2016-03-30", "sources": ["ns-res-stoch-depth"]}, "bridge": "Skip whole blocks at random", "why": "ResNet kept an identity path. The follow-up moved the random mask to the whole residual branch.", "outcome": "A stochastic-depth network with 1,202 layers", "condition": "The fixed-depth baseline comes from the same follow-up study.", "test": "CIFAR-10 test error was 6.72% and 4.91%. Changing only the mask order remains a separate test.", "sources": ["ns-res-stoch-depth"], "trend": {"id": "stochastic-depth", "label": "Stochastic depth", "status": "observed", "mechanism": "The shortcut lets training skip a block. The later paper compares fixed and stochastic depth at 1,202 layers.", "sources": ["ns-res-stoch-depth"], "historyIds": ["yr-res-2014-dropout", "yr-res-2015-deep-optimization"]}}]}, {"id": "today", "asOf": "2026-12-04", "era": "By 2026 researchers could measure signal amplification in residual streams. Coding agents could also propose modules for a fixed ResNet-18.", "sources": ["ns-res-stoch-depth", "ns-res-mhc-gain", "ns-res-agent-ctrl"], "branches": [{"id": "res-two-streams", "paper": {"label": "mHC", "date": "2025-12-31", "sources": ["ns-res-mhc-mix", "ns-res-mhc-gain"]}, "bridge": "Constrain two shortcut streams", "outcome": "Does constrained mixing generalize?", "why": "Use the mHC matrix with unit row and column sums to mix two incoming streams only in the same-shape convolutional blocks supplied by ResNet.", "condition": "Some of the generalization gap must come from amplification across layers. Multiple streams have already been tested in ImageNet vision transformers. This test fixes convolutional blocks.", "test": "At both CIFAR-10 depths compare fixed identity, free mixing and constrained mixing. Match the two-stream width, read/write paths and update budget. Lower gain with validation error equivalent to identity would undermine the generalization hypothesis.", "sources": ["ns-res-seed-add", "ns-res-mhc-gain", "ns-res-hc-vision"], "trend": {"id": "multistream", "label": "Multiple residual streams", "status": "proposal", "mechanism": "mHC constrains mixing in language models. A deep vision network can test gain and classification error separately.", "sources": ["ns-res-mhc-gain"], "historyIds": ["yr-res-2015-deep-optimization"]}}, {"id": "res-shortcut-transfer", "paper": {"label": "AgentNAS", "date": "2026-07-08", "sources": ["ns-res-agent-slots", "ns-res-agent-ctrl"]}, "bridge": "Vary only shortcut placement", "outcome": "Do shortcut layouts transfer?", "why": "Give AgentNAS the same-shape blocks from ResNet and let its interchangeable modules vary only which blocks add x back, isolating shortcut placement for transfer.", "condition": "Fix convolutional blocks, shortcut count and training recipe. Full convolutional cells have already transferred across datasets. Here only the shortcut positions transfer.", "test": "On CIFAR-10, give agent-generated layouts and uniform random search equal candidate budgets, keeping evenly spaced skips as a baseline. Freeze the best positions from each search and retrain on CIFAR-100. A failure to beat both controls across repeated runs weakens the transfer hypothesis.", "sources": ["ns-res-seed-add", "ns-res-agent-ctrl", "ns-res-agent-metric", "ns-res-transfer-cell"], "trend": {"id": "agent-search", "label": "Agentic architecture search", "status": "proposal", "mechanism": "Agents can propose testable modules for a fixed network. Restricting changes to shortcut positions isolates one choice.", "sources": ["ns-res-agent-slots", "ns-res-agent-ctrl"], "historyIds": ["yr-res-2014-deep-conv", "yr-res-2015-deep-optimization"]}}]}]}, "climate": {"published": "2015-12-10", "years": [{"year": 2014, "trends": [{"id": "yr-res-2014-deep-conv", "label": "Deep convolutional vision networks", "signals": ["yr-res-vgg", "yr-res-inception"], "relation": "documented", "note": "§3.3 credits VGG’s stacked 3×3 convolutions for the plain baseline. §2 discusses Inception’s short branch as related work.", "paperSources": ["yr-res-seed-vgg", "yr-res-seed-prior"]}, {"id": "yr-res-2014-dropout", "label": "Dropout regularization", "signals": ["yr-res-rnn-drop", "yr-res-spatial-drop"], "relation": "documented", "note": "§3.4 explicitly omits dropout from training. After the 1,202-layer result, §4.2 proposes trying stronger regularization.", "paperSources": ["yr-res-seed-train", "yr-res-seed-reg"]}, {"id": "yr-res-2014-translation", "label": "Sequence-to-sequence translation", "signals": ["yr-res-rnn-enc", "yr-res-seq2seq"], "relation": "none", "note": "These papers map a source sequence to a target sequence. The seed mentions LSTM gates in its discussion of Highway Networks and gives no evidence of adopting a translation method or task.", "paperSources": ["yr-res-seed-prior", "yr-res-seed-scope"]}, {"id": "yr-res-2014-generative", "label": "Deep generative models", "signals": ["yr-res-latent-gaussian", "yr-res-gan"], "relation": "none", "note": "The signals cover latent-variable models and generators. The seed’s training procedure and recognition experiments contain no latent-posterior or generator training.", "paperSources": ["yr-res-seed-scope", "yr-res-seed-train"]}, {"id": "yr-res-2014-caption", "label": "Image captioning", "signals": ["yr-res-show-tell", "yr-res-visual-align"], "relation": "none", "note": "These models generate sentences from images. ResNet uses COCO for detection and segmentation, with no captioning objective or language decoder in the paper.", "paperSources": ["yr-res-seed-scope", "yr-res-seed-det"]}, {"id": "yr-res-2014-optimizers", "label": "Nonconvex optimization and gradient updates", "signals": ["yr-res-saddles", "yr-res-adam"], "relation": "plausible", "note": "Adaptive updates or curvature information could change the plain network’s training error. §3.4 uses momentum SGD and does not attribute the shortcut to either method.", "paperSources": ["yr-res-seed-train", "yr-res-seed-depth"]}]}, {"year": 2015, "trends": [{"id": "yr-res-2015-deep-optimization", "label": "Normalization and signal flow in deep networks", "signals": ["yr-res-bn", "yr-res-highway", "yr-res-highway-train"], "relation": "documented", "note": "§3.4 uses BN after convolution. §2 discusses Highway’s gated paths as concurrent work and describes ResNet’s identity shortcuts as always open.", "paperSources": ["yr-res-seed-train", "yr-res-seed-prior", "yr-res-seed-vgg"]}, {"id": "yr-res-2015-region-detection", "label": "Region proposals and object detection", "signals": ["yr-res-multiregion", "yr-res-faster", "yr-res-ion"], "relation": "documented", "note": "§4.3 tests backbone transfer in Faster R-CNN. The appendix credits Gidaris and colleagues for part of its box refinement. ION’s 14 December release belongs only to the full-year record.", "paperSources": ["yr-res-seed-det", "yr-res-seed-box"]}, {"id": "yr-res-2015-rl", "label": "Deep reinforcement learning", "signals": ["yr-res-trpo", "yr-res-double-q"], "relation": "none", "note": "TRPO and Double Q-learning learn from actions and rewards. The seed’s training protocol and evaluations contain no policy update or action-value learning.", "paperSources": ["yr-res-seed-scope", "yr-res-seed-train"]}, {"id": "yr-res-2015-vqa", "label": "Visual question answering", "signals": ["yr-res-vqa", "yr-res-stacked-attn"], "relation": "none", "note": "These systems use a question to select visual evidence. ResNet predicts image classes and locations, with no natural-language question or question-answering metric.", "paperSources": ["yr-res-seed-scope", "yr-res-seed-det"]}, {"id": "yr-res-2015-adversarial-generation", "label": "Adversarial image generation", "signals": ["yr-res-lapgan", "yr-res-aae"], "relation": "plausible", "note": "LAPGAN adds generated detail to a coarse image, a concrete analogy to learning the correction F(x). ResNet cites multigrid for its cross-scale example and gives no attribution to adversarial generation.", "paperSources": ["yr-res-seed-multigrid", "yr-res-seed-vgg"]}, {"id": "yr-res-2015-dense-seg", "label": "Segmentation decoders and multi-scale context", "signals": ["yr-res-unet", "yr-res-dilated"], "relation": "plausible", "note": "A residual backbone could feed a decoder or dilated convolutions for pixel prediction. The first ResNet paper reports a COCO segmentation competition result without documenting either segmentation module.", "paperSources": ["yr-res-seed-scope", "yr-res-seed-det"]}]}]}, "problems": {"items": [{"id": "deep-train", "label": "Why can extra layers make training harder?", "origin": "A deeper plain network can have higher training error on the same data.", "sources": ["q-r-block"], "steps": [{"id": "skip", "date": "2015-12-10", "keyword": "Residual skips", "status": "tested", "operation": "Let the input bypass two convolutional layers.", "result": "At 34 layers, ImageNet validation error fell from 28.54% to 25.03%.", "remaining": "Do more layers also help on new examples?", "sources": ["q-r-train", "ns-res-seed-add"]}, {"id": "preact", "date": "2016-03-16", "keyword": "Pre-activation", "status": "tested", "operation": "Move normalization and activation before the weight layers.", "result": "CIFAR-10 test error fell from 5.93% to 5.46% at 164 layers.", "remaining": "How much of the gain comes from easier training?", "sources": ["q-r-preact"]}], "short": "Training depth"}, {"id": "generalize", "label": "Does a trainable deeper network generalize better?", "origin": "The 1,202-layer network fit its training data but had higher test error than the 110-layer network.", "sources": ["ns-res-seed-reg"], "steps": [{"id": "skip", "date": "2015-12-10", "keyword": "Residual skips", "status": "tested", "operation": "Give the 1,202-layer model identity shortcuts.", "result": "CIFAR-10 test error was 7.93%. The best of five 110-layer runs reached 6.43%.", "remaining": "The authors suggest stronger regularization.", "sources": ["ns-res-seed-table", "ns-res-seed-reg"]}, {"id": "stoch", "date": "2016-03-30", "keyword": "Stochastic depth", "status": "tested", "operation": "Skip whole residual branches at random during training.", "result": "In the later paper’s 1,202-layer comparison, error fell from 6.72% to 4.91%.", "remaining": "With updates matched per layer, does shuffling still beat a fixed schedule?", "sources": ["ns-res-stoch-depth"]}], "short": "Generalization"}, {"id": "signal", "label": "Can a signal travel through hundreds of layers?", "origin": "Deep stacks need a path that can carry the input forward.", "sources": ["ns-res-seed-add"], "steps": [{"id": "skip", "date": "2015-12-10", "keyword": "Residual skips", "status": "tested", "operation": "Add the input x back to each residual update.", "result": "Equation 1 gives a direct path. Table 2 compares networks of the same depth.", "remaining": "Activation after addition can still alter the signal.", "sources": ["ns-res-seed-add", "q-r-train"]}, {"id": "preact", "date": "2016-03-16", "keyword": "Pre-activation", "status": "tested", "operation": "Move activation off the path after addition.", "result": "The follow-up tested the clear path at several depths.", "remaining": "Can mixing several paths amplify the signal?", "sources": ["q-r-preact"]}, {"id": "mhc", "date": "2026-12-04", "keyword": "mHC streams", "status": "proposal", "operation": "Borrow mHC’s matrix constraint to limit gain in two residual streams.", "result": "Measure signal gain and validation error in matched deep vision networks.", "remaining": "Does lower gain in a language model transfer to classification accuracy?", "sources": ["ns-res-mhc-gain", "ns-res-mhc-mix"]}], "short": "Signal paths"}, {"id": "budget", "label": "Can training cost less while the final network stays deep?", "origin": "Each update in a deep network runs many layers.", "sources": ["q-r-stoch"], "steps": [{"id": "stoch", "date": "2016-03-30", "keyword": "Stochastic depth", "status": "tested", "operation": "Train a subset of layers per batch. Use the full depth at test time.", "result": "The paper reports shorter training time and test error.", "remaining": "How can the comparison match the update count for every layer?", "sources": ["q-r-stoch", "ns-res-stoch-depth"]}], "short": "Training cost"}, {"id": "search", "label": "Where does a shortcut earn its place?", "origin": "ResNet chose a shortcut layout. A different layout can be tested for transfer.", "sources": ["ns-res-seed-add"], "steps": [{"id": "skip", "date": "2015-12-10", "keyword": "Residual skips", "status": "tested", "operation": "Place shortcuts around groups of convolutions.", "result": "A matched-depth comparison found a gain for this architecture.", "remaining": "The comparison leaves shortcut placement open.", "sources": ["q-r-train", "ns-res-seed-add"]}, {"id": "agentnas", "date": "2026-12-04", "keyword": "AgentNAS", "status": "proposal", "operation": "Fix the blocks and shortcut count. Let an agent propose positions.", "result": "Transfer the layout to a second dataset. Compare random and evenly spaced layouts at the same budget.", "remaining": "AgentNAS also changed other modules. Its results leave the effect of shortcuts open.", "sources": ["ns-res-agent-ctrl", "ns-res-agent-slots", "ns-res-transfer-cell"]}], "short": "Shortcut layout"}], "transfers": [{"step": "2015-12-10~skip", "historyIds": ["yr-res-2014-deep-conv", "yr-res-2015-deep-optimization"], "routes": []}, {"step": "2016-03-16~preact", "historyIds": ["yr-res-2015-deep-optimization"], "routes": []}, {"step": "2016-03-30~stoch", "historyIds": ["yr-res-2014-dropout"], "routes": [{"snapshot": "2016-03-30", "branch": "res-tested-depth"}]}, {"step": "2026-12-04~mhc", "historyIds": ["yr-res-2015-deep-optimization"], "routes": [{"snapshot": "today", "branch": "res-two-streams"}]}, {"step": "2026-12-04~agentnas", "historyIds": ["yr-res-2014-deep-conv"], "routes": [{"snapshot": "today", "branch": "res-shortcut-transfer"}]}]}}}
 </script>
 <script>
 'use strict';
@@ -848,6 +362,18 @@
       brand: 'AhaMetro · 灵感地铁', all: '全图', seed: '种子论文', paper: '论文站点', edge: '论文关系',
       story: '想法怎么来的', locale: '切换为英文', lanes: '筛选研究线路', year: '年份',
       direction: '阅读方向', horizontal: '横向 →', vertical: '纵向 ↓',
+      mapViews:'选择地图', past:'来时的路', future:'未来的路', dates:'选择观察日期', publication:'发表时', today:'今天',
+      futureLegend:'★ 已发表论文 · 虚线连接相关变化与分支，终点注明已有后作或待检验组合', published:'★ 已发表', ideaNode:'研究设想', originNode:'本作',
+      eraEvidence:'时代依据', futureBridge:'互补操作', fit:'结合点', proposed:'预期结果', requires:'关键前提', reassess:'什么观察会改变判断',
+      branchEvidence:'分支依据', futureLink:'本分支链接',
+      climate:'发表前的 AI 圈', periods:'观察范围', yearGroup:'年度', pre6:'前 6 个月', pre12:'前 12 个月', wholeYear:'全年',
+      publishedOn:'首次公开', curated:'已收录关键词', beforeRule:'发表当天及以后的事件只作对照。', zeroRule:'零条表示本图在这个范围没有收录。',
+      inWindow:'窗口内有观察', earlier:'窗口前已出现', unclear:'日期范围跨界', noEvent:'窗口内无已核观察', later:'发表当天或以后',
+      ds:'原文有据', ps:'可能有关', ns:'未见直接联系', unproved:'联系待证', paperProof:'论文联系的原文', timeSources:'当时的记录', earlierSources:'更早的记录', contextSources:'发表当天及以后', uncertainSources:'日期精度不足',
+      otherYear:'其他年度的观察',
+      emptyClimate:'这个范围暂无已收录的年度关键词。', closeTrend:'收起关键词', futureFromTrend:'这个词通往的后续分支', fromTrend:'这个变化打开了什么路', backTrend:'查看此前的年度关键词',
+      observed:'已有后作', proposal:'待检验的组合', climateLink:'这个关键词的链接',
+      timeSkip:'部分记录因日期缺失、日期无效、晚于观察日或缺少相应原文，已略去。', noFuture:'此图没有可用的未来观察档。', unknownClimate:'此图没有对应的年度关键词。',
       readFive: '沿五问阅读', perspective: '时间视角', questions: {origins:'来路', idea:'灵感', timing:'为什么是当时', horizon:'当时的下一步', today:'今天的启发'},
       crossing: '轨道交会', pickEdge: '选择要看的关系',
       choice: '本文的设计选择', neutral: {compare:'实验对照', context:'背景引用', parallel:'制图者对照', pending:'待核'},
@@ -866,6 +392,18 @@
       brand: 'AhaMetro', all: 'All lines', seed: 'Seed paper', paper: 'Paper station', edge: 'Paper relationship',
       story: 'Where the idea came from', locale: 'Switch to Chinese', lanes: 'Filter research lines', year: 'Years',
       direction: 'Reading direction', horizontal: 'Horizontal →', vertical: 'Vertical ↓',
+      mapViews:'Choose a map', past:'The road here', future:'The road ahead', dates:'Choose an observation date', publication:'At publication', today:'Today',
+      futureLegend:'★ Published paper · Dashed paths connect related changes to reported follow-ups or proposed combinations', published:'★ Published', ideaNode:'Hypothesis', originNode:'Seed paper',
+      eraEvidence:'Evidence at this date', futureBridge:'Operation to combine', fit:'How they fit', proposed:'Expected outcome', requires:'Key condition', reassess:'What would change the judgment',
+      branchEvidence:'Evidence for this branch', futureLink:'Link to this branch',
+      climate:'AI before publication', periods:'Observation window', yearGroup:'Calendar year', pre6:'Previous 6 months', pre12:'Previous 12 months', wholeYear:'Full year',
+      publishedOn:'First public date', curated:'curated keywords', beforeRule:'Events on or after publication appear as context.', zeroRule:'Zero means this map has no record in that range.',
+      inWindow:'Observed in the window', earlier:'Already present', unclear:'Date spans a boundary', noEvent:'No verified observation in the window', later:'On or after publication',
+      ds:'Documented', ps:'Plausible link', ns:'No direct link found', unproved:'Link unverified', paperProof:'Paper evidence for the link', timeSources:'Contemporary records', earlierSources:'Earlier records', contextSources:'On or after publication', uncertainSources:'Imprecisely dated records',
+      otherYear:'Observations from another year',
+      emptyClimate:'No curated annual keywords in this range.', closeTrend:'Close keyword', futureFromTrend:'Later branches that use this keyword', fromTrend:'What opened this route', backTrend:'See the earlier annual keyword',
+      observed:'Reported follow-up', proposal:'Proposed combination', climateLink:'Link to this keyword',
+      timeSkip:'Some records were omitted because their dates or primary sources could not establish availability by the observation date.', noFuture:'This map has no available future snapshot.', unknownClimate:'This map has no matching annual keyword.',
       readFive: 'Five questions', perspective: 'As of', questions: {origins:'Origins', idea:'The idea', timing:'Why then?', horizon:'Next steps then', today:'Lessons today'},
       crossing: 'Overlapping tracks', pickEdge: 'Choose a relationship',
       choice: 'This paper’s choice', neutral: {compare:'Comparison', context:'Background', parallel:'Map author’s comparison', pending:'Unverified'},
@@ -876,7 +414,7 @@
       more: n => 'Show ' + n + ' more', idle: 'Select a paper or a relationship', evidence: 'Details',
       types: {build:'Adopts or adapts', inspire:'Stated inspiration', compare:'Experimental comparison', context:'Background citation', parallel:'Map author’s comparison', pending:'Unverified'},
       survey: 'Search scope and gaps', scope: 'Scope', queries: 'Search terms', gaps: 'Missing evidence',
-      outlook: 'What could change next', field: 'Research question', era: 'Conditions today', alternative: 'Alternative', bet: 'Prediction', test: 'How to test it',
+      outlook: 'What could change next', field: 'Research question', era: 'What changed, and when', alternative: 'Alternative', bet: 'Prediction', test: 'How to test it',
       bad: 'The map data could not be read. Check the JSON in map-data.', empty: 'There are no paper stations to draw yet.',
       skipped: n => n + ' incomplete or unmatched data item' + (n === 1 ? ' was' : 's were') + ' skipped.', unknownLink: 'This address names an unknown station or relationship. Showing the full map.'
     }
@@ -909,12 +447,31 @@
   function safeURL(value) {
     try {
       const url = new URL(str(value));
-      return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+      return ['http:', 'https:'].includes(url.protocol) && url.hostname && url.port!=='0' ? url.href : '';
     } catch { return ''; }
+  }
+  const actualDay = new Date().toISOString().slice(0,10);
+  function monthDays(y,m) {
+    return m === 2 ? (y%4 === 0 && (y%100 !== 0 || y%400 === 0) ? 29 : 28) : [4,6,9,11].includes(m) ? 30 : 31;
+  }
+  const isoDay = (y,m,d) => String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  function dateRange(value) {
+    const parts = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(str(value));
+    if (!parts) return null;
+    const y=Number(parts[1]), m=Number(parts[2] || 1), d=Number(parts[3] || 1);
+    if (y < 1 || m < 1 || m > 12 || d < 1 || d > monthDays(y,m)) return null;
+    const endMonth = parts[2] ? m : 12;
+    return {first:isoDay(y,m,d),last:isoDay(y,endMonth,parts[3] ? d : monthDays(y,endMonth)),exact:!!parts[3]};
+  }
+  function exactDay(value) { const d=dateRange(value); return d?.exact ? d.last : ''; }
+  function monthsBefore(date,n) {
+    const [y,m,d]=date.split('-').map(Number), serial=y*12+m-1-n;
+    const year=Math.floor(serial/12), month=(serial%12+12)%12+1;
+    return isoDay(year,month,Math.min(d,monthDays(year,month)));
   }
   // Normalize once. Maps keep author-supplied IDs out of CSS selectors and element IDs.
   function readMap(raw) {
-    let skipped = 0;
+    let skipped = 0, temporalOmission = false;
     function index(rows, accept) {
       const byId = new Map();
       for (const row of arr(rows)) {
@@ -925,7 +482,7 @@
       }
       return byId;
     }
-    const sources = index(raw.sources, (r, id) => ({id, title:str(r.title), where:str(r.where), url:safeURL(r.url)}));
+    const sources = index(raw.sources, (r, id) => ({id, title:str(r.title), where:str(r.where), date:str(r.date), range:dateRange(r.date), url:safeURL(r.url)}));
     function refs(value) {
       return [...new Set(strings(value))].filter(id => {
         if (sources.has(id)) return true;
@@ -965,7 +522,71 @@
     const survey = raw.survey || {}, forecast = raw.outlook || {};
     const outlook = {sources:refs(forecast.sources)};
     for (const key of ['field', 'era', 'alternative', 'bet', 'test']) outlook[key] = str(forecast[key]);
-    return {title:str(raw.title), question:str(raw.question), seed, lanes, nodes, edges, sources, story, questionSteps, order, incident, skipped,
+    const seedYear = nodes.get(seed)?.year;
+    const horizon = exactDay(story.find(s=>s.key === 'horizon')?.asOf);
+    const snapshots = arr(raw.future?.snapshots);
+    const publication = exactDay(snapshots.find(s=>s?.id === 'publication')?.asOf);
+    const climateDate = exactDay(raw.climate?.published);
+    const plausibleFirst = date => date && date<=actualDay && (!seedYear || Number(date.slice(0,4))===seedYear);
+    const firstPublic = [horizon,publication,climateDate].find(plausibleFirst) || '';
+    const statedToday = exactDay(snapshots.find(s=>s?.id === 'today')?.asOf);
+    const latest = statedToday && statedToday <= actualDay && (!firstPublic || statedToday >= firstPublic) ? statedToday : actualDay;
+    function timeSkip() { temporalOmission = true; return null; }
+    function evidenceBy(ids,cutoff) {
+      if (!Array.isArray(ids) || !ids.length) return timeSkip();
+      const list = [];
+      for (const key of ids) {
+        const s=sources.get(str(key));
+        if (!s?.url || !s.range || s.range.last > cutoff) return timeSkip();
+        if (!list.includes(s.id)) list.push(s.id);
+      }
+      return list;
+    }
+    const future = index(raw.future?.snapshots, (row,id) => {
+      const asOf = exactDay(row.asOf), floor = firstPublic || (seedYear ? isoDay(seedYear,12,31) : '');
+      if (!asOf || asOf > actualDay || !(['publication','today'].includes(id) || id === asOf)) return timeSkip();
+      if (id === 'publication' && ((horizon && horizon !== asOf) || (seedYear && Number(asOf.slice(0,4)) !== seedYear))) return timeSkip();
+      if (id !== 'publication' && ((floor && asOf < floor) || (id !== 'today' && asOf > latest))) return timeSkip();
+      const eraSources=evidenceBy(row.sources,asOf);
+      if (!str(row.era) || !eraSources) return timeSkip();
+      const branches = index(row.branches, (r,branchId) => {
+        const p = r.paper || {}, date = str(p.date), label = str(p.label);
+        const span=dateRange(date), paperSources=evidenceBy(p.sources,asOf), branchSources=evidenceBy(r.sources,asOf);
+        if (!label || !span || span.last > asOf || !paperSources || !branchSources || ![r.bridge,r.outcome,r.condition,r.test].every(v=>!!str(v))) return timeSkip();
+        let trend=null;
+        if (r.trend != null) {
+          const tr=r.trend, trSources=evidenceBy(tr.sources,asOf);
+          if (!trSources || !str(tr.id) || !str(tr.label) || !str(tr.mechanism) || !['observed','proposal'].includes(tr.status)) return timeSkip();
+          trend={id:str(tr.id),label:str(tr.label),mechanism:str(tr.mechanism),status:tr.status,sources:trSources,historyIds:[...new Set(strings(tr.historyIds))]};
+        }
+        return {id:branchId,paper:{label,date,sources:paperSources},bridge:str(r.bridge),outcome:str(r.outcome),trend,
+          why:str(r.why),condition:str(r.condition),test:str(r.test),sources:branchSources};
+      });
+      if (!branches.size) return null;
+      return {id,asOf,era:str(row.era),sources:eraSources,branches};
+    });
+    const years=new Map(), trends=new Map();
+    if (raw.climate) {
+      if (!climateDate || climateDate > actualDay || (horizon && horizon!==climateDate) || (publication && publication!==climateDate) ||
+          (seedYear && Number(climateDate.slice(0,4))!==seedYear)) timeSkip();
+      else for (const group of arr(raw.climate.years)) {
+        const year=group?.year;
+        if (!Number.isInteger(year) || year < 1 || year > Number(actualDay.slice(0,4)) || years.has(year)) { skipped++; continue; }
+        const rows=[];
+        for (const r of arr(group.trends)) {
+          const id=str(r?.id), label=str(r?.label);
+          if (!id || !label || trends.has(id) || !['documented','plausible','none'].includes(r.relation)) { skipped++; continue; }
+          const signals=refs(r.signals).filter(i=>{const s=sources.get(i); if(s.url && s.range && s.range.last<=actualDay) return true; timeSkip(); return false;});
+          const proof=refs(r.paperSources).filter(i=>{const s=sources.get(i); if(s.url && s.range && s.range.last<=climateDate) return true; timeSkip(); return false;});
+          const item={id,label,year,relation:r.relation,note:str(r.note),signals,proof,complete:
+            signals.length===new Set(arr(r.signals)).size && proof.length===new Set(arr(r.paperSources)).size};
+          rows.push(item); trends.set(id,item);
+        }
+        if (rows.length) years.set(year,rows);
+      }
+    }
+    return {title:str(raw.title), question:str(raw.question), seed, lanes, nodes, edges, sources, story, questionSteps, order, incident, skipped, future, temporalOmission,
+      climate:{published:climateDate,years,trends},
       survey:{scope:str(survey.scope), queries:strings(survey.queries), gaps:strings(survey.gaps)}, outlook};
   }
   const initialHash = new URLSearchParams(location.hash.slice(1));
@@ -994,6 +615,8 @@
     sheet:false, origin:null, storyIndex:0, fragmentLang:initialHash.has('lang'),
     direction:validLayout(initialHash.get('layout')) || validLayout(initialQuery.get('layout')), fragmentLayout:!!validLayout(initialHash.get('layout'))};
   const readingDirection = () => state.direction || (defaultVertical.matches ? 'vertical' : 'horizontal');
+  const futureState = {active:false,snapshot:null,branch:null,open:false,origin:null};
+  const climateState = {open:false,period:'12',year:null,trend:null};
   let layout, drawn = new Map(), touchBands = new Map(), measuredWidth = -1, measuredDirection, renderFrame = 0;
   function names(edge) {
     const joiner = ['build', 'inspire'].includes(edge.kind) ? ' → ' : t.and;
@@ -1021,20 +644,21 @@
     }
     return group;
   }
-  function references(ids) {
+  function references(ids, heading = t.refs, showDates = false) {
     const section = element('section', 'references');
-    section.append(element('h3', '', t.refs));
+    section.append(element('h3', '', heading));
     if (!ids.length) { section.append(element('p', 'meta', t.noRefs)); return section; }
     section.append(moreRows(ids, id => {
       const source = data.sources.get(id), row = element('p', 'source');
       const title = source.title || source.url || id;
+      const where = [source.where,showDates ? source.date : ''].filter(Boolean).join(' · ');
       if (source.url) {
         const link = element('a', '', title);
         link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.dataset.source = id;
-        if (source.where) link.setAttribute('aria-label', title + ' · ' + source.where);
+        if (where) link.setAttribute('aria-label', title + ' · ' + where);
         row.append(link);
       } else row.append(document.createTextNode(title));
-      if (source.where) row.append(element('span', 'where', source.where));
+      if (where) row.append(element('span', 'where', where));
       return row;
     }, 2));
     return section;
@@ -1061,6 +685,11 @@
     $('language').lang = locale === 'zh' ? 'en' : 'zh-CN';
     $('language').setAttribute('aria-label', t.locale); $('language').hidden = packs.size < 2;
     $('directions').setAttribute('aria-label',t.direction);
+    $('map-switch').hidden = !data.future.size; $('map-switch').setAttribute('aria-label',t.mapViews);
+    $('history-toggle').textContent = t.past; $('future-toggle').textContent = t.future;
+    $('snapshot-switch').setAttribute('aria-label',t.dates); $('future-map').setAttribute('aria-label',t.future);
+    $('future-window').setAttribute('aria-label',t.future); $('future-legend').textContent = t.futureLegend;
+    $('era-button').textContent = t.eraEvidence + ' ↗'; $('future-close').setAttribute('aria-label',t.close); $('future-close').title = t.close + ' (Esc)';
     $('story-toggle').hidden = !data.story.length; $('close').setAttribute('aria-label', t.close); $('close').title = t.close + ' (Esc)';
     const guide = $('guide');
     guide.hidden = !data.story.length; guide.setAttribute('aria-label', guideLabel);
@@ -1092,7 +721,317 @@
     if (data.outlook.sources.length) outlook.append(references(data.outlook.sources));
     $('survey').hidden = !survey.childElementCount; $('outlook').hidden = !outlook.childElementCount;
     $('application').hidden = !data.nodes.size;
-    notice(data.nodes.size ? (data.skipped ? t.skipped(data.skipped) : '') : t.empty);
+    notice(data.nodes.size ? (data.temporalOmission ? t.timeSkip : data.skipped ? t.skipped(data.skipped) : '') : t.empty);
+    renderClimate();
+  }
+  function climateEvidence(trend,period) {
+    const published=data.climate.published, yearStart=isoDay(trend.year,1,1), yearEnd=isoDay(trend.year,12,31);
+    const windowStart=period==='year' ? yearStart : monthsBefore(published,Number(period));
+    const start=windowStart>yearStart ? windowStart : yearStart;
+    const current=[], earlier=[], later=[], uncertain=[], other=[];
+    for (const id of trend.signals) {
+      const range=data.sources.get(id).range;
+      if (range.first>=published) later.push(id);
+      else if (range.last>=published) uncertain.push(id);
+      else if (range.first>yearEnd) other.push(id);
+      else if (range.last>yearEnd) uncertain.push(id);
+      else if (range.last<start) earlier.push(id);
+      else if (range.first<start) uncertain.push(id);
+      else current.push(id);
+    }
+    const validPrior=current.length+earlier.length>0;
+    const temporal=current.length ? t.inWindow : earlier.length ? t.earlier : uncertain.length ? t.unclear : later.length ? t.later : other.length ? t.otherYear : t.noEvent;
+    const clean=trend.complete && validPrior && !later.length && !uncertain.length && !other.length;
+    const documented=clean && trend.relation==='documented' && trend.proof.length>0;
+    const plausible=clean && trend.relation==='plausible';
+    let relation=t.ns;
+    if (documented) relation=t.ds;
+    else if (plausible) relation=t.ps;
+    else if (validPrior && trend.relation!=='none') relation=t.unproved;
+    return {current,earlier,later,uncertain,other,temporal,relation,canQuote:clean && (documented || plausible || trend.relation==='none')};
+  }
+  function futureMatches(id) {
+    const matches=[];
+    for (const snap of data.future.values()) for (const b of snap.branches.values()) {
+      if (b.trend?.historyIds.includes(id)) matches.push([snap,b]);
+    }
+    return matches.sort((a,b)=>a[0].asOf.localeCompare(b[0].asOf));
+  }
+  function climateYears() {
+    const all=[...data.climate.years.keys()].sort((a,b)=>b-a);
+    if (climateState.period==='year') return all.includes(climateState.year) ? [climateState.year] : [];
+    const upper=Number(data.climate.published.slice(0,4)), lower=Number(monthsBefore(data.climate.published,Number(climateState.period)).slice(0,4));
+    return all.filter(y=>y>=lower && y<=upper);
+  }
+  function climateDetail(trend,e) {
+    const panel=element('div','climate-detail'); panel.id='climate-detail';
+    const head=element('h4','',trend.label+' · '+e.relation);
+    head.id='climate-detail-title'; head.tabIndex=-1; panel.append(head);
+    if (e.canQuote && trend.note) panel.append(element('p','',trend.note));
+    for (const [ids,title] of [[e.current,t.timeSources],[e.earlier,t.earlierSources],[e.other,t.otherYear],[e.uncertain,t.uncertainSources],[e.later,t.contextSources]]) {
+      if (ids.length) panel.append(references(ids,title,true));
+    }
+    if (e.canQuote && trend.proof.length) panel.append(references(trend.proof,t.paperProof,true));
+    const links=futureMatches(trend.id);
+    if (links.length) {
+      panel.append(element('h4','',t.futureFromTrend));
+      for (const [snap,b] of links) {
+        const route=action(snap.asOf+' · '+b.trend.label+' → '+b.outcome,()=>enterFuture(snap.id,b.id,true),'text-button climate-route');
+        route.dataset.climateFuture=b.id; route.dataset.snapshotTarget=snap.id; panel.append(route);
+      }
+    }
+    const link=element('a','permalink',t.climateLink); link.href='#'+fragment(null);
+    const close=action(t.closeTrend,()=>{climateState.trend=null;renderClimate();updateAddress();
+      [...$('climate-results').querySelectorAll('[data-climate-trend]')].find(b=>b.dataset.climateTrend===trend.id)?.focus({preventScroll:true});});
+    panel.append(link,document.createTextNode(' · '),close); return panel;
+  }
+  function renderClimate() {
+    const c=data.climate, box=$('climate-panel');
+    box.hidden=!c.trends.size; $('climate-toggle').textContent=t.climate;
+    if (!c.trends.size) {climateState.open=false;climateState.trend=null;return;}
+    $('climate-toggle').setAttribute('aria-expanded',String(climateState.open)); $('climate-body').hidden=!climateState.open;
+    if (!climateState.open) return;
+    $('climate-periods').setAttribute('aria-label',t.periods);
+    for (const b of $('climate-periods').children) {
+      b.textContent=({'6':t.pre6,'12':t.pre12,year:t.wholeYear})[b.dataset.period];
+      b.setAttribute('aria-pressed',String(b.dataset.period===climateState.period));
+    }
+    const all=[...c.years.keys()].sort((a,b)=>b-a), picker=$('climate-year');
+    if (!c.years.has(climateState.year)) climateState.year=all.find(y=>y<=Number(c.published.slice(0,4))) ?? all[0];
+    picker.hidden=climateState.period!=='year'; picker.setAttribute('aria-label',t.yearGroup); picker.replaceChildren();
+    for (const year of all) {const option=element('option','',year);option.value=String(year);option.selected=year===climateState.year;picker.append(option);}
+    const listed=climateYears(), chosen=c.trends.get(climateState.trend);
+    if (!chosen || !listed.includes(chosen.year)) climateState.trend=null;
+    const windowText=climateState.period==='year' ? isoDay(climateState.year,1,1)+' – '+isoDay(climateState.year,12,31) :
+      monthsBefore(c.published,Number(climateState.period))+' ≤ t < '+c.published;
+    const archive=String(all[all.length-1])+(all.length>1?'–'+all[0]:'')+' · '+c.trends.size+' '+t.curated;
+    $('climate-caption').textContent=t.publishedOn+' · '+c.published+'  |  '+windowText+'  |  '+archive+'. '+t.beforeRule+' '+t.zeroRule;
+    const result=$('climate-results'); result.replaceChildren();
+    if (!listed.length) result.append(element('p','meta',t.emptyClimate));
+    for (const year of listed) {
+      const rows=c.years.get(year),group=element('section','climate-year');
+      group.append(element('h3','',year+' · '+rows.length+' '+t.curated));
+      for (const trend of rows) {
+        const e=climateEvidence(trend,climateState.period),isOpen=climateState.trend===trend.id;
+        const b=action('',()=>{climateState.trend=isOpen ? null : trend.id;renderClimate();updateAddress();
+          const current=[...result.querySelectorAll('[data-climate-trend]')].find(x=>x.dataset.climateTrend===trend.id);
+          (isOpen ? current : $('climate-detail-title'))?.focus({preventScroll:true});},'climate-item');
+        b.dataset.climateTrend=trend.id; b.setAttribute('aria-expanded',String(isOpen));
+        if (isOpen) b.setAttribute('aria-controls','climate-detail');
+        const event=data.sources.get(e.current[0]||e.earlier[0]||(climateState.period==='year' && (e.later[0]||e.uncertain[0])));
+        const context=e.canQuote && trend.note ? trend.note : event ? [event.date,event.title || event.where].filter(Boolean).join(' · ') : e.temporal;
+        b.append(element('strong','',trend.label),element('span','climate-fact',context),
+          element('span','climate-status',(event ? e.temporal+' · ' : '')+e.relation));
+        group.append(b);
+        if (isOpen) group.append(climateDetail(trend,e));
+      }
+      result.append(group);
+    }
+  }
+  function openClimate(id=null,focus=false,write=true) {
+    if (!data.climate.trends.size) return;
+    if (futureState.active) enterHistory(false);
+    climateState.open=true;
+    const trend=data.climate.trends.get(id);
+    if (trend) {
+      if (climateState.period==='year' || !climateYears().includes(trend.year)) {climateState.period='year';climateState.year=trend.year;}
+      climateState.trend=trend.id;
+    } else climateState.trend=null;
+    if (state.sheet) {state.sheet=false;renderCard();}
+    renderClimate(); if (write) updateAddress();
+    if (focus) ($('climate-detail-title') || $('climate-toggle')).focus();
+  }
+  function mapVisibility(wantsFuture) {
+    const future = wantsFuture && data.future.size > 0;
+    futureState.active = future;
+    $('history-pane').hidden = future; $('future-pane').hidden = !future;
+    $('atlas').classList.toggle('atlas-future',future);
+    $('history-toggle').setAttribute('aria-pressed',String(!future));
+    $('future-toggle').setAttribute('aria-pressed',String(future));
+    const slot = $(future ? 'future-direction-slot' : 'history-direction-slot');
+    if ($('directions').parentElement !== slot) slot.append($('directions'));
+    for (const b of $('directions').children) b.setAttribute('aria-controls',future ? 'future-board' : 'chart');
+  }
+  function selectedSnapshot() {
+    return data.future.get(futureState.snapshot) || data.future.get('today') ||
+      [...data.future.values()].sort((a,b) => b.asOf.localeCompare(a.asOf))[0];
+  }
+  function futureLabel(s) { return s.id === 'publication' ? t.publication : s.id === 'today' ? t.today : s.asOf; }
+  function futureNode(kind, meta, label, handler) {
+    const b = action('',handler,'future-node '+kind);
+    b.append(element('small','',meta),element('strong','',label));
+    b.title = label; b.setAttribute('aria-controls','future-dock');
+    return b;
+  }
+  function futureRails() {
+    if (!futureState.active) return;
+    const board = $('future-board'), rails = $('future-rails'), seed = $('future-seed');
+    if (!rails || !seed || !board.clientWidth) return;
+    const frame = board.getBoundingClientRect(), vertical = board.dataset.layout === 'vertical';
+    function box(el) {
+      const r = el.getBoundingClientRect(), x = r.left-frame.left, y = r.top-frame.top;
+      return {x,y,r:x+r.width,b:y+r.height,cx:x+r.width/2,cy:y+r.height/2};
+    }
+    const root = box(seed), paths = document.createDocumentFragment();
+    rails.setAttribute('viewBox','0 0 '+frame.width+' '+frame.height);
+    for (const row of board.querySelectorAll('.future-row')) {
+      const paper = row.querySelector('.future-paper'), end = row.querySelector('.future-idea');
+      const a = box(paper), b = box(end), bridge = box(row.querySelector('.future-bridge'));
+      const midX = (root.r+a.x)/2;
+      const before = vertical ? 'M'+root.x+' '+root.cy+'H10V'+a.cy+'H'+a.x :
+        'M'+root.r+' '+root.cy+'H'+midX+'V'+a.cy+'H'+a.x;
+      const after = vertical ? 'M'+(a.x+8)+' '+a.b+'V'+b.y+' M'+(a.x+8)+' '+bridge.cy+'H'+bridge.x :
+        'M'+a.r+' '+a.cy+'H'+b.x;
+      paths.append(vector('path',{d:before}),vector('path',{d:after}));
+      const hit = vector('path',{d:after,class:'future-hit'});
+      hit.addEventListener('click',() => openFutureCard(row.dataset.row,paper));
+      paths.append(hit);
+    }
+    rails.replaceChildren(paths);
+  }
+  function futureOrientation() {
+    const direction = readingDirection(); $('future-board').dataset.layout = direction;
+    for (const b of $('directions').children) b.setAttribute('aria-pressed',String(b.dataset.layoutChoice === direction));
+    futureRails();
+  }
+  function renderFutureCard() {
+    const snap = selectedSnapshot(), branch = snap?.branches.get(futureState.branch), copy = $('future-copy');
+    if (!snap) return;
+    const seed = data.nodes.get(data.seed);
+    $('future-dock').classList.toggle('open',futureState.open); $('atlas').classList.toggle('with-sheet',futureState.open);
+    $('future-close').hidden = !futureState.open; $('future-dock').scrollTop = 0; copy.replaceChildren();
+    $('future-kicker').textContent = (branch ? branch.trend?.status==='observed' ? t.observed : t.proposal : t.perspective) + ' · ' + snap.asOf;
+    $('future-title').textContent = branch ? branch.outcome : futureLabel(snap);
+    if (branch) {
+      const paper = section(t.published + ' · ' + branch.paper.date,branch.paper.label), operation = section(t.futureBridge,branch.bridge);
+      paper.lastElementChild.id = 'future-paper-title'; operation.lastElementChild.id = 'future-operation';
+      paper.lastElementChild.tabIndex = operation.lastElementChild.tabIndex = -1;
+      copy.append(paper,references(branch.paper.sources,t.refs,true),operation);
+      if (branch.why) copy.append(section(t.fit,branch.why));
+      if (branch.trend) {
+        const tr=branch.trend, panel=section(t.fromTrend,tr.label+' · '+tr.mechanism);
+        panel.lastElementChild.id='future-trend-title';panel.lastElementChild.tabIndex=-1;
+        panel.append(references(tr.sources,t.refs,true));
+        for (const id of tr.historyIds) {
+          const earlier=data.climate.trends.get(id);
+          if (!earlier) continue;
+          const back=action(t.backTrend+' · '+earlier.year+' '+earlier.label,()=>openClimate(id,true),'text-button climate-route');
+          back.dataset.historyId=id;panel.append(back);
+        }
+        copy.append(panel);
+      }
+      if (branch.condition) copy.append(section(t.requires,branch.condition));
+      if (branch.test) copy.append(section(t.reassess,branch.test));
+      if (branch.sources.length) copy.append(references(branch.sources,t.branchEvidence,true));
+      const epoch = element('details'); epoch.append(element('summary','',t.eraEvidence+' · '+snap.asOf));
+      if (snap.era) epoch.append(element('p','meta',snap.era));
+      epoch.append(references(snap.sources,t.refs,true)); copy.append(epoch);
+      const link = element('a','permalink',t.futureLink); link.href = '#'+fragment(null); copy.append(link);
+    } else {
+      if (snap.era) copy.append(element('p','lede',snap.era));
+      copy.append(references(snap.sources,t.eraEvidence,true));
+      if (seed) {
+        const datedSeed=seed.sources.filter(id=>{const s=data.sources.get(id);return s?.url && s.range && s.range.last<=snap.asOf;});
+        if (datedSeed.length) copy.append(section(t.originNode+' · '+seed.label,seed.choice || seed.change || seed.title),references(datedSeed,t.refs,true));
+      }
+    }
+    for (const row of $('future-board').querySelectorAll('.future-row')) {
+      const chosen = row.dataset.row === branch?.id; row.classList.toggle('current',chosen);
+      for (const b of row.querySelectorAll('button')) b.setAttribute('aria-pressed',String(chosen));
+    }
+  }
+  function futureOrigin(fallback) {
+    const origin = futureState.origin;
+    if (origin?.element?.isConnected) return origin.element;
+    if (origin?.branch) {
+      const match = [...$('future-board').querySelectorAll('[data-future-branch]')]
+        .find(b => b.dataset.futureBranch === origin.branch && b.dataset.part === origin.part);
+      if (match) return match;
+    }
+    return $(origin?.id || '') || fallback;
+  }
+  function openFutureCard(id, trigger, write = true) {
+    const snap = selectedSnapshot();
+    if (!snap) return;
+    futureState.branch = snap.branches.has(id) ? id : null; futureState.open = true;
+    if (trigger) futureState.origin = {element:trigger,branch:trigger.dataset.futureBranch,part:trigger.dataset.part,id:trigger.id};
+    renderFutureCard(); if (write) updateAddress();
+    const focus = trigger?.dataset.part === 'paper' ? $('future-paper-title') : trigger?.dataset.part === 'bridge' ? $('future-operation') :
+      trigger?.dataset.part === 'trend' ? $('future-trend-title') : $('future-title');
+    (focus || $('future-title')).focus({preventScroll:true});
+    if (focus) {
+      const panel = $('future-dock'), r = focus.getBoundingClientRect(), box = panel.getBoundingClientRect();
+      if (r.bottom > box.bottom) panel.scrollTop += r.bottom-box.bottom+12;
+    }
+    const row = $('future-board').querySelector('.future-row.current');
+    const spot = trigger?.closest('.future-row') ? trigger : row?.querySelector('.future-paper') || $('future-seed');
+    const region = $('future-window');
+    if (spot && screen.matches) {
+      let bounds = region.getBoundingClientRect();
+      const topOfSheet = $('future-dock').getBoundingClientRect().top;
+      if (topOfSheet-bounds.top < 75 || bounds.bottom < 45) {window.scrollBy(0,bounds.top-12); bounds = region.getBoundingClientRect();}
+      const mark = spot.getBoundingClientRect(), visible = Math.max(44,Math.min(bounds.height,topOfSheet-bounds.top));
+      if (mark.top < bounds.top || mark.bottom > bounds.top+visible) region.scrollTop += (mark.top+mark.bottom)/2-bounds.top-visible/2;
+    } else if (spot && !trigger) spot.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  function closeFutureCard() {
+    const goBack = futureOrigin($('future-toggle'));
+    futureState.branch = null; futureState.open = false; renderFutureCard(); updateAddress();
+    goBack?.focus({preventScroll:true});
+  }
+  function renderFuture() {
+    const snap = selectedSnapshot();
+    if (!snap) return;
+    futureState.snapshot = snap.id;
+    if (!snap.branches.has(futureState.branch)) futureState.branch = null;
+    const buttons = $('snapshot-switch'); buttons.replaceChildren();
+    for (const choice of [...data.future.values()].sort((a,b) => a.asOf.localeCompare(b.asOf))) {
+      const label = futureLabel(choice);
+      const b = action(label === choice.asOf ? label : label+' · '+choice.asOf,() => {
+        enterFuture(choice.id,null,false);
+        [...buttons.children].find(el => el.dataset.snapshot === choice.id)?.focus({preventScroll:true});
+      },'snapshot-button');
+      b.dataset.snapshot=choice.id; b.setAttribute('aria-pressed',String(choice.id===snap.id)); buttons.append(b);
+    }
+    $('future-era').textContent = snap.era;
+    const board = $('future-board'), seed = data.nodes.get(data.seed), branches = element('div','future-rows');
+    const root = futureNode('future-seed',t.originNode+' · '+seed.year,seed.label,event=>openFutureCard(null,event.currentTarget));
+    root.id='future-seed';
+    board.replaceChildren(vector('svg',{id:'future-rails',class:'future-rails','aria-hidden':'true'}),root,branches);
+    for (const b of snap.branches.values()) {
+      const row=element('div','future-row'); row.dataset.row=b.id;
+      const open=event=>openFutureCard(b.id,event.currentTarget);
+      const paper=futureNode('future-paper',t.published+' · '+b.paper.date,b.paper.label,open);
+      const bridge=action(b.bridge,open,'future-bridge'); bridge.setAttribute('aria-controls','future-dock');
+      const idea=futureNode('future-idea',b.trend?.status==='observed' ? t.observed : t.proposal,b.outcome,open);
+      idea.classList.toggle('reported',b.trend?.status==='observed');
+      for (const [button,part] of [[paper,'paper'],[bridge,'bridge'],[idea,'outcome']]) {
+        button.dataset.futureBranch=b.id; button.dataset.part=part; row.append(button);
+      }
+      if (b.trend) {
+        const combo=element('div','future-action'), label=action(b.trend.label,open,'future-trend');
+        label.dataset.futureBranch=b.id;label.dataset.part='trend';label.setAttribute('aria-controls','future-dock');
+        bridge.replaceWith(combo);combo.append(label,bridge);
+      }
+      branches.append(row);
+    }
+    futureOrientation(); renderFutureCard();
+  }
+  function enterFuture(snapshotId, branchId, open = false, write = true) {
+    if (!data.future.size) return;
+    mapVisibility(true);
+    futureState.snapshot=snapshotId; const snap=selectedSnapshot();
+    futureState.snapshot=snap.id; futureState.branch=snap.branches.has(branchId) ? branchId : null;
+    futureState.open=open && !!futureState.branch;
+    renderFuture();
+    if (futureState.open) openFutureCard(futureState.branch,null,false);
+    if (write) updateAddress();
+  }
+  function enterHistory(write = true) {
+    const changed = futureState.active;
+    mapVisibility(false);
+    if (changed) { draw(); renderCard(); renderClimate(); reveal(state.active,state.sheet); }
+    if (write) updateAddress();
   }
   // A single station model drives both projections. Horizontal maps group stations by year and
   // line. Vertical maps give each station a reading row beside its track.
@@ -1430,10 +1369,18 @@
   }
   function fragment(view, includeLanguage = state.fragmentLang, includeLayout = state.fragmentLayout) {
     const params = new URLSearchParams();
-    if (view && view.type !== 'crossing') params.set(view.type, view.type === 'story' ? view.index + 1 : view.id);
+    if (futureState.active) {
+      params.set('future',futureState.snapshot);
+      if (futureState.branch) params.set('branch',futureState.branch);
+    } else if (climateState.open && !view) {
+      params.set('climate','');
+      if (climateState.period!=='12') params.set('window',climateState.period);
+      if (climateState.period==='year' && climateState.year) params.set('year',climateState.year);
+      if (climateState.trend) params.set('trend',climateState.trend);
+    } else if (view && view.type !== 'crossing') params.set(view.type, view.type === 'story' ? view.index + 1 : view.id);
     if (includeLanguage) params.set('lang', locale);
     if (includeLayout && state.direction) params.set('layout',state.direction);
-    return params.toString();
+    return params.toString().replace(/^climate=(?=&|$)/,'climate');
   }
   function updateAddress(setting = '') {
     const url = new URL(location.href);
@@ -1549,6 +1496,7 @@
     }
   }
   function show(view, trigger, writeURL = true, focus = true) {
+    if (climateState.open) {climateState.open=false;renderClimate();}
     remember(trigger);
     state.view = view; state.sheet = true;
     if (view.type === 'story') state.storyIndex = view.index;
@@ -1611,9 +1559,12 @@
   }
   function chooseDirection(value, writeURL = true) {
     if (!validLayout(value)) return;
-    const anchor = visibleAnchor(), before = readingDirection();
+    const anchor = futureState.active ? null : visibleAnchor(), before = readingDirection();
     state.direction = value;
-    if (before !== value) redrawAt(anchor);
+    if (before !== value) {
+      if (futureState.active) futureOrientation();
+      else redrawAt(anchor);
+    }
     if (writeURL) updateAddress('layout');
   }
   function translate(next, writeURL = true) {
@@ -1633,13 +1584,42 @@
     } else if (state.view && !(state.view.type === 'node' ? data.nodes : data.edges).has(state.view.id)) state.view = null;
     if (!state.view) state.sheet = false;
     if (!data.nodes.has(state.active) && !data.edges.has(state.active)) state.active = data.seed;
-    renderIntro(); draw(); renderCard(); reveal(state.active, state.sheet);
+    renderIntro(); mapVisibility(futureState.active);
+    if (futureState.active) renderFuture();
+    else { draw(); renderCard(); reveal(state.active, state.sheet); }
     if (writeURL) updateAddress('lang');
   }
   function readAddress(initial = false) {
     const hash = new URLSearchParams(location.hash.slice(1));
     if (validLayout(hash.get('layout'))) { state.fragmentLayout = true; chooseDirection(hash.get('layout'),false); }
     if (hash.has('lang')) { state.fragmentLang = true; translate(hash.get('lang'),false); }
+    const historical = ['node','edge','story'].some(key => hash.has(key));
+    if (hash.has('future') && !historical && data.future.size) {
+      const snapshot = hash.get('future'), branch = hash.get('branch');
+      if (futureState.active && snapshot === futureState.snapshot && branch === futureState.branch) return;
+      enterFuture(snapshot,branch,!!branch,false);
+      if (snapshot !== futureState.snapshot || branch !== futureState.branch) updateAddress();
+      return;
+    }
+    if (futureState.active) enterHistory(false);
+    if (hash.has('future') && !historical && !data.future.size) {
+      climateState.open=false;state.sheet=false;state.active=data.seed;state.view=data.seed?{type:'node',id:data.seed}:null;
+      renderClimate();renderCard();markGraph();reveal(state.active);updateAddress();
+      notice([t.noFuture,data.temporalOmission?t.timeSkip:''].filter(Boolean).join(' '));return;
+    }
+    if (hash.has('climate') && !historical && data.climate.trends.size) {
+      const period=hash.get('window') || '12', requested=hash.get('trend');
+      climateState.period=['6','12','year'].includes(period) ? period : '12';
+      climateState.year=Number(hash.get('year')) || null;
+      openClimate(requested,false,false);
+      if (requested && !data.climate.trends.has(requested)) {notice(t.unknownClimate);updateAddress();}
+      return;
+    }
+    if (hash.has('climate') && !historical && !data.climate.trends.size) {
+      climateState.open=false;state.sheet=false;renderCard();updateAddress();
+      notice([t.unknownClimate,data.temporalOmission?t.timeSkip:''].filter(Boolean).join(' '));return;
+    }
+    if (climateState.open) {climateState.open=false;renderClimate();}
     let view;
     if (hash.has('node') && data.nodes.has(hash.get('node'))) view = {type:'node', id:hash.get('node')};
     else if (hash.has('edge') && data.edges.has(hash.get('edge'))) view = {type:'edge', id:hash.get('edge')};
@@ -1657,6 +1637,18 @@
     } else if (!initial && state.sheet) closeCard(false,false);
   }
   $('chart').addEventListener('click',pickTrack);
+  $('history-toggle').addEventListener('click',() => enterHistory());
+  $('climate-toggle').addEventListener('click',()=>{
+    if (!climateState.open) openClimate(climateState.trend);
+    else {climateState.open=false;renderClimate();updateAddress();}
+  });
+  for (const b of $('climate-periods').children) b.addEventListener('click',()=>{
+    climateState.period=b.dataset.period;renderClimate();updateAddress();
+  });
+  $('climate-year').addEventListener('change',e=>{climateState.year=Number(e.target.value);renderClimate();updateAddress();});
+  $('future-toggle').addEventListener('click',() => enterFuture(futureState.snapshot,futureState.branch,futureState.open));
+  $('future-close').addEventListener('click',closeFutureCard);
+  $('era-button').addEventListener('click',event=>openFutureCard(null,event.currentTarget));
   for (const btn of $('directions').children) btn.addEventListener('click',() => chooseDirection(btn.dataset.layoutChoice));
   $('language').addEventListener('click', () => translate(locale === 'zh' ? 'en' : 'zh'));
   $('seed-control').addEventListener('click', event => openItem('node',data.seed,event.currentTarget));
@@ -1666,6 +1658,18 @@
   $('close').addEventListener('click', () => closeCard());
   window.addEventListener('hashchange', () => readAddress());
   document.addEventListener('keydown', event => {
+    if (futureState.active) {
+      if (event.key === 'Escape' && futureState.open) { event.preventDefault(); closeFutureCard(); }
+      return;
+    }
+    if (climateState.open && event.key==='Escape') {
+      event.preventDefault();
+      const id=climateState.trend;
+      if (id) climateState.trend=null; else climateState.open=false;
+      renderClimate();updateAddress();
+      const b=id && [...$('climate-results').querySelectorAll('[data-climate-trend]')].find(x=>x.dataset.climateTrend===id);
+      (b || $('climate-toggle')).focus({preventScroll:true});return;
+    }
     if (event.key === 'Escape' && state.view && (!screen.matches || state.sheet)) {
       event.preventDefault(); closeCard();
     }
@@ -1674,17 +1678,274 @@
     if (renderFrame || !data.nodes.size) return;
     renderFrame = requestAnimationFrame(() => {
       renderFrame = 0;
+      if (futureState.active) { futureOrientation(); return; }
       if (measuredWidth === $('viewport').clientWidth && measuredDirection === readingDirection()) return;
       redrawAt(visibleAnchor());
     });
   }
-  renderIntro();
+  renderIntro(); mapVisibility(false);
   if (data.nodes.size) {
     draw(); renderCard(); reveal(state.active);
     readAddress(true);
   }
-  if ('ResizeObserver' in window) new ResizeObserver(resized).observe($('viewport'));
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(resized).observe($('viewport'));
+    new ResizeObserver(() => { if (futureState.active) futureRails(); }).observe($('future-board'));
+  }
   window.addEventListener('resize',resized);
+})();
+</script>
+<script id="question-interaction">
+(() => {
+  'use strict';
+  const value = document.getElementById('map-data');
+  let pack;
+  try { pack = JSON.parse(value.textContent); } catch { return; }
+  const app = document.getElementById('application');
+  const nav = document.getElementById('map-switch');
+  if (!app || !nav) return;
+  const dictionaries = {
+    zh:{mode:'问题线路',q:'选一个长期问题',method:'选一个方法或年度关键词',all:'沿所选问题看',diagram:'问题和方法的交会图',hint:'一条线是一个问题。换乘站连接同一种方法回应的多个问题。',sample:'选站看实验或推测',action:'加入了什么',result:'论文测到了什么',proposal:'建议检验什么',unlinked:'查到的关系',open:'还剩什么',sources:'打开依据',related:'在这一站换线',tested:'● 原文实测',guess:'◇ 待检验',none:'○ 未见直接联系',missing:'当前材料没有把这个方法连到所选问题。',select:'选一个有记录的问题',question:'问题',axis:'时间',horizontal:'横向 →',vertical:'纵向 ↓',link:'切换读图方向',control:'切换问题线路',early:'问题从何而来',later:'这一步的原文',choice:'个问题在此换乘'},
+    en:{mode:'Research questions',q:'Choose a lasting question',method:'Choose a method or a trend',all:'Follow this question',diagram:'Questions and methods at their intersections',hint:'Each line follows a question. A transfer connects questions that use the same method.',sample:'Select a station to see the evidence',action:'What changed',result:'What the paper measured',proposal:'What to test',unlinked:'Connection on record',open:'What remains open',sources:'Open the evidence',related:'Change lines here',tested:'● Tested in the paper',guess:'◇ Proposed test',none:'○ No documented link',missing:'The sources on this map give no link between this method and this question.',select:'Choose a question on record',question:'Question',axis:'Time',horizontal:'Horizontal →',vertical:'Vertical ↓',link:'Change reading direction',control:'Switch question lines',early:'Source for the question',later:'Source for this step',choice:'questions meet here'}
+  };
+  const el = (tag,cls,txt) => { const n = document.createElement(tag); if (cls) n.className=cls; if (txt!==undefined) n.textContent=txt; return n; };
+  const svg = (tag,attrs,txt) => { const n=document.createElementNS('http://www.w3.org/2000/svg',tag); for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v); if(txt!==undefined)n.textContent=txt;return n; };
+  const button=(cls,txt,fun)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fun);return b;};
+  const lang=()=>document.documentElement.lang.startsWith('en')?'en':'zh';
+  const map=()=>pack[lang()]||pack;
+  const texts=()=>dictionaries[lang()];
+  const nonempty=x=>typeof x==='string' && x.trim().length>0;
+  const publicURL=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:null;}catch{return null;}};
+  function endDate(s) {
+    if(typeof s!=='string'||!/^\d{4}(-\d{2})?(-\d{2})?$/.test(s))return '';
+    const a=s.split('-').map(Number),y=a[0],m=a[1]??12;
+    if(y<1000||m<1||m>12)return '';
+    const last=new Date(Date.UTC(y,m,0)).getUTCDate(),d=a[2]??last;
+    return d>=1&&d<=last?[y,String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-'):'';
+  }
+  function dataNow(){
+    const sourceList=Array.isArray(map().sources)?map().sources:[];
+    const refs=new Map(sourceList.filter(s=>s&&nonempty(s.id)&&publicURL(s.url)&&endDate(s.date)).map(s=>[s.id,s]));
+    const today=new Date().toISOString().slice(0,10);
+    const validRefs=(ids,cut)=>Array.isArray(ids)&&ids.length&&ids.every(id=>refs.has(id)&&endDate(refs.get(id).date)<=cut);
+    const questions=[], rawQuestions=[], events=new Map(), names=new Map(), conflicts=new Set();
+    for(const raw of Array.isArray(map().problems?.items)?map().problems.items:[]){
+      if(!raw||![raw.id,raw.label,raw.origin].every(nonempty)||rawQuestions.some(q=>q.id===raw.id)||!validRefs(raw.sources,today))continue;
+      const steps=(Array.isArray(raw.steps)?raw.steps:[]).filter(s=>s&&[s.id,s.keyword,s.operation,s.result,s.remaining].every(nonempty)&&['tested','proposal','unlinked'].includes(s.status)&&String(s.date).length===10&&endDate(s.date)===s.date&&s.date<=today&&validRefs(s.sources,s.date)).sort((a,b)=>a.date.localeCompare(b.date));
+      const seen=new Set(),duplicates=new Set();
+      for(const s of steps){if(seen.has(s.id))duplicates.add(s.id);seen.add(s.id);}
+      const unique=steps.filter(s=>!duplicates.has(s.id));
+      for(const s of unique){
+        const k=s.date+'~'+s.id,n=s.keyword.trim();
+        if(names.has(k)&&names.get(k)!==n)conflicts.add(k);else names.set(k,n);
+      }
+      if(unique.length)rawQuestions.push({...raw,steps:unique});
+    }
+    for(const raw of rawQuestions){
+      const steps=raw.steps.filter(s=>!conflicts.has(s.date+'~'+s.id));if(!steps.length)continue;
+      const q={...raw,steps};questions.push(q);
+      for(const s of steps){const k=s.date+'~'+s.id;if(!events.has(k))events.set(k,{key:k,s,uses:[]});events.get(k).uses.push({q,s});}
+    }
+    const transfers=Array.isArray(map().problems?.transfers)?map().problems.transfers:[];
+    return {qs:questions,events:[...events.values()].sort((a,b)=>a.s.date.localeCompare(b.s.date)||a.key.localeCompare(b.key)),refs,transfers,conflicts};
+  }
+  if(!dataNow().qs.length)return;
+  const $=id=>document.getElementById(id);
+  const qsURL=()=>new URL(location.href);
+  const section=el('section','qroom');section.id='problem-workbench';section.hidden=true;
+  const entry=button('question-tab','',()=>activate(true));entry.id='problem-toggle';entry.setAttribute('aria-controls',section.id);
+  nav.prepend(entry);nav.after(section);
+  const controls=el('div','qcontrols');const qLabel=el('label'),mLabel=el('label'),qText=el('span'),mText=el('span');
+  const qSelect=el('select'),mSelect=el('select');qSelect.id='problem-choice';mSelect.id='change-choice';
+  qLabel.append(qText,qSelect);mLabel.append(mText,mSelect);controls.append(qLabel,mLabel);
+  const plot=el('div','qplotwrap'),legend=el('div','qleg'),caption=el('span'),orient=button('text-button','',toggleDirection),keys=el('div','qkeys');
+  keys.setAttribute('role','group');legend.append(caption,orient);const details=el('article','qread');details.id='question-result';section.append(controls,keys,plot,legend,details);
+  let active=false,currentQ='',eventKey='',directMethod=false,orientation=null;
+  const phone=matchMedia('(max-width:600px)');
+  function readLocation(){
+    const u=qsURL(),h=new URLSearchParams(u.hash.slice(1)),from=h.has('question')?h:u.searchParams;
+    currentQ=from.get('question')||'';eventKey=from.get('change')||'';directMethod=from.get('by')==='method';
+    const layout=h.get('layout')||u.searchParams.get('layout');orientation=['horizontal','vertical'].includes(layout)?layout:null;
+  }
+  function otherMap(){const h=new URLSearchParams(location.hash.slice(1));return ['node','edge','story','climate','future'].some(k=>h.has(k));}
+  function writeLocation(){
+    const u=qsURL();
+    for(const k of ['question','change','by'])u.searchParams.delete(k);
+    if(active){u.searchParams.delete('view');u.searchParams.delete('fromQuestion');u.searchParams.delete('fromChange');u.searchParams.set('question',currentQ);if(eventKey)u.searchParams.set('change',eventKey);if(directMethod)u.searchParams.set('by','method');u.hash='';}
+    if(orientation)u.searchParams.set('layout',orientation);
+    try{history.replaceState(null,'',u.href);}catch{
+      const h=new URLSearchParams(active?'':location.hash.slice(1));
+      for(const k of ['question','change','by'])h.delete(k);
+      if(active){h.set('question',currentQ);h.set('change',eventKey);if(directMethod)h.set('by','method');}
+      h.set('lang',lang());if(orientation)h.set('layout',orientation);
+      if(location.hash.slice(1)!==h.toString())location.hash=h.toString();
+    }
+  }
+  function activate(remember){
+    if(!dataNow().qs.length)return;
+    if(!active){const preferred=new URLSearchParams(location.hash.slice(1)).get('layout')||qsURL().searchParams.get('layout');orientation=['horizontal','vertical'].includes(preferred)?preferred:null;}
+    if(!active){const legacy=document.querySelector('dialog[open]');if(legacy?.close)legacy.close();}
+    active=true;app.classList.add('question-active');$('atlas').classList.add('qfocus');section.hidden=false;
+    refresh();if(remember)writeLocation();
+  }
+  function deactivate(remember){
+    if(!active)return;
+    active=false;app.classList.remove('question-active');$('atlas').classList.remove('qfocus');section.hidden=true;entry.setAttribute('aria-pressed','false');
+    if(remember)writeLocation(); window.dispatchEvent(new Event('resize'));
+  }
+  function vertical(){return (orientation|| (phone.matches?'vertical':'horizontal'))==='vertical';}
+  function toggleDirection(){orientation=vertical()?'horizontal':'vertical';$('layout-'+orientation)?.click();refresh();writeLocation();}
+  function choose(q,ev,mode){currentQ=q;eventKey=ev;directMethod=mode;refresh();writeLocation();}
+  qSelect.addEventListener('change',()=>{const id=qSelect.value; if(!directMethod)eventKey='';choose(id,eventKey,directMethod);});
+  mSelect.addEventListener('change',()=>{const val=mSelect.value;choose(currentQ,val,Boolean(val));});
+  function option(sel,val,txt){const o=el('option','',txt);o.value=val;sel.append(o);}
+  function paintGraph(c,q,ev,dict){
+    const v=vertical(),w=plot.clientWidth||620,laneCount=c.qs.length;
+    const used=c.events.filter(e=>e.uses.some(a=>a.s.status!=='unlinked'));
+    if(!used.length){plot.replaceChildren();return;}
+    const laneGap=v?Math.max(23,Math.min(52,(w-74)/Math.max(1,laneCount))):29;
+    const timeGap=v?55:Math.max(94,Math.min(145,(w-50)/Math.max(1,used.length-1)));
+    const near=v?57:39,lead=v?48:52,last=lead+(used.length-1)*timeGap;
+    const lane=i=>near+i*laneGap;
+    const width=v?Math.max(w,lane(laneCount-1)+35):Math.max(w,last+65);
+    const height=v?last+42:lane(laneCount-1)+39;
+    const s=svg('svg',{class:'qplot',width,height,viewBox:'0 0 '+width+' '+height,role:'group','aria-label':dict.diagram});
+    const points=(at,level)=>v?[level,at]:[at,level];
+    const command=(x,y)=>points(x,y).join(' ');
+    const connect=(e)=>e.uses.filter(u=>u.s.status!=='unlinked').map(u=>c.qs.indexOf(u.q));
+    const hubs=used.map((e,i)=>{
+      const idx=connect(e);let center=idx.reduce((a,b)=>a+lane(b),0)/idx.length;
+      if(idx.length>1&&c.qs.some((_,j)=>!idx.includes(j)&&Math.abs(center-lane(j))<14)){
+        const closest=idx.reduce((a,b)=>Math.abs(lane(a)-center)<=Math.abs(lane(b)-center)?a:b);center=lane(closest);
+      }
+      return {e,idx,x:lead+i*timeGap,y:center};
+    });
+    for(const [i,line] of c.qs.entries()){
+      const level=lane(i),color='var(--r'+(i%8)+')';
+      const connected=hubs.filter(h=>h.idx.includes(i));if(!connected.length)continue;
+      const known=[...line.sources.map(id=>endDate(c.refs.get(id)?.date)).filter(Boolean),connected[0].e.s.date].sort()[0];
+      const segment=hubs.filter(h=>h.e.s.date>=known&&h.x<=connected[connected.length-1].x);
+      let d='M'+command(segment[0].x-18,level);
+      for(const h of segment){const changed=h.idx.includes(i);d+=' L'+command(h.x-18,level)+' L'+command(h.x-4,changed?h.y:level)+' L'+command(h.x+4,changed?h.y:level)+' L'+command(h.x+18,level);}
+      s.append(svg('path',{d,class:'qline',stroke:color,'stroke-dasharray':i<8?'none':'6 3','stroke-width':line.id===q.id?3.5:1.8,opacity:line.id===q.id?1:.42}));
+      const [ax,ay]=points(segment[0].x-26,level),start=svg('g',{class:'qstop',role:'button',tabindex:'0','aria-label':line.label});
+      start.append(svg('title',{},line.label),svg('circle',{cx:ax,cy:ay,r:12,fill:'transparent'}),svg('text',{x:ax,y:ay+3,'text-anchor':'middle',class:'qlane'},String(i+1)));
+      const pick=()=>{choose(line.id,'',false);qSelect.focus({preventScroll:true});};
+      start.addEventListener('click',pick);start.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();pick();}});s.append(start);
+    }
+    for(const [hi,h] of hubs.entries()){
+      const [x,y]=points(h.x,h.y),shared=h.idx.length>1,on=h.e.key===ev?.key;
+      const proposal=h.e.uses.filter(k=>k.s.status!=='unlinked').every(k=>k.s.status==='proposal');
+      const g=svg('g',{class:'qstop',role:'button',tabindex:'0','aria-label':h.e.s.date+' '+h.e.s.keyword+', '+h.idx.length+' '+dict.choice,'aria-pressed':String(on)});
+      g.append(svg('title',{},h.e.s.date+' · '+h.e.s.keyword),svg('circle',{cx:x,cy:y,r:16,fill:'transparent'}));
+      if(on)g.append(svg('circle',{cx:x,cy:y,r:12,fill:'none',stroke:'var(--focus)','stroke-width':2}));
+      if(proposal)g.append(svg('path',{d:'M'+x+' '+(y-7)+'l7 7 -7 7 -7 -7z',class:'qring',fill:'var(--surface)',stroke:'var(--r1)','stroke-width':2}));
+      else g.append(svg('circle',{cx:x,cy:y,r:shared?7:5,class:'qring',fill:'var(--surface)',stroke:shared?'var(--ink)':'var(--r'+(h.idx[0]%8)+')','stroke-width':2.4}));
+      if(shared)g.append(svg('circle',{cx:x,cy:y,r:2.8,fill:'var(--ink)'}));
+      const axis=points(h.x,v?7:height-9);
+      s.append(svg('text',{x:axis[0],y:axis[1]+(v?3:0),'text-anchor':v?'start':'middle',class:'qaxis'},h.e.s.date.slice(0,4)));
+      if(on||shared||hubs.length<=4){
+        let nx=x+(v?10:0),ny=y+(v?-12:-15),anchor=v?'start':'middle';
+        if(v && x>w*.48){nx=x-8;anchor='end';}
+        if(!v && hi===0){nx=Math.max(nx-12,5);anchor='start';}
+        if(!v && hi===hubs.length-1){nx=x+(width-x>135?8:-8);anchor=width-x>135?'start':'end';}
+        const label=h.e.s.keyword.length>22?h.e.s.keyword.slice(0,20)+'…':h.e.s.keyword;
+        g.append(svg('text',{x:nx,y:ny,'text-anchor':anchor,class:'qname'},label));
+      }
+      const select=()=>{const match=h.e.uses.find(o=>o.q.id===q.id&&o.s.status!=='unlinked')||h.e.uses.find(o=>o.s.status!=='unlinked');choose(match.q.id,h.e.key,true);};
+      g.addEventListener('click',select);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();mSelect.focus({preventScroll:true});}});s.append(g);
+    }
+    plot.replaceChildren(s);
+    if(active && ev){const pos=hubs.find(h=>h.e.key===ev.key);if(pos){if(v){if(pos.x<plot.scrollTop+15||pos.x>plot.scrollTop+plot.clientHeight-15)plot.scrollTop=pos.x-plot.clientHeight*.5;}else if(pos.x<plot.scrollLeft+15||pos.x>plot.scrollLeft+plot.clientWidth-15)plot.scrollLeft=pos.x-plot.clientWidth*.5;}}
+  }
+  function renderResult(c,q,ev,step,t){
+    details.replaceChildren();
+    const head=el('div','qsummary');head.append(el('strong','',(step?.keyword||ev.s.keyword)+' · '+ev.s.date.slice(0,4)));
+    const status=step?.status||'unlinked',badge=el('span','qstatus',status==='tested'?t.tested:status==='proposal'?t.guess:t.none);badge.dataset.status=status;head.append(badge);details.append(head);
+    if(step){const path=el('div','qjourney');[[t.action,step.operation],[status==='tested'?t.result:status==='proposal'?t.proposal:t.unlinked,step.result],[t.open,step.remaining]].forEach(([title,copy])=>{const box=el('div');box.append(el('small','',title),document.createTextNode(copy));path.append(box);});details.append(path);}
+    else details.append(el('p','',t.missing));
+    const others=ev.uses.filter(u=>u.q.id!==q.id&&u.s.status!=='unlinked');
+    if(others.length){const cross=el('div','qcross');for(const o of others){cross.append(button('',t.related+' · '+o.q.label,()=>{choose(o.q.id,ev.key,true);qSelect.focus({preventScroll:true});}));}details.append(cross);}
+    const transfer=c.transfers.find(item=>item?.step===ev.key);
+    if(transfer){
+      const links=el('div','qcross'),zh=lang()==='zh';
+      const add=(txt,hash)=>{const a=el('a','',txt+' ↗'),u=qsURL();for(const k of ['question','change','by'])u.searchParams.delete(k);u.searchParams.set('fromQuestion',q.id);u.searchParams.set('fromChange',ev.key);u.hash=hash;a.href=u.href;links.append(a);};
+      for(const id of Array.isArray(transfer.historyIds)?transfer.historyIds:[]){
+        const years=map().climate?.years;
+        const year=Array.isArray(years)&&years.find(y=>Array.isArray(y?.trends)&&y.trends.some(x=>x?.id===id));
+        const row=year&&year.trends.find(x=>x?.id===id);
+        if(row)add(year.year+(zh?' AI 圈 · ':' in AI · ')+row.label,'climate&trend='+encodeURIComponent(id));
+      }
+      for(const target of Array.isArray(transfer.routes)?transfer.routes:[]){
+        const stages=map().future?.snapshots,stage=Array.isArray(stages)&&stages.find(x=>x?.id===target?.snapshot);
+        const b=Array.isArray(stage?.branches)&&stage.branches.find(x=>x?.id===target?.branch);
+        if(b)add(stage.asOf+' · '+b.outcome,'future='+encodeURIComponent(stage.id)+'&branch='+encodeURIComponent(b.id));
+      }
+      if(links.childElementCount)details.append(links);
+    }
+    const sources=el('details','qsources');sources.append(el('summary','',t.sources));
+    const upto=ev.s.date, roots=q.sources.filter(id=>endDate(c.refs.get(id)?.date)<=upto);
+    if(roots.length)sources.append(el('p','',q.origin));
+    const ids=[...new Set([...(step?.sources||ev.s.sources),...roots])];
+    for(const id of ids){const ref=c.refs.get(id);if(!ref)continue;const a=el('a','',ref.title+' · '+ref.where+' ↗');a.href=publicURL(ref.url);a.target='_blank';a.rel='noopener noreferrer';sources.append(a);}
+    details.append(sources);
+  }
+  function refresh(){
+    const t=texts(),c=dataNow();entry.textContent=t.mode;entry.setAttribute('aria-pressed',String(active));entry.hidden=!c.qs.length;
+    if(!c.qs.length)return;nav.hidden=false;
+    if(!active)return;
+    const q=c.qs.find(o=>o.id===currentQ)||c.qs[0]; currentQ=q.id;
+    const junction=c.events.filter(e=>e.uses.some(u=>u.q.id===q.id&&u.s.status==='tested')).sort((a,b)=>b.uses.length-a.uses.length)[0];
+    const defaultStep=junction?.s||q.steps.find(s=>s.status==='tested')||q.steps[0];
+    const ev=c.events.find(e=>e.key===eventKey)||c.events.find(e=>e.key===defaultStep.date+'~'+defaultStep.id);eventKey=ev.key;
+    const step=ev.uses.find(x=>x.q.id===q.id)?.s;
+    entry.setAttribute('aria-pressed','true');$('history-toggle').setAttribute('aria-pressed','false');$('future-toggle').setAttribute('aria-pressed','false');
+    section.setAttribute('aria-label',t.mode);qText.textContent=t.q;mText.textContent=t.method;
+    qSelect.replaceChildren();for(const [i,item] of c.qs.entries())option(qSelect,item.id,(i+1)+' · '+item.label);qSelect.value=q.id;
+    keys.replaceChildren();keys.setAttribute('aria-label',t.control);
+    for(const [i,line] of c.qs.entries()){
+      if(!nonempty(line.short))continue;
+      const b=button('qkey',(i+1)+' · '+line.short,()=>{choose(line.id,'',false);qSelect.focus({preventScroll:true});});
+      b.style.setProperty('--track','var(--r'+(i%8)+')');b.title=line.label;b.setAttribute('aria-pressed',String(line.id===q.id));keys.append(b);
+    }
+    keys.hidden=!keys.childElementCount;
+    mSelect.replaceChildren();option(mSelect,'',t.all);for(const e of c.events)option(mSelect,e.key,e.s.date.slice(0,4)+' · '+e.s.keyword);mSelect.value=directMethod?ev.key:'';
+    caption.textContent=t.hint+(c.conflicts.size?(lang()==='zh'?' 名称冲突的站点已跳过。':' Stations with conflicting names were skipped.'):'');orient.textContent=vertical()?t.vertical:t.horizontal;orient.setAttribute('aria-label',t.link);paintGraph(c,q,ev,t);renderResult(c,q,ev,step,t);
+  }
+  ['history-toggle','future-toggle','seed-control','guide'].forEach(id=>$(id)?.addEventListener('click',()=>{
+    deactivate(true);
+    if(id==='history-toggle'){
+      const u=qsURL();u.searchParams.set('view','history');try{history.replaceState(null,'',u.href);}catch{}
+    }
+  },true));
+  function onAddress(){readLocation();if(otherMap()){deactivate(false);return;}if(currentQ)activate(false);else if(!location.hash&&!qsURL().searchParams.has('view'))activate(false);else deactivate(false);}
+  window.addEventListener('popstate',onAddress);window.addEventListener('hashchange',()=>{
+    const h=new URLSearchParams(location.hash.slice(1));
+    if(h.has('question')){readLocation();activate(false);}else if(otherMap()&&active)deactivate(false);
+  });
+  function returnLinks(panel,match){
+    if(!panel||panel.querySelector('.q-return'))return;
+    const c=dataNow(),links=el('div','qcross q-return'),url=qsURL(),from=url.searchParams.get('fromQuestion'),at=url.searchParams.get('fromChange');
+    for(const item of c.transfers.filter(match)){
+      const ev=c.events.find(e=>e.key===item.step);if(!ev)continue;
+      const use=ev.uses.find(o=>o.q.id===from&&ev.key===at&&o.s.status!=='unlinked')||ev.uses.find(o=>o.s.status!=='unlinked');if(!use)continue;
+      const u=qsURL();u.hash='';u.searchParams.delete('fromQuestion');u.searchParams.delete('fromChange');u.searchParams.set('question',use.q.id);u.searchParams.set('change',ev.key);u.searchParams.set('by','method');
+      const l=el('a','',(lang()==='zh'?'问题线路 · ':'Question lines · ')+ev.s.date.slice(0,4)+' '+ev.s.keyword+' ↗');l.href=u.href;links.append(l);
+    }
+    if(links.childElementCount)panel.append(links);
+  }
+  const climateResults=$('climate-results'),futureCopy=$('future-copy');
+  function wireClimate(){const id=climateResults?.querySelector('[data-climate-trend][aria-expanded="true"]')?.dataset.climateTrend;
+    if(id)returnLinks($('climate-detail'),t=>Array.isArray(t?.historyIds)&&t.historyIds.includes(id));}
+  function wireFuture(){const id=document.querySelector('.future-row.current')?.dataset.row,stage=document.querySelector('[data-snapshot][aria-pressed="true"]')?.dataset.snapshot;
+    if(id&&stage)returnLinks(futureCopy,t=>Array.isArray(t?.routes)&&t.routes.some(r=>r?.snapshot===stage&&r.branch===id));}
+  if(climateResults){wireClimate();new MutationObserver(wireClimate).observe(climateResults,{childList:true});}
+  if(futureCopy){wireFuture();new MutationObserver(wireFuture).observe(futureCopy,{childList:true});}
+  new MutationObserver(()=>{refresh();if(active)writeLocation();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  let lastWidth=0;
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(active&&Math.abs(plot.clientWidth-lastWidth)>1){lastWidth=plot.clientWidth;refresh();}}).observe(plot);
+  phone.addEventListener?.('change',()=>{if(active)refresh();});
+  readLocation();refresh();if(!otherMap()&&(currentQ||(!location.hash&&qsURL().searchParams.get('view')!=='history')))activate(false);
 })();
 </script>
 </body>

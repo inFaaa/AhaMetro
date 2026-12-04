@@ -4,6 +4,8 @@ import json
 import os
 import re
 import stat
+from calendar import monthrange
+from datetime import date
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
@@ -11,6 +13,8 @@ from urllib.parse import urlsplit
 
 SLOT = re.compile(r'(<script\b(?=[^>]*\bid="map-data")(?=[^>]*\btype="application/json")[^>]*>).*?(</script>)', re.DOTALL)
 KINDS = {"build", "inspire", "compare", "context", "parallel", "pending"}
+PARTIAL_DATE = re.compile(r"([0-9]{4})(?:-([0-9]{2})(?:-([0-9]{2}))?)?")
+FULL_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
 def index(rows, name):
@@ -23,7 +27,253 @@ def index(rows, name):
     return result
 
 
-def read_structure(pack):
+def last_possible_day(value, field, exact=False):
+    parts = PARTIAL_DATE.fullmatch(value) if isinstance(value, str) else None
+    if not parts or (exact and not parts[3]):
+        shape = "YYYY-MM-DD" if exact else "YYYY, YYYY-MM, or YYYY-MM-DD"
+        raise ValueError(f"{field} needs a date in {shape} format")
+    year, month = int(parts[1]), int(parts[2] or 12)
+    try:
+        day = int(parts[3]) if parts[3] else monthrange(year, month)[1]
+        return date(year, month, day)
+    except ValueError:
+        raise ValueError(f"{field} contains an invalid calendar date: {value}") from None
+
+
+def available_by(value, cutoff, field):
+    if last_possible_day(value, field) > cutoff:
+        raise ValueError(f"{field} ({value}) is not known to be public by {cutoff}")
+    return value
+
+
+def dated_sources(refs, sources, cutoff, field):
+    if not isinstance(refs, list) or not refs:
+        raise ValueError(f"{field} needs at least one source ID")
+    evidence = {}
+    for ref in refs:
+        if not isinstance(ref, str) or ref not in sources:
+            raise ValueError(f"{field} refers to an unknown source: {ref!r}")
+        source = sources[ref]
+        url = urlsplit(source["url"])
+        if not url.hostname or any(char.isspace() for char in url.netloc) or url.port == 0:
+            raise ValueError(f"{field} needs a usable HTTP(S) source URL for {ref}")
+        evidence[ref] = available_by(source.get("date"), cutoff, f"source {ref}.date")
+    return frozenset(evidence.items())
+
+
+def future_rows(rows, field):
+    if not isinstance(rows, list) or not rows:
+        raise ValueError(f"{field} needs at least one entry")
+    return index(rows, field)
+
+
+def require_text(row, field, name):
+    if not isinstance(row.get(field), str) or not row[field].strip():
+        raise ValueError(f"{name}.{field} needs nonempty text")
+
+
+def horizon_date(steps):
+    publication = None
+    for step in steps:
+        value = step.get("asOf")
+        if step.get("key") == "horizon" and isinstance(value, str) and FULL_DATE.fullmatch(value):
+            day = last_possible_day(value, "story.horizon.asOf", exact=True)
+            if publication is not None and day != publication:
+                raise ValueError("The horizon steps disagree on the first public date")
+            publication = day
+    return publication
+
+
+def climate_structure(climate, sources, horizon, run_day):
+    if climate is None:
+        return None, set()
+    published = last_possible_day(climate["published"], "climate.published", exact=True)
+    if published != horizon or published > run_day:
+        raise ValueError("climate.published must match the first public date in story.horizon.asOf and be no later than today")
+    years = climate["years"]
+    if not isinstance(years, list):
+        raise ValueError("climate.years needs a list of years")
+    layouts, ids = {}, set()
+    for entry in years:
+        year = entry["year"]
+        if type(year) is not int or not 1 <= year <= published.year or year in layouts:
+            raise ValueError(f"Use distinct calendar years through the year of first publication: {year!r}")
+        year_end = min(date(year, 12, 31), run_day)
+        trends = {}
+        for key, trend in future_rows(entry["trends"], f"climate year {year} trends").items():
+            name = f"climate trend {key}"
+            if key in ids:
+                raise ValueError(f"{name} needs an ID distinct across years")
+            ids.add(key)
+            require_text(trend, "label", name)
+            require_text(trend, "note", name)
+            relation = trend["relation"]
+            if relation not in {"documented", "plausible", "none"}:
+                raise ValueError(f"{name} has an unknown relation: {relation!r}")
+            signals = dated_sources(trend["signals"], sources, year_end, f"{name}.signals")
+            days = [last_possible_day(value, ref) for ref, value in signals]
+            if not any(day.year == year for day in days):
+                raise ValueError(f"{name} needs a public signal from {year}")
+            if relation != "none" and not any(day <= published for day in days):
+                raise ValueError(f"{name} needs a signal already public at first publication")
+            paper_refs = trend.get("paperSources", [])
+            evidence = frozenset()
+            if paper_refs != [] or relation == "documented":
+                limit = run_day if relation == "none" else published
+                evidence = dated_sources(paper_refs, sources, limit, f"{name}.paperSources")
+            trends[key] = relation, signals, evidence
+        layouts[year] = trends
+    return (published, layouts), ids
+
+
+def first_possible_day(value):
+    # The source date has already passed full Gregorian validation in dated_sources.
+    if len(value) == 4:
+        value += "-01"
+    if len(value) == 7:
+        value += "-01"
+    return last_possible_day(value, "result source date", exact=True)
+
+
+def branch_trend(trend, sources, cutoff, publication, history_ids, branch_name):
+    name = f"{branch_name}.trend"
+    for field in ("id", "label", "mechanism"):
+        require_text(trend, field, name)
+    status = trend["status"]
+    if status not in {"observed", "proposal"}:
+        raise ValueError(f"{name} must be observed or proposal")
+    evidence = dated_sources(trend["sources"], sources, cutoff, f"{name}.sources")
+    if status == "observed" and not any(first_possible_day(value) > publication for _, value in evidence):
+        raise ValueError(f"{name} needs a result source demonstrably published after the seed paper")
+    history = trend.get("historyIds", [])
+    if not isinstance(history, list) or any(not isinstance(ref, str) or ref not in history_ids for ref in history):
+        raise ValueError(f"{name}.historyIds must list known climate trend IDs")
+    return trend["id"], status, evidence, frozenset(history)
+
+
+def problem_structure(problems, sources, run_day):
+    if problems is None:
+        return None
+    items = problems["items"]
+    if not isinstance(items, list):
+        raise ValueError("problems.items needs a list of questions")
+    layouts = {}
+    station_names = {}
+    for key, item in index(items, "field questions").items():
+        name = f"field question {key}"
+        require_text(item, "label", name)
+        require_text(item, "origin", name)
+        origin = dated_sources(item["sources"], sources, run_day, f"{name}.sources")
+        steps = []
+        previous = None
+        for step_id, step in future_rows(item["steps"], f"{name}.steps").items():
+            step_name = f"{name}, step {step_id}"
+            when = last_possible_day(step["date"], f"{step_name}.date", exact=True)
+            if when > run_day or (previous is not None and when < previous):
+                raise ValueError(f"{step_name} needs an observation date in chronological order, no later than today")
+            previous = when
+            for field in ("keyword", "operation", "result", "remaining"):
+                require_text(step, field, step_name)
+            station = (when, step_id)
+            keyword = step["keyword"].strip()
+            if station_names.setdefault(station, keyword) != keyword:
+                raise ValueError(f"Shared question station {step_id} on {when} has conflicting method names")
+            status = step["status"]
+            if status not in {"tested", "proposal", "unlinked"}:
+                raise ValueError(f"{step_name} must be tested, proposal, or unlinked")
+            evidence = dated_sources(step["sources"], sources, when, f"{step_name}.sources")
+            steps.append((step_id, when, status, evidence))
+        layouts[key] = origin, steps
+    return layouts
+
+
+def question_links(pack, questions, history_ids):
+    """Check explicit transfers from a question station to the other two views."""
+    transfers = (pack.get("problems") or {}).get("transfers", [])
+    if not isinstance(transfers, list):
+        raise ValueError("problems.transfers needs a list")
+    available_steps = {
+        when.isoformat() + "~" + step_id
+        for _, steps in (questions or {}).values()
+        for step_id, when, _, _ in steps
+    }
+    available_routes = {
+        (stage["id"], branch["id"])
+        for stage in pack.get("future", {}).get("snapshots", [])
+        for branch in stage["branches"]
+    }
+    links = {}
+    for transfer in transfers:
+        key = transfer["step"]
+        if key not in available_steps or key in links:
+            raise ValueError(f"Unknown or repeated question station in a transfer: {key}")
+        previous = transfer.get("historyIds", [])
+        routes = transfer.get("routes", [])
+        if not isinstance(previous, list) or not isinstance(routes, list):
+            raise ValueError(f"Supply lists of annual terms and routes for {key}")
+        branches = frozenset((route["snapshot"], route["branch"]) for route in routes)
+        terms = frozenset(previous)
+        if not terms <= history_ids or not branches <= available_routes:
+            raise ValueError(f"Unknown annual term or route in transfer {key}")
+        links[key] = terms, branches
+    return links
+
+
+def future_structure(pack, sources, seed_year, horizon, history_ids, run_day):
+    if "future" not in pack:
+        return None
+    snapshots = future_rows(pack["future"]["snapshots"], "future.snapshots")
+    publication = horizon
+    if "publication" in snapshots:
+        publication = last_possible_day(snapshots["publication"]["asOf"], "publication.asOf", exact=True)
+        if horizon is not None and publication != horizon:
+            raise ValueError("publication.asOf must match the first public date in story.horizon.asOf")
+    cutoffs, layouts = {}, {}
+    for key, snapshot in snapshots.items():
+        name = f"snapshot {key}"
+        cutoff = last_possible_day(snapshot["asOf"], f"{name}.asOf", exact=True)
+        if cutoff > run_day:
+            raise ValueError(f"{name}.asOf cannot be after today ({run_day})")
+        if key not in {"publication", "today"} and key != cutoff.isoformat():
+            raise ValueError(f"{name} ID must be publication, today, or its exact asOf date")
+        cutoffs[key] = cutoff
+        require_text(snapshot, "era", name)
+        era_refs = dated_sources(snapshot["sources"], sources, cutoff, f"{name}.sources")
+        branches = {}
+        for branch_id, branch in future_rows(snapshot["branches"], f"{name}.branches").items():
+            branch_name = f"{name}, branch {branch_id}"
+            for field in ("bridge", "outcome", "condition", "test"):
+                require_text(branch, field, branch_name)
+            if "why" in branch:
+                require_text(branch, "why", branch_name)
+            paper = branch["paper"]
+            require_text(paper, "label", f"{branch_name}.paper")
+            paper_date = available_by(paper["date"], cutoff, f"{branch_name}.paper.date")
+            paper_refs = dated_sources(paper["sources"], sources, cutoff, f"{branch_name}.paper.sources")
+            refs = dated_sources(branch["sources"], sources, cutoff, f"{branch_name}.sources")
+            trend = None
+            if "trend" in branch:
+                seed_date = publication or date(seed_year, 12, 31)
+                trend = branch_trend(branch["trend"], sources, cutoff, seed_date, history_ids, branch_name)
+            branches[branch_id] = paper_date, paper_refs, refs, trend
+        layouts[key] = era_refs, branches
+
+    today = cutoffs.get("today")
+    if today is not None and publication is not None and today < publication:
+        raise ValueError("today.asOf cannot be before the first public date")
+    for key, cutoff in cutoffs.items():
+        if key in {"publication", "today"}:
+            continue
+        # Without an exact publication date, only the seed's year is known.
+        earliest = publication or date(seed_year, 12, 31)
+        if cutoff < earliest or (today is not None and cutoff > today):
+            raise ValueError(f"Custom observation {key} falls outside the known publication-to-today interval")
+    return cutoffs, layouts
+
+
+def read_structure(pack, run_day=None):
+    if run_day is None:
+        run_day = date.today()
     nodes, edges, lanes, sources = (index(pack[k], k) for k in ("nodes", "edges", "lanes", "sources"))
     if pack["seed"] not in nodes or nodes.keys() & edges.keys():
         raise ValueError("Use a valid seed and distinct IDs for stations and connections")
@@ -46,6 +296,9 @@ def read_structure(pack):
     for item in [*nodes.values(), *edges.values(), *steps, pack.get("outlook", {})]:
         if set(item.get("sources", [])) - sources.keys():
             raise ValueError("A station, connection, or tour step refers to an unknown source")
+    horizon = horizon_date(steps) if "future" in pack or pack.get("climate") is not None else None
+    climate, history_ids = climate_structure(pack.get("climate"), sources, horizon, run_day)
+    questions = problem_structure(pack.get("problems"), sources, run_day)
     return (
         pack["seed"], set(lanes),
         {k: (n["year"], n["lane"], frozenset(n["sources"])) for k, n in nodes.items()},
@@ -53,6 +306,8 @@ def read_structure(pack):
         {k: s["url"] for k, s in sources.items()},
         [(s.get("key"), s["target"], frozenset(s.get("sources", []))) for s in steps],
         frozenset(pack.get("outlook", {}).get("sources", [])),
+        future_structure(pack, sources, nodes[pack["seed"]]["year"], horizon, history_ids, run_day),
+        climate, questions, question_links(pack, questions, history_ids),
     )
 
 
@@ -65,18 +320,21 @@ def main():
     template = root / "assets" / "lineage-map.html"
     try:
         target = args.output.resolve()
+        in_package = any(parent.exists() and parent.samefile(root) for parent in target.parents)
+        if in_package and target.suffix.lower() not in {".htm", ".html"}:
+            raise ValueError("Choose an HTML output inside the skill directory")
         if target.exists():
             examples = (template, root / "examples" / "resnet.html", args.data)
             protected = any(path.exists() and target.samefile(path) for path in examples)
-            in_package = any(parent.samefile(root) for parent in target.parents)
-            if protected or (in_package and target.suffix.lower() not in {".htm", ".html"}):
+            if protected:
                 raise ValueError("Choose an output path outside the bundled files and the input JSON")
         data = json.loads(args.data.read_text(encoding="utf-8"))
         versions = [data[k] for k in ("zh", "en") if k in data] or [data]
-        layouts = [read_structure(v) for v in versions]
+        run_day = date.today()
+        layouts = [read_structure(v, run_day) for v in versions]
         if len(layouts) == 2 and layouts[0] != layouts[1]:
-            raise ValueError("The language versions differ in stations, connections, tour order, or sources")
-        encoded = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
+            raise ValueError("The language versions differ in stations, connections, tour order, sources, snapshots, climate, or field questions")
+        encoded = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", r"\u003c")
         html, count = SLOT.subn(lambda m: m[1] + "\n" + encoded + "\n" + m[2], template.read_text(encoding="utf-8"))
         if count != 1:
             raise ValueError("The template must contain one map-data block")

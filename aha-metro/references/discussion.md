@@ -14,6 +14,8 @@
 
 主持者把不同解释放到同一段原文前核对。以原文能支持的关系画线。若争议仍在，只在对应证据卡里简短留下分歧和能解决它的材料。最终给读者一张图。根据实际经过在调研范围里记录独立读了哪些材料、由谁查证。
 
+讨论新论文的未来时，一人找已经能做这件事的同期方案，另一人从种子的实测结果提出一个具体原型。最后用同一个任务比较两种做法。单 Agent 也可依次做这两步。
+
 只有一个可调用的 Agent 时，它可以独立出完整地图。如果读者想让另一个界面的模型参与，可把论文和下面这句递过去，回传结果后再合并。未实际收到跨 Agent 回应时，把制作方式记为单 Agent。私人材料仅发给用户允许的服务。
 
 > 请独立读这篇论文。挑一条关键前作关系，返回“前作 → 后作、借用的具体操作、后作页节、另一个解释”。再指出发表时尚不能知道的一件事。
@@ -31,6 +33,8 @@ In discussion mode, ask available agents to read independently before exchanging
 | Challenge the reading | Try to overturn one connection or inference. Identify a later result that tests the earlier expectation. |
 
 The editor checks competing explanations against the source. Record any remaining disagreement at the affected connection and name the passage that can settle it. Return one map. In the scope panel, credit only the agents that actually contributed.
+
+For a recent paper, one reader can find an existing alternative. Another can use the paper’s result to propose a prototype. Compare both on the same task. A single reader can take both steps.
 
 If the reader uses separate chat tools, the reader can share the paper and the prompt below with another agent. Incorporate its answer when it comes back. With one response available, label the result as solo. Share private material only with services the user authorizes.
 

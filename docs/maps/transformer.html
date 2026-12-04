@@ -141,6 +141,68 @@
   .survey p, .survey li { font-size: 14px; }
   .survey ul { margin: 3px 0; padding-inline-start: 20px; }
   .notice { padding: 8px 0; color: var(--muted); font-size: 13px; }
+  .map-switch, .snapshot-switch { display: flex; flex-wrap: wrap; gap: 3px 8px; }
+  .map-switch { border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  .map-switch button, .snapshot-switch button { min-height: 37px; padding: 4px 9px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-size: 14px; }
+  .map-switch button[aria-pressed="true"], .snapshot-switch button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); font-weight: 680; }
+  .snapshot-switch { margin: 5px 0 9px; }
+  .snapshot-switch button { font-size: 13px; color: var(--muted); }
+  .atlas-future #guide { display: none; }
+  .future-window { overflow: auto; max-height: min(65vh, 650px); overscroll-behavior: contain; scrollbar-width: thin; }
+  .future-board { position: relative; display: grid; align-items: center; padding: 20px 14px; gap: 34px; }
+  .future-board[data-layout="horizontal"] { grid-template-columns: minmax(132px,.6fr) minmax(360px,2.4fr); min-width: 558px; }
+  .future-board[data-layout="horizontal"] .future-row { grid-template-columns: minmax(98px,1fr) minmax(80px,.65fr) minmax(120px,1.15fr); }
+  .future-board[data-layout="vertical"] { grid-template-columns: minmax(0,1fr); gap: 14px; padding-inline-start: 28px; }
+  .future-board[data-layout="vertical"] .future-rows { padding-inline-start: 16px; }
+  .future-board[data-layout="vertical"] .future-row { grid-template-columns: minmax(0,1fr); gap: 9px; justify-items: start; }
+  .future-board[data-layout="vertical"] .future-bridge { margin-inline-start: 15px; }
+  .future-rails { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .future-rails path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; stroke-linejoin: round; }
+  .future-rails .future-hit { stroke: transparent; stroke-width: 22; stroke-dasharray: none; cursor: pointer; pointer-events: stroke; }
+  .future-rows, .future-row { display: grid; align-items: center; min-width: 0; }
+  .future-rows { gap: 19px; }
+  .future-row { gap: 8px; }
+  .future-node, .future-bridge { position: relative; z-index: 1; background: var(--surface); color: var(--ink); overflow-wrap: anywhere; text-align: start; }
+  .future-node { min-width: 0; width: 100%; max-width: 27em; border: 1.5px solid var(--line); border-radius: 7px; padding: 6px 9px; min-height: 46px; }
+  .future-seed { border-color: var(--accent); max-width: 17em; }
+  .future-node small { display: block; color: var(--muted); font-size: 11.5px; }
+  .future-node strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; line-height: 1.3; }
+  .future-idea { border-style: dashed; }
+  .future-idea.reported { border-style: solid; }
+  .future-bridge { justify-self: center; border: 0; border-radius: 3px; padding: 5px; color: var(--accent); font-size: 12px; font-weight: 610; line-height: 1.3; min-height: 31px; }
+  .future-board[data-layout="vertical"] .future-bridge { justify-self: start; }
+  .future-row.current .future-node { border-color: var(--accent); background: var(--wash); }
+  .future-era { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; padding: 6px 12px; border-top: 1px solid var(--line); }
+  .future-era p { flex: 1 1 220px; color: var(--muted); font-size: 13px; }
+  .future-era .text-button { min-height: 31px; }
+  .future-copy section { margin: 10px 0; }
+  .future-copy section > p { font-size: 14px; }
+  .future-copy .references { margin: 5px 0 10px; }
+  .future-action { position: relative; display: grid; justify-items: center; align-items: center; min-width: 0; }
+  .future-board[data-layout="vertical"] .future-action { margin-inline-start: 14px; justify-items: start; }
+  .future-trend { position: relative; z-index: 1; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--accent); padding: 3px 6px; font-size: 12px; font-weight: 660; text-align: start; overflow-wrap: anywhere; }
+  .climate { margin: 4px 0 8px; border-bottom: 1px solid var(--line); }
+  .climate-toggle { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 1px; border: 0; background: transparent; color: var(--accent); font-weight: 650; font-size: 14px; }
+  .climate-toggle::before { content: '▸'; font-size: 11px; }
+  .climate-toggle[aria-expanded="true"]::before { content: '▾'; }
+  .climate-body { padding: 2px 0 13px; }
+  .climate-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 14px; margin: 5px 0; }
+  .climate-tools select { max-width: 100%; color: var(--ink); background: var(--surface); font: inherit; }
+  .climate-year h3 { margin: 10px 0 3px; font-size: 15px; }
+  .climate-item { display: grid; grid-template-columns: minmax(115px, .6fr) minmax(0,1.7fr) minmax(90px,.55fr); gap: 3px 9px; align-items: center; width: 100%; min-height: 40px; border: 0; border-top: 1px solid var(--guide); padding: 5px; text-align: start; color: var(--ink); background: transparent; font-size: 13px; overflow-wrap: anywhere; }
+  .climate-item[aria-expanded="true"] { background: var(--wash); }
+  .climate-item .climate-status { color: var(--muted); font-size: 12px; }
+  .climate-item .climate-fact { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .climate-detail { padding: 8px 12px 12px; border-inline-start: 3px solid var(--accent); background: var(--surface); overflow-wrap: anywhere; }
+  .climate-detail h4,.climate-detail h3 { margin: 4px 0; font-size: 14px; }
+  .climate-detail p { font-size: 13px; }
+  .climate-detail .references { margin: 8px 0; }
+  .climate-detail .references h3 { color: var(--muted); font-size: 12px; }
+  .climate-route { display: block; }
+  @media (max-width: 600px) {
+    .climate-item { grid-template-columns: minmax(0,1fr) auto; }
+    .climate-item .climate-fact { grid-row: 2; grid-column: 1 / -1; }
+  }
   @media (max-width: 760px) {
     .shell { padding: 10px 12px 30px; }
     .shell.with-sheet { padding-bottom: 50vh; }
@@ -172,6 +234,47 @@
     .chart .select-ring, .chart .edge-glow { stroke: Highlight; }
   }
 </style>
+<style id="question-style">
+#application.question-active > #history-pane,#application.question-active > #future-pane{display:none!important}
+#atlas.qfocus .intro #guide,#atlas.qfocus .intro #question{display:none}
+#atlas.qfocus .intro{display:block}
+.qroom{margin-top:12px;color:var(--ink)}
+.qroom [hidden]{display:none!important}
+.qcontrols{display:flex;align-items:flex-end;gap:8px 18px;flex-wrap:wrap;margin-bottom:12px}
+.qcontrols label{display:grid;gap:3px;flex:1 1 14rem;min-width:0;color:var(--muted);font-size:12px}
+.qcontrols select{width:100%;max-width:100%;font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface);color:var(--ink);min-height:42px}
+.qplotwrap{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:43rem;background:var(--surface);scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain}
+.qplot{display:block;min-width:100%}
+.qline{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.qstop{cursor:pointer}
+.qstop:focus-visible{outline:0}
+.qstop:focus-visible .qring{stroke:var(--focus);stroke-width:4}
+.qaxis,.qlane{font-family:inherit;font-size:11px;fill:var(--muted)}
+.qaxis{font-variant-numeric:tabular-nums}
+.qname{font-family:inherit;font-size:13px;font-weight:680;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.qleg{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin:.4rem 0 .8rem;color:var(--muted);font-size:12px}
+.qread{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.qsummary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.qsummary strong{font-size:17px;color:var(--ink)}
+.qstatus{font-size:12px;color:var(--accent);font-weight:650}
+.qstatus[data-status="proposal"]{color:var(--r1)}
+.qstatus[data-status="unlinked"]{color:var(--muted)}
+.qjourney{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.qjourney div{position:relative;padding:10px 8px 0 0;border-top:2px solid var(--guide);color:var(--ink);font-size:14px;line-height:1.55}
+.qjourney div:before{content:"";position:absolute;left:0;top:-5px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.qjourney small{display:block;font-size:12px;color:var(--muted)}
+.qsources{margin-top:11px;font-size:13px;color:var(--muted)}
+.qsources summary{cursor:pointer;width:fit-content;min-height:28px}
+.qsources a{display:block;width:fit-content;margin:.35rem 0;overflow-wrap:anywhere}
+.qcross{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.qcross button{font-size:13px;border:1px solid var(--line);background:var(--soft);padding:5px 8px;border-radius:7px;color:var(--ink)}
+.qcross a{font-size:13px;padding:4px 5px}
+.qkeys{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;margin:0 0 9px}
+.qkey{display:inline-flex;align-items:center;gap:5px;padding:4px 1px;background:transparent;border:0;color:var(--muted);font-size:12px}
+.qkey:before{content:"";width:15px;height:3px;border-radius:2px;background:var(--track)}
+.qkey[aria-pressed="true"]{font-weight:700;color:var(--ink)}
+@media(max-width:600px){.qcontrols{gap:7px}.qcontrols label{flex-basis:100%}.qjourney{grid-template-columns:1fr;gap:0}.qjourney div{padding:2px 0 6px 12px;border-top:0;border-left:2px solid var(--guide)}.qjourney div:before{left:-4.5px;top:7px}.qplotwrap{max-height:23rem}.qleg{font-size:11px}.qread{padding:10px 12px}}
+</style>
 </head>
 <body>
 <main class="shell" id="atlas">
@@ -188,12 +291,21 @@
   <noscript>请启用 JavaScript 查看交互图。 Enable JavaScript to open the interactive map.</noscript>
   <p id="notice" class="notice" role="status" hidden></p>
   <div id="application" hidden>
+    <div id="map-switch" class="map-switch" role="group" hidden><button type="button" id="history-toggle" aria-controls="history-pane"></button><button type="button" id="future-toggle" aria-controls="future-pane"></button></div>
+    <div id="history-pane">
+    <section id="climate-panel" class="climate" hidden>
+      <button type="button" id="climate-toggle" class="climate-toggle" aria-controls="climate-body" aria-expanded="false"></button>
+      <div id="climate-body" class="climate-body" hidden>
+        <div class="climate-tools"><div id="climate-periods" class="directions" role="group"><button type="button" data-period="6"></button><button type="button" data-period="12"></button><button type="button" data-period="year"></button></div><select id="climate-year"></select></div>
+        <p class="meta" id="climate-caption"></p><div id="climate-results"></div>
+      </div>
+    </section>
     <div class="filters" id="filters" role="group"></div>
     <div class="layout">
       <section class="map" id="map">
         <div class="mapbar">
           <button type="button" class="seed-control" id="seed-control"><span id="seed-label"></span><b id="seed-name"></b></button>
-          <div class="directions" id="directions" role="group"><button type="button" id="layout-horizontal" data-layout-choice="horizontal" aria-controls="chart"></button><button type="button" id="layout-vertical" data-layout-choice="vertical" aria-controls="chart"></button></div>
+          <div id="history-direction-slot"><div class="directions" id="directions" role="group"><button type="button" id="layout-horizontal" data-layout-choice="horizontal" aria-controls="chart"></button><button type="button" id="layout-vertical" data-layout-choice="vertical" aria-controls="chart"></button></div></div>
           <span class="axis-note" id="axis-note"></span>
         </div>
         <div id="operation-fallback" class="operation-fallback" hidden></div>
@@ -208,678 +320,28 @@
     </div>
     <details class="survey" id="outlook" hidden><summary id="outlook-label"></summary><div id="outlook-copy"></div></details>
     <details class="survey" id="survey" hidden><summary id="survey-label"></summary><div id="survey-copy"></div></details>
+    </div>
+    <section id="future-pane" hidden>
+      <div id="snapshot-switch" class="snapshot-switch" role="group"></div>
+      <div class="layout">
+        <section class="map" id="future-map">
+          <div class="mapbar"><span class="axis-note" id="future-legend"></span><div id="future-direction-slot"></div></div>
+          <div class="future-window" id="future-window" role="region"><div class="future-board" id="future-board"></div></div>
+          <div class="future-era"><p id="future-era"></p><button id="era-button" type="button" class="text-button"></button></div>
+        </section>
+        <aside class="dock" id="future-dock" aria-labelledby="future-title">
+          <div class="panel-top"><span class="eyebrow" id="future-kicker"></span><button type="button" class="close" id="future-close"><span aria-hidden="true">×</span></button></div>
+          <div class="panel-body"><h2 id="future-title" tabindex="-1"></h2><div class="future-copy" id="future-copy"></div></div>
+        </aside>
+      </div>
+    </section>
   </div>
 </main>
 
 <!-- Replace this block with one map, or {"zh": mapInChinese, "en": mapInEnglish}.
      Keep node/edge IDs and story order stable across languages. Encode < as \u003c in JSON strings. -->
 <script id="map-data" type="application/json">
-{
- "zh": {
-  "title": "Transformer 的方法地铁图",
-  "question": "翻译模型怎样摆脱逐词传递的隐藏状态？",
-  "seed": "transformer",
-  "lanes": [
-   {
-    "id": "memory",
-    "label": "记住上下文"
-   },
-   {
-    "id": "align",
-    "label": "对齐与注意力"
-   },
-   {
-    "id": "compute",
-    "label": "并行计算"
-   }
-  ],
-  "nodes": [
-   {
-    "id": "lstm",
-    "label": "LSTM",
-    "year": 1997,
-    "lane": "memory",
-    "title": "Long Short-Term Memory",
-    "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
-    "change": "门控制信息何时写入和读出，让记忆可以跨越许多时间步。",
-    "sources": [
-     "lstm-gate"
-    ]
-   },
-   {
-    "id": "cho",
-    "label": "RNN 编解码器",
-    "year": 2014,
-    "lane": "memory",
-    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
-    "authors": "Kyunghyun Cho et al.",
-    "change": "编码器把源短语压成定长向量，解码器用它给目标短语打分。",
-    "sources": [
-     "cho-code"
-    ]
-   },
-   {
-    "id": "bahdanau",
-    "label": "Bahdanau 软对齐",
-    "year": 2014,
-    "lane": "align",
-    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
-    "authors": "Dzmitry Bahdanau, Kyunghyun Cho & Yoshua Bengio",
-    "change": "每生成一个目标词，解码器都重新给源词分配权重。",
-    "sources": [
-     "b-align"
-    ]
-   },
-   {
-    "id": "parikh",
-    "label": "可分解注意力",
-    "year": 2016,
-    "lane": "align",
-    "title": "A Decomposable Attention Model for Natural Language Inference",
-    "authors": "Ankur Parikh et al.",
-    "change": "前馈网络对齐两句话中的词，判断两句是否蕴含、矛盾或中立。",
-    "sources": [
-     "p-align"
-    ]
-   },
-   {
-    "id": "transformer",
-    "label": "Transformer",
-    "year": 2017,
-    "lane": "compute",
-    "title": "Attention Is All You Need",
-    "authors": "Ashish Vaswani et al.",
-    "change": "自注意力让同一序列的词直接联系。训练能并行处理词的位置，译文生成仍逐词进行。",
-    "sources": [
-     "t-design",
-     "t-cost",
-     "t-residual"
-    ],
-    "choice": "让词用自注意力交换信息，用位置编码把顺序交还给模型。"
-   },
-   {
-    "id": "flash",
-    "label": "FlashAttention",
-    "year": 2022,
-    "lane": "compute",
-    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
-    "authors": "Tri Dao et al.",
-    "change": "分块计算相同的精确注意力，减少显存读写。",
-    "sources": [
-     "f-tile"
-    ]
-   }
-  ],
-  "edges": [
-   {
-    "id": "lstm-cho",
-    "from": "lstm",
-    "to": "cho",
-    "kind": "inspire",
-    "label": "用门控制隐藏状态更新",
-    "why": "Cho 等明确说明新单元受 LSTM 启发，重新设计了更新门和重置门。",
-    "sources": [
-     "cho-gates"
-    ],
-    "delta": "换门控"
-   },
-   {
-    "id": "cho-bahdanau",
-    "from": "cho",
-    "to": "bahdanau",
-    "kind": "build",
-    "label": "让解码器每步重选上下文",
-    "why": "前作把整段压成一个向量。Bahdanau 保留编解码结构，改为按当前目标词对源端状态加权。",
-    "sources": [
-     "b-framework",
-     "b-align"
-    ],
-    "delta": "＋逐词对齐"
-   },
-   {
-    "id": "bahdanau-parikh",
-    "from": "bahdanau",
-    "to": "parikh",
-    "kind": "build",
-    "label": "用软对齐比较句子",
-    "why": "Parikh 把神经注意力用在两句间的词对齐，再聚合比较结果。",
-    "sources": [
-     "p-align"
-    ],
-    "delta": "换成句对"
-   },
-   {
-    "id": "bahdanau-transformer",
-    "from": "bahdanau",
-    "to": "transformer",
-    "kind": "build",
-    "label": "保留编解码器间的注意力",
-    "why": "解码器仍从源词中选信息。Transformer 让各序列内部的词也通过注意力交换信息。",
-    "sources": [
-     "t-cross",
-     "b-align"
-    ],
-    "delta": "沿用源端对齐"
-   },
-   {
-    "id": "parikh-transformer",
-    "from": "parikh",
-    "to": "transformer",
-    "kind": "context",
-    "label": "引用无循环注意力的先例",
-    "why": "Transformer 将这项句对分类工作列为已有先例。翻译还要生成一串输出。",
-    "sources": [
-     "t-context",
-     "p-align"
-    ],
-    "delta": "背景"
-   },
-   {
-    "id": "transformer-flash",
-    "from": "transformer",
-    "to": "flash",
-    "kind": "build",
-    "label": "改变注意力的内存访问顺序",
-    "why": "FlashAttention 保留精确注意力，换掉先写出整张注意力矩阵的实现。",
-    "sources": [
-     "f-tile"
-    ],
-    "delta": "换分块计算"
-   }
-  ],
-  "sources": [
-   {
-    "id": "lstm-gate",
-    "title": "Long Short-Term Memory",
-    "where": "§4.1，PDF 第 9 页",
-    "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"
-   },
-   {
-    "id": "cho-code",
-    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
-    "where": "摘要，PDF 第 1 页",
-    "url": "https://aclanthology.org/D14-1179.pdf#page=1"
-   },
-   {
-    "id": "cho-gates",
-    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
-    "where": "§2.3，PDF 第 3 页",
-    "url": "https://aclanthology.org/D14-1179.pdf#page=3"
-   },
-   {
-    "id": "b-framework",
-    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
-    "where": "§2.1–3，PDF 第 2 页",
-    "url": "https://arxiv.org/pdf/1409.0473v7#page=2"
-   },
-   {
-    "id": "b-align",
-    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
-    "where": "图 1、式 5，PDF 第 3 页",
-    "url": "https://arxiv.org/pdf/1409.0473v7#page=3"
-   },
-   {
-    "id": "p-align",
-    "title": "A Decomposable Attention Model for Natural Language Inference",
-    "where": "§2，PDF 第 2 页",
-    "url": "https://aclanthology.org/D16-1244.pdf#page=2"
-   },
-   {
-    "id": "t-context",
-    "title": "Attention Is All You Need",
-    "where": "§1–2，PDF 第 2 页",
-    "url": "https://arxiv.org/pdf/1706.03762v7#page=2"
-   },
-   {
-    "id": "t-design",
-    "title": "Attention Is All You Need",
-    "where": "首版 §1–3，PDF 第 2 页",
-    "url": "https://arxiv.org/pdf/1706.03762v1#page=2"
-   },
-   {
-    "id": "t-cross",
-    "title": "Attention Is All You Need",
-    "where": "§3.2.3，PDF 第 5 页",
-    "url": "https://arxiv.org/pdf/1706.03762v7#page=5"
-   },
-   {
-    "id": "t-residual",
-    "title": "Attention Is All You Need",
-    "where": "旁支 · §3.1 的残差连接，PDF 第 3 页",
-    "url": "https://arxiv.org/pdf/1706.03762v7#page=3"
-   },
-   {
-    "id": "t-matrix",
-    "title": "Attention Is All You Need",
-    "where": "首版 §3.2.1，PDF 第 4 页",
-    "url": "https://arxiv.org/pdf/1706.03762v1#page=4"
-   },
-   {
-    "id": "t-cost",
-    "title": "Attention Is All You Need",
-    "where": "首版 §4 表 1，PDF 第 6 页",
-    "url": "https://arxiv.org/pdf/1706.03762v1#page=6"
-   },
-   {
-    "id": "t-next",
-    "title": "Attention Is All You Need",
-    "where": "首版 §7，PDF 第 10 页",
-    "url": "https://arxiv.org/pdf/1706.03762v1#page=10"
-   },
-   {
-    "id": "f-tile",
-    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
-    "where": "图 1，PDF 第 2 页",
-    "url": "https://arxiv.org/pdf/2205.14135#page=2"
-   }
-  ],
-  "story": [
-   {
-    "key": "origins",
-    "title": "先找到译词该看哪里",
-    "body": "Cho 把短语压进一个向量。Bahdanau 让每个译词重选源词，Transformer 保留了这条编解码器之间的联系。",
-    "voice": "原文事实",
-    "asOf": "2014 → 2017",
-    "target": "bahdanau-transformer",
-    "sources": [
-     "b-align",
-     "t-cross"
-    ]
-   },
-   {
-    "key": "idea",
-    "title": "去掉必须等上一词的那一步",
-    "body": "作者指出，循环状态迫使训练在一个句子里逐步计算。让词直接相互注意，就能并行建立联系。",
-    "voice": "作者的论证",
-    "asOf": "2017",
-    "target": "transformer",
-    "sources": [
-     "t-design",
-     "t-cost"
-    ]
-   },
-   {
-    "key": "timing",
-    "title": "注意力已经能对齐，点积已经能并行",
-    "body": "前作已能学出词的对应。点积又能调用优化好的矩阵乘法。把两件事放到一起，才有条件认真试整句并行。",
-    "voice": "根据原文重建",
-    "asOf": "2017",
-    "target": "transformer",
-    "sources": [
-     "b-align",
-     "t-matrix",
-     "t-cost"
-    ]
-   },
-   {
-    "key": "horizon",
-    "title": "当时可试：只看邻近的词",
-    "body": "作者提出限制注意范围以处理长输入。可以逐步缩小窗口，量训练成本，也看远处的信息还能否改变答案。",
-    "voice": "作者展望与可做的对照",
-    "asOf": "2017-06-12",
-    "target": "transformer",
-    "sources": [
-     "t-next",
-     "t-cost"
-    ]
-   },
-   {
-    "key": "today",
-    "title": "今天做长序列，先量数据搬运",
-    "body": "FlashAttention 后来保留了完整注意力，通过分块减少显存读写。今天比较局部和全局注意力时，可加入优化过的精确实现作对照。",
-    "voice": "后续证据与研究启发",
-    "asOf": "2026-12-04",
-    "target": "flash",
-    "sources": [
-     "f-tile",
-     "t-next"
-    ]
-   }
-  ],
-  "survey": {
-   "scope": "围绕翻译中的注意力选择，按首次公开年排序。调研截至 2026-12-04。",
-   "queries": [
-    "沿 Transformer §1–4 追查编解码器与注意力",
-    "向前查分块精确注意力及其动机"
-   ],
-   "gaps": [
-    "卷积翻译和位置编码各有独立谱系，本图聚焦注意力。"
-   ]
-  }
- },
- "en": {
-  "title": "The Transformer lineage",
-  "question": "How did translation models get past passing a hidden state from word to word?",
-  "seed": "transformer",
-  "lanes": [
-   {
-    "id": "memory",
-    "label": "Sequence memory"
-   },
-   {
-    "id": "align",
-    "label": "Alignment and attention"
-   },
-   {
-    "id": "compute",
-    "label": "Parallel computation"
-   }
-  ],
-  "nodes": [
-   {
-    "id": "lstm",
-    "label": "LSTM",
-    "year": 1997,
-    "lane": "memory",
-    "title": "Long Short-Term Memory",
-    "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
-    "change": "Gates control when a memory cell writes and reads information across time steps.",
-    "sources": [
-     "lstm-gate"
-    ]
-   },
-   {
-    "id": "cho",
-    "label": "RNN encoder–decoder",
-    "year": 2014,
-    "lane": "memory",
-    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
-    "authors": "Kyunghyun Cho et al.",
-    "change": "An encoder compresses a source phrase into one vector. A decoder uses it to score a target phrase.",
-    "sources": [
-     "cho-code"
-    ]
-   },
-   {
-    "id": "bahdanau",
-    "label": "Bahdanau attention",
-    "year": 2014,
-    "lane": "align",
-    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
-    "authors": "Dzmitry Bahdanau, Kyunghyun Cho & Yoshua Bengio",
-    "change": "For each target word, the decoder learns new weights over source positions.",
-    "sources": [
-     "b-align"
-    ]
-   },
-   {
-    "id": "parikh",
-    "label": "Decomposable attention",
-    "year": 2016,
-    "lane": "align",
-    "title": "A Decomposable Attention Model for Natural Language Inference",
-    "authors": "Ankur Parikh et al.",
-    "change": "A feed-forward model aligns words across two sentences to classify their relationship.",
-    "sources": [
-     "p-align"
-    ]
-   },
-   {
-    "id": "transformer",
-    "label": "Transformer",
-    "year": 2017,
-    "lane": "compute",
-    "title": "Attention Is All You Need",
-    "authors": "Ashish Vaswani et al.",
-    "change": "Self-attention connects positions directly. Training can process them in parallel. Translation still generates one token at a time.",
-    "sources": [
-     "t-design",
-     "t-cost",
-     "t-residual"
-    ],
-    "choice": "Use self-attention to exchange information and positional encodings to represent order."
-   },
-   {
-    "id": "flash",
-    "label": "FlashAttention",
-    "year": 2022,
-    "lane": "compute",
-    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
-    "authors": "Tri Dao et al.",
-    "change": "Tiles compute exact attention with fewer reads from and writes to GPU memory.",
-    "sources": [
-     "f-tile"
-    ]
-   }
-  ],
-  "edges": [
-   {
-    "id": "lstm-cho",
-    "from": "lstm",
-    "to": "cho",
-    "kind": "inspire",
-    "label": "Use gates to update the hidden state",
-    "why": "Cho and colleagues credit LSTM as inspiration for their update and reset gates.",
-    "sources": [
-     "cho-gates"
-    ],
-    "delta": "Change gates"
-   },
-   {
-    "id": "cho-bahdanau",
-    "from": "cho",
-    "to": "bahdanau",
-    "kind": "build",
-    "label": "Choose the source context at each step",
-    "why": "Bahdanau keeps the encoder and decoder. Each target step now weights several source states instead of relying on one fixed vector.",
-    "sources": [
-     "b-framework",
-     "b-align"
-    ],
-    "delta": "+ alignment"
-   },
-   {
-    "id": "bahdanau-parikh",
-    "from": "bahdanau",
-    "to": "parikh",
-    "kind": "build",
-    "label": "Use soft alignment to compare sentences",
-    "why": "Parikh uses neural attention to align words in two sentences, then combines the comparisons.",
-    "sources": [
-     "p-align"
-    ],
-    "delta": "Compare pairs"
-   },
-   {
-    "id": "bahdanau-transformer",
-    "from": "bahdanau",
-    "to": "transformer",
-    "kind": "build",
-    "label": "Keep attention between encoder and decoder",
-    "why": "The decoder still attends to source words. The Transformer also uses attention within each sequence.",
-    "sources": [
-     "t-cross",
-     "b-align"
-    ],
-    "delta": "Keep alignment"
-   },
-   {
-    "id": "parikh-transformer",
-    "from": "parikh",
-    "to": "transformer",
-    "kind": "context",
-    "label": "Cite attention without recurrence",
-    "why": "The Transformer cites a sentence-pair classifier as a precedent. Translation also has to generate a sequence.",
-    "sources": [
-     "t-context",
-     "p-align"
-    ],
-    "delta": "Context"
-   },
-   {
-    "id": "transformer-flash",
-    "from": "transformer",
-    "to": "flash",
-    "kind": "build",
-    "label": "Reorder memory access in attention",
-    "why": "FlashAttention preserves exact attention and avoids writing the entire attention matrix to GPU memory.",
-    "sources": [
-     "f-tile"
-    ],
-    "delta": "Tile attention"
-   }
-  ],
-  "sources": [
-   {
-    "id": "lstm-gate",
-    "title": "Long Short-Term Memory",
-    "where": "§4.1, PDF p. 9",
-    "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"
-   },
-   {
-    "id": "cho-code",
-    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
-    "where": "Abstract, PDF p. 1",
-    "url": "https://aclanthology.org/D14-1179.pdf#page=1"
-   },
-   {
-    "id": "cho-gates",
-    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
-    "where": "§2.3, PDF p. 3",
-    "url": "https://aclanthology.org/D14-1179.pdf#page=3"
-   },
-   {
-    "id": "b-framework",
-    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
-    "where": "§§2.1–3, PDF p. 2",
-    "url": "https://arxiv.org/pdf/1409.0473v7#page=2"
-   },
-   {
-    "id": "b-align",
-    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
-    "where": "Fig. 1 and Eq. 5, PDF p. 3",
-    "url": "https://arxiv.org/pdf/1409.0473v7#page=3"
-   },
-   {
-    "id": "p-align",
-    "title": "A Decomposable Attention Model for Natural Language Inference",
-    "where": "§2, PDF p. 2",
-    "url": "https://aclanthology.org/D16-1244.pdf#page=2"
-   },
-   {
-    "id": "t-context",
-    "title": "Attention Is All You Need",
-    "where": "§§1–2, PDF p. 2",
-    "url": "https://arxiv.org/pdf/1706.03762v7#page=2"
-   },
-   {
-    "id": "t-design",
-    "title": "Attention Is All You Need",
-    "where": "First version, §§1–3, PDF p. 2",
-    "url": "https://arxiv.org/pdf/1706.03762v1#page=2"
-   },
-   {
-    "id": "t-cross",
-    "title": "Attention Is All You Need",
-    "where": "§3.2.3, PDF p. 5",
-    "url": "https://arxiv.org/pdf/1706.03762v7#page=5"
-   },
-   {
-    "id": "t-residual",
-    "title": "Attention Is All You Need",
-    "where": "Side note: residual connections, §3.1, PDF p. 3",
-    "url": "https://arxiv.org/pdf/1706.03762v7#page=3"
-   },
-   {
-    "id": "t-matrix",
-    "title": "Attention Is All You Need",
-    "where": "First version, §3.2.1, PDF p. 4",
-    "url": "https://arxiv.org/pdf/1706.03762v1#page=4"
-   },
-   {
-    "id": "t-cost",
-    "title": "Attention Is All You Need",
-    "where": "First version, §4, Table 1, PDF p. 6",
-    "url": "https://arxiv.org/pdf/1706.03762v1#page=6"
-   },
-   {
-    "id": "t-next",
-    "title": "Attention Is All You Need",
-    "where": "First version, §7, PDF p. 10",
-    "url": "https://arxiv.org/pdf/1706.03762v1#page=10"
-   },
-   {
-    "id": "f-tile",
-    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
-    "where": "Fig. 1, PDF p. 2",
-    "url": "https://arxiv.org/pdf/2205.14135#page=2"
-   }
-  ],
-  "story": [
-   {
-    "key": "origins",
-    "title": "Give each target word a source",
-    "body": "Cho used one vector per phrase. Bahdanau let each target word attend to source words. The Transformer kept that connection.",
-    "voice": "Primary sources",
-    "asOf": "2014 to 2017",
-    "target": "bahdanau-transformer",
-    "sources": [
-     "b-align",
-     "t-cross"
-    ]
-   },
-   {
-    "key": "idea",
-    "title": "Remove the wait for the previous position",
-    "body": "The authors identify a delay: recurrent training waits for the preceding state. Self-attention connects positions in parallel.",
-    "voice": "Authors’ reasoning",
-    "asOf": "2017",
-    "target": "transformer",
-    "sources": [
-     "t-design",
-     "t-cost"
-    ]
-   },
-   {
-    "key": "timing",
-    "title": "Alignment met fast matrix multiplication",
-    "body": "Earlier work learned word alignments. Fast matrix multiplication made it practical to test attention across an entire sequence.",
-    "voice": "Map author’s reconstruction",
-    "asOf": "2017",
-    "target": "transformer",
-    "sources": [
-     "b-align",
-     "t-matrix",
-     "t-cost"
-    ]
-   },
-   {
-    "key": "horizon",
-    "title": "A 2017 experiment: attend locally",
-    "body": "The authors proposed local attention for large inputs. Narrow the window and measure both training cost and sensitivity to distant words.",
-    "voice": "Authors’ outlook and a proposed test",
-    "asOf": "2017-06-12",
-    "target": "transformer",
-    "sources": [
-     "t-next",
-     "t-cost"
-    ]
-   },
-   {
-    "key": "today",
-    "title": "For long sequences, measure data movement",
-    "body": "FlashAttention later reduced memory traffic with exact attention. When testing local attention, include an optimized exact implementation as a baseline.",
-    "voice": "Later result and research lesson",
-    "asOf": "2026-12-04",
-    "target": "flash",
-    "sources": [
-     "f-tile",
-     "t-next"
-    ]
-   }
-  ],
-  "survey": {
-   "scope": "Selected sources trace attention in translation. Stations use first public years. Survey date: 2026-12-04.",
-   "queries": [
-    "Followed encoder–decoder and attention references in Transformer §§1–4.",
-    "Followed later work on tiled exact attention."
-   ],
-   "gaps": [
-    "Convolutional translation and positional encodings have histories beyond this map."
-   ]
-  }
- }
-}
+{"zh": {"title": "Transformer 的方法地铁图", "question": "翻译模型怎样摆脱逐词传递的隐藏状态？", "seed": "transformer", "lanes": [{"id": "memory", "label": "门控循环记忆"}, {"id": "align", "label": "词间软对齐"}, {"id": "residual", "label": "深网残差连接"}, {"id": "compute", "label": "词间自注意力"}, {"id": "sparse", "label": "长文档稀疏注意力"}, {"id": "tiling", "label": "精确注意力的显存优化"}], "nodes": [{"id": "lstm", "label": "LSTM", "year": 1997, "lane": "memory", "title": "Long Short-Term Memory", "authors": "Sepp Hochreiter & Jürgen Schmidhuber", "change": "门控制信息何时写入和读出，让记忆可以跨越许多时间步。", "sources": ["lstm-gate"]}, {"id": "cho", "label": "RNN 编解码器", "year": 2014, "lane": "memory", "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation", "authors": "Kyunghyun Cho et al.", "change": "编码器把源短语压成定长向量，解码器用它给目标短语打分。", "sources": ["cho-code"]}, {"id": "bahdanau", "label": "Bahdanau 软对齐", "year": 2014, "lane": "align", "title": "Neural Machine Translation by Jointly Learning to Align and Translate", "authors": "Dzmitry Bahdanau, Kyunghyun Cho & Yoshua Bengio", "change": "每生成一个目标词，解码器都重新给源词分配权重。", "sources": ["b-align"]}, {"id": "resnet", "lane": "residual", "label": "ResNet", "year": 2015, "title": "Deep Residual Learning for Image Recognition", "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun", "change": "输入和输出维度相同时，卷积块可以学改变量 F(x)，出口再把原输入 x 加回来。", "sources": ["r-first-shortcut"]}, {"id": "parikh", "label": "可分解注意力", "year": 2016, "lane": "align", "title": "A Decomposable Attention Model for Natural Language Inference", "authors": "Ankur Parikh et al.", "change": "前馈网络对齐两句话中的词，判断两句是否蕴含、矛盾或中立。", "sources": ["p-align"]}, {"id": "transformer", "label": "Transformer", "year": 2017, "lane": "compute", "title": "Attention Is All You Need", "authors": "Ashish Vaswani et al.", "change": "自注意力让同一序列的词直接联系。训练能并行处理词的位置，译文生成仍逐词进行。", "sources": ["t-design", "t-cost", "t-residual", "t-cross", "t-first-idea"], "choice": "让词用自注意力交换信息，用位置编码把顺序交还给模型。"}, {"id": "longformer", "lane": "sparse", "label": "Longformer", "year": 2020, "title": "Longformer: The Long-Document Transformer", "authors": "Iz Beltagy, Matthew E. Peters & Arman Cohan", "change": "用滑动窗口连接附近的词，选少数任务相关位置与全篇相连。", "sources": ["yr-t-2004-05150"]}, {"id": "flash", "label": "FlashAttention", "year": 2022, "lane": "tiling", "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness", "authors": "Tri Dao et al.", "change": "分块计算相同的精确注意力，减少显存读写。", "sources": ["f-tile"]}], "edges": [{"id": "lstm-cho", "from": "lstm", "to": "cho", "kind": "inspire", "label": "用门控制隐藏状态更新", "why": "Cho 等明确说明新单元受 LSTM 启发，重新设计了更新门和重置门。", "sources": ["cho-gates"], "delta": "换门控"}, {"id": "cho-bahdanau", "from": "cho", "to": "bahdanau", "kind": "build", "label": "让解码器每步重选上下文", "why": "前作把整段压成一个向量。Bahdanau 保留编解码结构，改为按当前目标词对源端状态加权。", "sources": ["b-framework", "b-align"], "delta": "＋逐词对齐"}, {"id": "bahdanau-parikh", "from": "bahdanau", "to": "parikh", "kind": "build", "label": "用软对齐比较句子", "why": "Parikh 把神经注意力用在两句间的词对齐，再聚合比较结果。", "sources": ["p-align"], "delta": "换成句对"}, {"id": "bahdanau-transformer", "from": "bahdanau", "to": "transformer", "kind": "build", "label": "保留编解码器间的注意力", "why": "解码器仍从源词中选信息。Transformer 让各序列内部的词也通过注意力交换信息。", "sources": ["t-cross", "b-align"], "delta": "沿用源端对齐"}, {"id": "parikh-transformer", "from": "parikh", "to": "transformer", "kind": "context", "label": "引用无循环注意力的先例", "why": "Transformer 将这项句对分类工作列为已有先例。翻译还要生成一串输出。", "sources": ["t-context", "p-align"], "delta": "背景"}, {"id": "transformer-flash", "from": "transformer", "to": "flash", "kind": "build", "label": "改变注意力的内存访问顺序", "why": "FlashAttention 保留精确注意力，换掉先写出整张注意力矩阵的实现。", "sources": ["f-tile"], "delta": "换分块计算"}, {"id": "resnet-transformer", "from": "resnet", "to": "transformer", "kind": "build", "label": "把恒等短接放在每个子层外", "delta": "＋残差短接", "why": "ResNet 让卷积块学习 F(x)，在出口加回 x。Transformer 在编码器和解码器子层外都使用这项操作；第七版 §3.1 明确引 He 等。", "sources": ["t-residual", "r-first-shortcut"]}, {"id": "transformer-longformer", "from": "transformer", "to": "longformer", "kind": "build", "label": "把全连接注意力换成局部窗口和全局位置", "delta": "换稀疏连接", "why": "Longformer 首版 §1 直接指出 Transformer 自注意力的平方开销。它改变词对之间的连接，保留局部窗口与少数全局位置。", "sources": ["yr-t-2004-05150"]}], "sources": [{"id": "lstm-gate", "title": "Long Short-Term Memory", "where": "§4.1，PDF 第 9 页", "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"}, {"id": "cho-code", "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation", "where": "摘要，PDF 第 1 页", "url": "https://aclanthology.org/D14-1179.pdf#page=1"}, {"id": "cho-gates", "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation", "where": "§2.3，PDF 第 3 页", "url": "https://aclanthology.org/D14-1179.pdf#page=3"}, {"id": "b-framework", "title": "Neural Machine Translation by Jointly Learning to Align and Translate", "where": "§2.1–3，PDF 第 2 页", "url": "https://arxiv.org/pdf/1409.0473v7#page=2"}, {"id": "b-align", "title": "Neural Machine Translation by Jointly Learning to Align and Translate", "where": "图 1、式 5，PDF 第 3 页", "url": "https://arxiv.org/pdf/1409.0473v7#page=3"}, {"id": "p-align", "title": "A Decomposable Attention Model for Natural Language Inference", "where": "§2，PDF 第 2 页", "url": "https://aclanthology.org/D16-1244.pdf#page=2"}, {"id": "t-context", "title": "Attention Is All You Need", "where": "§1–2，PDF 第 2 页", "url": "https://arxiv.org/pdf/1706.03762v7#page=2"}, {"id": "t-design", "title": "Attention Is All You Need", "where": "首版 §1–3，PDF 第 2 页", "url": "https://arxiv.org/pdf/1706.03762v1#page=2"}, {"id": "t-cross", "title": "Attention Is All You Need", "where": "§3.2.3，PDF 第 5 页", "url": "https://arxiv.org/pdf/1706.03762v7#page=5"}, {"id": "t-residual", "title": "Attention Is All You Need", "where": "旁支 · §3.1 的残差连接，PDF 第 3 页", "url": "https://arxiv.org/pdf/1706.03762v7#page=3"}, {"id": "t-matrix", "title": "Attention Is All You Need", "where": "首版 §3.2.1，PDF 第 4 页", "url": "https://arxiv.org/pdf/1706.03762v1#page=4", "date": "2017-06-12"}, {"id": "t-cost", "title": "Attention Is All You Need", "where": "首版 §4 表 1，PDF 第 6 页", "url": "https://arxiv.org/pdf/1706.03762v1#page=6", "date": "2017-06-12"}, {"id": "t-next", "title": "Attention Is All You Need", "where": "首版 §7，PDF 第 10 页", "url": "https://arxiv.org/pdf/1706.03762v1#page=10", "date": "2017-06-12"}, {"id": "f-tile", "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness", "where": "图 1，PDF 第 2 页", "url": "https://arxiv.org/pdf/2205.14135#page=2"}, {"id": "tx-luong", "title": "Effective Approaches to Attention-based Neural Machine Translation", "date": "2015-08-17", "url": "https://arxiv.org/pdf/1508.04025v1#page=4", "where": "首版 §3.2、图 3，第 4 页"}, {"id": "tx-cater", "title": "CATER: A Diagnostic Dataset for Compositional Actions and Temporal Reasoning", "date": "2019-10-10", "url": "https://arxiv.org/pdf/1910.04744v1#page=4", "where": "首版图 2，藏球、移动与终点格，第 4 页"}, {"id": "tx-sora", "title": "Video generation models as world simulators", "date": "2024-02-15", "url": "https://openai.com/index/video-generation-models-as-world-simulators/", "where": "技术报告，时空块、长程一致性和物体恒存两节"}, {"id": "tx-cuda", "title": "CUDA Agent: Large-Scale Agentic RL for High-Performance CUDA Kernel Generation", "date": "2026-02-27", "url": "https://arxiv.org/pdf/2602.24286v1#page=6", "where": "arXiv 首版 §3.2，正确性验证与计时，第 5–6 页"}, {"id": "tx-infer", "title": "FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems", "date": "2026-01-01", "url": "https://arxiv.org/pdf/2601.00227v1#page=2", "where": "首版图 1，从实测负载中选择算子，第 2 页"}, {"id": "tx-fa4", "title": "FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling", "date": "2026-03-05", "url": "https://arxiv.org/pdf/2603.05451v1#page=1", "where": "首版摘要，Blackwell 上的注意力实现"}, {"id": "tx-previs", "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization", "date": "2026-12-01", "url": "https://arxiv.org/html/2612.02018v1#S5.T5", "where": "首版 §5.3 表 5，四个后端的动作自然度和指令遵循"}, {"id": "tx-hand", "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization", "date": "2026-12-01", "url": "https://arxiv.org/html/2612.02018v1#A1", "where": "首版附录 A，事件时刻、接触和状态持续性检查"}, {"id": "yr-t-1609-08144", "title": "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1609.08144v1#page=1", "date": "2016-09-26"}, {"id": "yr-t-1610-10099", "title": "Neural Machine Translation in Linear Time", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1610.10099v1#page=1", "date": "2016-10-31"}, {"id": "yr-t-1608-06993", "title": "Densely Connected Convolutional Networks", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1608.06993v1#page=1", "date": "2016-08-25"}, {"id": "yr-t-1610-02357", "title": "Deep Learning with Separable Convolutions", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1610.02357v1#page=1", "date": "2016-10-07"}, {"id": "yr-t-1602-01783", "title": "Asynchronous Methods for Deep Reinforcement Learning", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1602.01783v1#page=1", "date": "2016-02-04"}, {"id": "yr-t-1606-01540", "title": "OpenAI Gym", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1606.01540v1#page=1", "date": "2016-06-05"}, {"id": "yr-t-1606-03498", "title": "Improved Techniques for Training GANs", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1606.03498v1#page=1", "date": "2016-06-10"}, {"id": "yr-t-1611-07004", "title": "Image-to-Image Translation with Conditional Adversarial Networks", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1611.07004v1#page=1", "date": "2016-11-21"}, {"id": "yr-t-1605-06065", "title": "One-shot Learning with Memory-Augmented Neural Networks", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1605.06065v1#page=1", "date": "2016-05-19"}, {"id": "yr-t-1606-04080", "title": "Matching Networks for One Shot Learning", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1606.04080v1#page=1", "date": "2016-06-13"}, {"id": "yr-t-1705-03122", "title": "Convolutional Sequence to Sequence Learning", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1705.03122v1#page=1", "date": "2017-05-08"}, {"id": "yr-t-1702-00887", "title": "Structured Attention Networks", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1702.00887v1#page=1", "date": "2017-02-03"}, {"id": "yr-t-1701-07875", "title": "Wasserstein GAN", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1701.07875v1#page=1", "date": "2017-01-26"}, {"id": "yr-t-1703-10593", "title": "Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1703.10593v1#page=1", "date": "2017-03-30"}, {"id": "yr-t-1703-03400", "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1703.03400v1#page=1", "date": "2017-03-09"}, {"id": "yr-t-1703-05175", "title": "Prototypical Networks for Few-shot Learning", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1703.05175v1#page=1", "date": "2017-03-15"}, {"id": "yr-t-1704-01212", "title": "Neural Message Passing for Quantum Chemistry", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1704.01212v1#page=1", "date": "2017-04-04"}, {"id": "yr-t-1706-02216", "title": "Inductive Representation Learning on Large Graphs", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1706.02216v1#page=1", "date": "2017-06-07"}, {"id": "yr-t-1703-03864", "title": "Evolution Strategies as a Scalable Alternative to Reinforcement Learning", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1703.03864v1#page=1", "date": "2017-03-10"}, {"id": "yr-t-1707-06347", "title": "Proximal Policy Optimization Algorithms", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1707.06347v1#page=1", "date": "2017-07-20"}, {"id": "yr-t-1606-01933", "title": "A Decomposable Attention Model for Natural Language Inference", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1606.01933v1#page=1", "date": "2016-06-06"}, {"id": "yr-t-2004-05150", "title": "Longformer: The Long-Document Transformer", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/2004.05150v1#page=1", "date": "2020-04-10"}, {"id": "yr-t-1409-0473", "title": "Neural Machine Translation by Jointly Learning to Align and Translate", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1409.0473v1#page=1", "date": "2014-09-01"}, {"id": "yr-t-2205-14135", "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/2205.14135v1#page=1", "date": "2022-05-27"}, {"id": "yr-t-1609-01704", "title": "Hierarchical Multiscale Recurrent Neural Networks", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1609.01704v1#page=1", "date": "2016-09-06"}, {"id": "yr-t-1703-03130", "title": "A Structured Self-attentive Sentence Embedding", "where": "首版 · 摘要，第 1 页", "url": "https://arxiv.org/pdf/1703.03130v1#page=1", "date": "2017-03-09"}, {"id": "yr-t-seed-bg", "title": "Attention Is All You Need", "where": "首版 §§1–2，第 2 页", "url": "https://arxiv.org/pdf/1706.03762v1#page=2", "date": "2017-06-12"}, {"id": "q-t-wmt", "title": "Attention Is All You Need", "date": "2017-06-12", "url": "https://arxiv.org/pdf/1706.03762v1#page=8", "where": "首版表 2，WMT 翻译"}, {"id": "q-t-pos", "title": "Attention Is All You Need", "date": "2017-06-12", "url": "https://arxiv.org/pdf/1706.03762v1#page=5", "where": "首版 §§3.2.3–3.5，解码掩码与词序"}, {"id": "q-t-align", "title": "Neural Machine Translation by Jointly Learning to Align and Translate", "date": "2014-09-01", "url": "https://arxiv.org/pdf/1409.0473v1#page=1", "where": "首版摘要，长句翻译"}, {"id": "q-t-long", "title": "Longformer: The Long-Document Transformer", "date": "2020-04-10", "url": "https://arxiv.org/pdf/2004.05150v1#page=1", "where": "首版摘要，局部窗口、全局位置和长文任务"}, {"id": "q-t-flash", "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness", "date": "2022-05-27", "url": "https://arxiv.org/pdf/2205.14135v1#page=2", "where": "首版图 1，显存读写和实测延迟"}, {"id": "r-first-shortcut", "title": "Deep Residual Learning for Image Recognition", "where": "首版 §3.2，式 1，PDF 第 3 页", "url": "https://arxiv.org/pdf/1512.03385v1#page=3", "date": "2015-12-10"}, {"id": "t-first-idea", "title": "Attention Is All You Need", "where": "首版贡献注，PDF 第 1 页。作者注明用自注意力替换循环的提议。", "url": "https://arxiv.org/pdf/1706.03762v1#page=1", "date": "2017-06-12"}], "story": [{"key": "origins", "title": "先找到译词该看哪里", "body": "Cho 把短语压进一个向量。Bahdanau 让每个译词重选源词，Transformer 保留了这条编解码器之间的联系。", "voice": "原文事实", "asOf": "2014 → 2017", "target": "bahdanau-transformer", "sources": ["b-align", "t-cross"]}, {"key": "idea", "title": "去掉必须等上一词的那一步", "body": "作者指出，循环状态迫使训练在一个句子里逐步计算。让词直接相互注意，就能并行建立联系。", "voice": "作者的论证", "asOf": "2017", "target": "transformer", "sources": ["t-design", "t-cost"]}, {"key": "timing", "title": "句对对齐已经能并行，翻译也行吗？", "body": "2016 年，Parikh 等已用前馈网络并行对齐两句话。点积又能交给优化过的矩阵乘法。2017 年，作者选择用自注意力替代循环，让输入词在同一层直接交换信息。", "voice": "按当时的论文重建，作者的选择见原文", "asOf": "2017-06-12", "target": "transformer", "sources": ["yr-t-1606-01933", "t-matrix", "t-design", "t-first-idea", "t-cost"]}, {"key": "horizon", "title": "当时可试：只看邻近的词", "body": "作者提出限制注意范围以处理长输入。可以逐步缩小窗口，量训练成本，也看远处的信息还能否改变答案。", "voice": "作者展望与可做的对照", "asOf": "2017-06-12", "target": "transformer", "sources": ["t-next", "t-cost"]}, {"key": "today", "title": "今天做长序列，先量数据搬运", "body": "FlashAttention 后来保留了完整注意力，通过分块减少显存读写。今天比较局部和全局注意力时，可加入优化过的精确实现作对照。", "voice": "后续证据与研究启发", "asOf": "2026-12-04", "target": "flash", "sources": ["f-tile", "t-next"]}], "outlook": {"field": "读长文时，开头的线索还能改变结尾的答案吗？", "era": "2017 年，点积可交给优化过的矩阵乘法；序列拉长后，每层要算的位置对随长度平方增长。", "alternative": "读者回看。2022 年的 FlashAttention 保留全部词对，改为少搬运数据。", "bet": "站在 2017 年，作者提出限制每个位置关注的范围。由此可试一台能读更长段落的翻译器，前提是它还能找回远处的关键信息。", "test": "今天可固定显存预算，把决定译词的线索从窗口内移到窗口外，比较局部注意力和优化过的完整注意力。记录译词是否正确、用时和显存峰值。", "sources": ["t-matrix", "t-cost", "t-next", "f-tile"]}, "survey": {"scope": "从门控循环记忆追到词间软对齐，核对 Transformer 采用残差连接的位置。再看后来的稀疏注意力与分块精确注意力。站点按首次公开年排序。调研截至 2026-12-04。年度关键词取自首发前一年跨到的两个自然年，范围为 AI 与深度学习。点开年度词可看当时已经公开的依据。", "queries": ["沿 Transformer §1–4 追查编解码器与注意力", "向前查分块精确注意力及其动机", "查 Transformer §3.1 的 ResNet 引用；对读 Longformer 和 FlashAttention 的方法。"], "gaps": ["卷积翻译和位置编码各有独立谱系，本图聚焦注意力。"]}, "future": {"snapshots": [{"id": "publication", "asOf": "2017-06-12", "era": "矩阵乘法已能高效计算点积，序列变长时，每层要比较的位置对仍按长度平方增长。", "sources": ["t-matrix", "t-cost"], "branches": [{"id": "window", "paper": {"label": "Luong et al.", "date": "2015-08-17", "sources": ["tx-luong"]}, "bridge": "借一个局部窗口", "why": "Luong 给每个译词选一小段原文。可把选窗口的思路移入 Transformer 编码器，再看它还能否利用远处的词。", "outcome": "能读长段落的翻译器", "condition": "窗口要省下计算，同时保留能消除译词歧义的线索。", "test": "同一翻译模型、同一显存预算，把决定词义的线索从附近移到上一段。局部版若省资源却总译错，便要给远处留通路。", "sources": ["tx-luong", "t-cost", "t-next"], "trend": {"id": "window-attn", "label": "稀疏注意力", "status": "proposal", "mechanism": "全连接使远处的词一步相遇，也要比较所有位置对。局部窗口省下这些比较。", "sources": ["t-cost", "tx-luong"], "historyIds": ["yr-t-16-time", "yr-t-17-attention"]}}]}, {"id": "2020-04-10", "asOf": "2020-04-10", "era": "Longformer 把深度预训练用在有局部窗口和少数全局位置的长文编码器上。", "sources": ["q-t-long"], "branches": [{"id": "document-window", "paper": {"label": "Longformer", "date": "2020-04-10", "sources": ["q-t-long"]}, "bridge": "局部窗口＋全局位置", "why": "Transformer 提供原始注意力层。Longformer 改写连接方式，哪些位置能读全文由任务决定。", "outcome": "长文档编码器", "condition": "局部窗口和全局位置的数目受限。", "test": "首版报告了长文任务结果。若问题是远处线索的作用，还要移动同一条线索再测答案。", "sources": ["q-t-long", "t-next"], "trend": {"id": "long-docs", "label": "长文档理解", "status": "observed", "mechanism": "固定窗口限制计算量，少量全局位置仍可连接全文。Longformer 在长文任务上测试了这个组合。", "sources": ["q-t-long"], "historyIds": ["yr-t-16-time", "yr-t-17-attention"]}}]}, {"id": "2024-02-15", "asOf": "2024-02-15", "era": "Sora 的公开报告展示了用时空块生成长视频，也记录了物体出画或被遮挡后有时无法保持一致。", "sources": ["tx-sora"], "branches": [{"id": "hidden-object", "paper": {"label": "CATER", "date": "2019-10-10", "sources": ["tx-cater"]}, "bridge": "借藏球轨迹", "why": "CATER 知道锥筒移动后小球该在哪一格。把这段运动写进生成条件，可以检验用注意力连接前后画面的模型能否让球在正确处重现。", "outcome": "生成视频的藏球测试", "condition": "要给模型说清锥筒走哪条路，揭开时也要能认出那颗球。", "test": "只换遮挡时锥筒向左或向右，固定镜头和其余动作。若两次都在同一格出现，画面再流畅也没有跟住这次变化。", "sources": ["tx-sora", "tx-cater", "t-next"], "trend": {"id": "video-generation", "label": "时空生成模型", "status": "proposal", "mechanism": "视频模型开始把跨帧片段当作输入单元。遮挡让生成后的连贯性可以用一个已知位置来测。", "sources": ["tx-sora", "tx-cater"], "historyIds": []}}]}, {"id": "today", "asOf": "2026-12-04", "era": "2026 年，编程 Agent 已能写 GPU 算子、核对输出并计时。同年发表的视频评测也把指令遵循和动作自然度分开测了。", "sources": ["tx-cuda", "tx-previs"], "branches": [{"id": "kernel", "paper": {"label": "CUDA Agent", "date": "2026-02-27", "sources": ["tx-cuda"]}, "bridge": "加入实测选型", "why": "Transformer 给出完整与局部注意力的取舍。CUDA Agent 可实现和计时指定算子。设想让选择器同时看速度和远处线索能否被译对。", "outcome": "为长文翻译挑注意力实现", "condition": "FlashInfer-Bench 已可按实测负载替换算子。每种注意力都要先对准自己的参考输出，任务质量还要另测。", "test": "在同一台 B200、相同显存和未见长文上，与 FlashAttention-4 对比延迟和歧义词正确率。若没有同等质量下的收益，就保留完整注意力。", "sources": ["t-cost", "tx-cuda", "tx-infer", "tx-fa4"], "trend": {"id": "coding-agents", "label": "编程 Agent", "status": "proposal", "mechanism": "Agent 能写内核并实测正确性和延迟，从而让不同注意力实现有可复用的比较条件。", "sources": ["tx-cuda", "tx-fa4"], "historyIds": ["yr-t-16-time", "yr-t-17-parallel"]}}, {"id": "handoff", "paper": {"label": "PrevisWorld", "date": "2026-12-01", "sources": ["tx-previs", "tx-hand"]}, "bridge": "钉住交接时刻", "why": "视频 Transformer 可以跨时空块取信息。PrevisWorld 可以检查接触和时序。把接杯人和时间设为两个独立条件，观察第二镜还能否接上。", "outcome": "让导演只改递杯的一拍", "condition": "要能识别杯子属于谁，并给演员留出自然伸手的空间。", "test": "用同样素材、指令和修改预算比较直接改视频。若两种方法都能准点换手、下一镜拿对、动作也同样自然，单独记录事件的收益就小。", "sources": ["tx-sora", "tx-previs", "tx-hand"], "trend": {"id": "video-control", "label": "可控视频生成", "status": "proposal", "mechanism": "预演评测把跟随指令和动作自然度分开打分。现在可以具体测一次递交动作怎样跨镜保留。", "sources": ["tx-previs", "tx-hand"], "historyIds": []}}]}]}, "climate": {"published": "2017-06-12", "years": [{"year": 2016, "trends": [{"id": "yr-t-16-translation", "label": "神经机器翻译", "signals": ["yr-t-1609-08144", "yr-t-1610-10099"], "relation": "documented", "note": "GNMT 用深层循环，ByteNet 用卷积。Transformer 在第 2 节讨论 ByteNet，在表 2 与 GNMT 比翻译成绩。", "paperSources": ["yr-t-seed-bg", "q-t-wmt"]}, {"id": "yr-t-16-time", "label": "跨长距离传信息", "signals": ["yr-t-1609-01704", "yr-t-1610-10099"], "relation": "documented", "note": "ByteNet 扩大卷积的感受野。Transformer 第 2 节直接比较远处两个词需要经过几层。多尺度循环是同期的另一条路。", "paperSources": ["yr-t-seed-bg"]}, {"id": "yr-t-16-vision", "label": "更深、更省的卷积网络", "signals": ["yr-t-1608-06993", "yr-t-1610-02357"], "relation": "none", "note": "DenseNet 连接各层，另一组工作把卷积拆开计算。Transformer 引用了更早的 ResNet；在首版未找到它采用这两篇设计的证据。", "paperSources": []}, {"id": "yr-t-16-rlearn", "label": "深度强化学习", "signals": ["yr-t-1602-01783", "yr-t-1606-01540"], "relation": "none", "note": "异步训练和 Gym 让策略可以在环境里比较。Transformer 的翻译实验有参考译文，未采用这两项强化学习方案。", "paperSources": []}, {"id": "yr-t-16-gan", "label": "图像的对抗生成", "signals": ["yr-t-1606-03498", "yr-t-1611-07004"], "relation": "none", "note": "一组改进 GAN 训练，另一组从配对图像学转换。Transformer 首版没有采用对抗损失。", "paperSources": []}, {"id": "yr-t-16-few", "label": "少样本学习", "signals": ["yr-t-1605-06065", "yr-t-1606-04080"], "relation": "none", "note": "外部记忆和样本匹配都在帮模型认出新类别。Transformer 没有用这两种方法训练翻译。", "paperSources": []}]}, {"year": 2017, "trends": [{"id": "yr-t-17-parallel", "label": "并行序列建模", "signals": ["yr-t-1705-03122", "yr-t-1610-10099"], "relation": "documented", "note": "ConvS2S 在训练时并行处理各位置。作者把它列作比较对象，再问自注意力能否缩短远距离路径。", "paperSources": ["yr-t-seed-bg"]}, {"id": "yr-t-17-attention", "label": "句内注意力", "signals": ["yr-t-1703-03130", "yr-t-1702-00887"], "relation": "documented", "note": "Lin 等人用注意力提取句子表示。第 2 节把它列为已有用途。把整个翻译模型交给注意力，是本文自己的选择。", "paperSources": ["yr-t-seed-bg"]}, {"id": "yr-t-17-graphs", "label": "图上的消息传递", "signals": ["yr-t-1704-01212", "yr-t-1706-02216"], "relation": "plausible", "note": "图模型沿邻居汇总信息。把词当成节点，可以对照注意力如何选邻居。这是读者联想，缺少作者归因。", "paperSources": ["yr-t-seed-bg"]}, {"id": "yr-t-17-gan", "label": "对抗式图像建模", "signals": ["yr-t-1701-07875", "yr-t-1703-10593"], "relation": "none", "note": "WGAN 研究训练稳定性，CycleGAN 使用未配对图像。未找到两者参与 Transformer 翻译设计的记录。", "paperSources": []}, {"id": "yr-t-17-meta", "label": "快速适应新任务", "signals": ["yr-t-1703-03400", "yr-t-1703-05175"], "relation": "none", "note": "MAML 学可快速更新的初始参数，原型网络学类中心。Transformer 首版没有采用这两种小样本训练法。", "paperSources": []}, {"id": "yr-t-17-policies", "label": "学习控制策略", "signals": ["yr-t-1703-03864", "yr-t-1707-06347"], "relation": "none", "note": "翻译模型用参考译文训练，首版没有用策略优化来设计或训练它。", "paperSources": []}]}]}, "problems": {"items": [{"id": "long-clue", "label": "能用上开头那条线索吗？", "origin": "长句翻译会丢掉词与词之间的联系。", "sources": ["q-t-align"], "steps": [{"id": "alignment", "date": "2014-09-01", "keyword": "软对齐", "status": "tested", "operation": "每预测一个译词，重新选源句里有关的词。", "result": "软对齐改善了论文中长句的翻译。", "remaining": "源句的表示仍逐词计算。", "sources": ["q-t-align"]}, {"id": "self-attention", "date": "2017-06-12", "keyword": "自注意力", "status": "tested", "operation": "同一层里，任意两个输入词直接相连。", "result": "表 1 的最长路径缩为一步。翻译结果见表 2。", "remaining": "句长翻倍，位置对增至四倍。", "sources": ["t-cost", "q-t-wmt"]}, {"id": "longformer", "date": "2020-04-10", "keyword": "Longformer", "status": "tested", "operation": "多数词只看邻近窗口，指定位置能看全文。", "result": "长文任务的结果超过论文所比的 RoBERTa 基线。", "remaining": "关键线索离全局位置很远时，答案还稳吗？", "sources": ["q-t-long"]}], "short": "长程线索"}, {"id": "memory", "label": "长输入怎样放进显存？", "origin": "完整注意力需要比较所有位置对。", "sources": ["t-cost"], "steps": [{"id": "self-attention", "date": "2017-06-12", "keyword": "自注意力", "status": "tested", "operation": "用矩阵乘法同时给位置对打分。", "result": "表 1 给出每层随长度平方增长的计算量。", "remaining": "限制连接和降低显存读写各能省多少？", "sources": ["t-cost", "t-matrix"]}, {"id": "longformer", "date": "2020-04-10", "keyword": "Longformer", "status": "tested", "operation": "限制每个词直接相连的位置数。", "result": "窗口和全局位置数固定时，计算随长度线性增长。", "remaining": "有些词对失去了直接连接。", "sources": ["q-t-long"]}, {"id": "flash", "date": "2022-05-27", "keyword": "FlashAttention", "status": "tested", "operation": "按块计算，把中间结果留在片上。", "result": "精确注意力减少了显存读写，图 1 实测加速。", "remaining": "位置对的数量仍随长度平方增长。", "sources": ["q-t-flash"]}, {"id": "cuda", "date": "2026-12-04", "keyword": "编程 Agent", "status": "proposal", "operation": "让 Agent 提交实现，先测正确性，再比速度。", "result": "同一显存预算下，比较完整和局部注意力在长译文里的表现。", "remaining": "生成的内核是否优于手工优化基线？", "sources": ["tx-cuda", "tx-fa4", "q-t-flash"]}], "short": "显存"}, {"id": "wait", "label": "训练必须等前一个词吗？", "origin": "循环模型的一步依赖上一步。", "sources": ["yr-t-seed-bg"], "steps": [{"id": "convs2s", "date": "2017-05-08", "keyword": "卷积翻译", "status": "tested", "operation": "把序列的不同位置交给卷积并行计算。", "result": "作者在翻译上实测了训练与解码速度。", "remaining": "相隔很远的词需要跨多层相遇。", "sources": ["yr-t-1705-03122"]}, {"id": "self-attention", "date": "2017-06-12", "keyword": "自注意力", "status": "tested", "operation": "训练时同时处理序列中的多个位置。", "result": "大模型在八块 P100 上训练 3.5 天，英德翻译得 28.4 BLEU。", "remaining": "自回归生成一个新词时仍须等待前面的译词。", "sources": ["q-t-wmt", "q-t-pos"]}], "short": "并行训练"}, {"id": "order", "label": "没有循环，怎么知道词序？", "origin": "两句使用相同的词，顺序可以改变意思。", "sources": ["q-t-pos"], "steps": [{"id": "self-attention", "date": "2017-06-12", "keyword": "自注意力", "status": "tested", "operation": "把位置编码加到词向量上。", "result": "论文用正弦和余弦表示位置，并用含这一设计的模型做了英德翻译实验。", "remaining": "首版没有单独测词序判断，也没有测超过训练长度后的表现。", "sources": ["q-t-pos", "q-t-wmt"]}, {"id": "position-test", "date": "2020-04-10", "keyword": "长文位置检验", "status": "proposal", "operation": "固定词表，只交换一个远处线索的位置。", "result": "在相同长度和相同窗口下，看答案是否随正确线索移动。", "remaining": "还需把词序错误和窗口不可见分开。", "sources": ["q-t-long", "q-t-pos"]}], "short": "词序"}, {"id": "track", "label": "遮挡以后，模型还记得物体在哪吗？", "origin": "CATER 给遮挡中的目标留下可核对的最终位置。", "sources": ["tx-cater"], "steps": [{"id": "hidden", "date": "2019-10-10", "keyword": "CATER", "status": "tested", "operation": "把目标藏起来，让遮挡物带它移动。", "result": "可用已知的最终格子评估模型追踪能力。", "remaining": "同样的对照能否用在生成视频上？", "sources": ["tx-cater"]}, {"id": "sora", "date": "2024-02-15", "keyword": "Sora", "status": "proposal", "operation": "借 CATER 的已知轨迹，只改遮挡物的走向。", "result": "比较两条生成片段揭晓时物体所在的格子。", "remaining": "需要能可靠控制初始条件和运动的接口。", "sources": ["tx-sora", "tx-cater"]}], "short": "遮挡追踪"}], "transfers": [{"step": "2017-05-08~convs2s", "historyIds": ["yr-t-17-parallel"], "routes": []}, {"step": "2017-06-12~self-attention", "historyIds": ["yr-t-17-attention", "yr-t-17-parallel"], "routes": [{"snapshot": "publication", "branch": "window"}]}, {"step": "2020-04-10~longformer", "historyIds": ["yr-t-16-time"], "routes": [{"snapshot": "2020-04-10", "branch": "document-window"}]}, {"step": "2022-05-27~flash", "historyIds": [], "routes": [{"snapshot": "today", "branch": "kernel"}]}, {"step": "2024-02-15~sora", "historyIds": [], "routes": [{"snapshot": "2024-02-15", "branch": "hidden-object"}]}, {"step": "2026-12-04~cuda", "historyIds": [], "routes": [{"snapshot": "today", "branch": "kernel"}]}]}}, "en": {"title": "The Transformer lineage", "question": "How did translation models get past passing a hidden state from word to word?", "seed": "transformer", "lanes": [{"id": "memory", "label": "Gated recurrent memory"}, {"id": "align", "label": "Soft word alignment"}, {"id": "residual", "label": "Residual connections"}, {"id": "compute", "label": "Token self-attention"}, {"id": "sparse", "label": "Sparse document attention"}, {"id": "tiling", "label": "Memory-efficient exact attention"}], "nodes": [{"id": "lstm", "label": "LSTM", "year": 1997, "lane": "memory", "title": "Long Short-Term Memory", "authors": "Sepp Hochreiter & Jürgen Schmidhuber", "change": "Gates control when a memory cell writes and reads information across time steps.", "sources": ["lstm-gate"]}, {"id": "cho", "label": "RNN encoder–decoder", "year": 2014, "lane": "memory", "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation", "authors": "Kyunghyun Cho et al.", "change": "An encoder compresses a source phrase into one vector. A decoder uses it to score a target phrase.", "sources": ["cho-code"]}, {"id": "bahdanau", "label": "Bahdanau attention", "year": 2014, "lane": "align", "title": "Neural Machine Translation by Jointly Learning to Align and Translate", "authors": "Dzmitry Bahdanau, Kyunghyun Cho & Yoshua Bengio", "change": "For each target word, the decoder learns new weights over source positions.", "sources": ["b-align"]}, {"id": "resnet", "lane": "residual", "label": "ResNet", "year": 2015, "title": "Deep Residual Learning for Image Recognition", "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun", "change": "With matching dimensions, a convolutional block learns a change F(x) and adds its input x at the exit.", "sources": ["r-first-shortcut"]}, {"id": "parikh", "label": "Decomposable attention", "year": 2016, "lane": "align", "title": "A Decomposable Attention Model for Natural Language Inference", "authors": "Ankur Parikh et al.", "change": "A feed-forward model aligns words across two sentences to classify their relationship.", "sources": ["p-align"]}, {"id": "transformer", "label": "Transformer", "year": 2017, "lane": "compute", "title": "Attention Is All You Need", "authors": "Ashish Vaswani et al.", "change": "Self-attention connects positions directly. Training can process them in parallel. Translation still generates one token at a time.", "sources": ["t-design", "t-cost", "t-residual", "t-cross", "t-first-idea"], "choice": "Use self-attention to exchange information and positional encodings to represent order."}, {"id": "longformer", "lane": "sparse", "label": "Longformer", "year": 2020, "title": "Longformer: The Long-Document Transformer", "authors": "Iz Beltagy, Matthew E. Peters & Arman Cohan", "change": "Most tokens attend to a local window. A few task-specific positions attend to the whole document.", "sources": ["yr-t-2004-05150"]}, {"id": "flash", "label": "FlashAttention", "year": 2022, "lane": "tiling", "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness", "authors": "Tri Dao et al.", "change": "Tiles compute exact attention with fewer reads from and writes to GPU memory.", "sources": ["f-tile"]}], "edges": [{"id": "lstm-cho", "from": "lstm", "to": "cho", "kind": "inspire", "label": "Use gates to update the hidden state", "why": "Cho and colleagues credit LSTM as inspiration for their update and reset gates.", "sources": ["cho-gates"], "delta": "Change gates"}, {"id": "cho-bahdanau", "from": "cho", "to": "bahdanau", "kind": "build", "label": "Choose the source context at each step", "why": "Bahdanau keeps the encoder and decoder. Each target step now weights several source states instead of relying on one fixed vector.", "sources": ["b-framework", "b-align"], "delta": "+ alignment"}, {"id": "bahdanau-parikh", "from": "bahdanau", "to": "parikh", "kind": "build", "label": "Use soft alignment to compare sentences", "why": "Parikh uses neural attention to align words in two sentences, then combines the comparisons.", "sources": ["p-align"], "delta": "Compare pairs"}, {"id": "bahdanau-transformer", "from": "bahdanau", "to": "transformer", "kind": "build", "label": "Keep attention between encoder and decoder", "why": "The decoder still attends to source words. The Transformer also uses attention within each sequence.", "sources": ["t-cross", "b-align"], "delta": "Keep alignment"}, {"id": "parikh-transformer", "from": "parikh", "to": "transformer", "kind": "context", "label": "Cite attention without recurrence", "why": "The Transformer cites a sentence-pair classifier as a precedent. Translation also has to generate a sequence.", "sources": ["t-context", "p-align"], "delta": "Context"}, {"id": "transformer-flash", "from": "transformer", "to": "flash", "kind": "build", "label": "Reorder memory access in attention", "why": "FlashAttention preserves exact attention and avoids writing the entire attention matrix to GPU memory.", "sources": ["f-tile"], "delta": "Tile attention"}, {"id": "resnet-transformer", "from": "resnet", "to": "transformer", "kind": "build", "label": "Wrap each sublayer in a residual shortcut", "delta": "+ shortcut", "why": "ResNet adds the input to the output of a convolutional block. Transformer applies that operation around each sublayer. Version 7 cites He et al. in §3.1.", "sources": ["t-residual", "r-first-shortcut"]}, {"id": "transformer-longformer", "from": "transformer", "to": "longformer", "kind": "build", "label": "Replace full attention with local windows and global positions", "delta": "Use sparse links", "why": "Longformer identifies the quadratic cost of Transformer attention. It changes which token pairs connect and retains a few global positions.", "sources": ["yr-t-2004-05150"]}], "sources": [{"id": "lstm-gate", "title": "Long Short-Term Memory", "where": "§4.1, PDF p. 9", "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"}, {"id": "cho-code", "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation", "where": "Abstract, PDF p. 1", "url": "https://aclanthology.org/D14-1179.pdf#page=1"}, {"id": "cho-gates", "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation", "where": "§2.3, PDF p. 3", "url": "https://aclanthology.org/D14-1179.pdf#page=3"}, {"id": "b-framework", "title": "Neural Machine Translation by Jointly Learning to Align and Translate", "where": "§§2.1–3, PDF p. 2", "url": "https://arxiv.org/pdf/1409.0473v7#page=2"}, {"id": "b-align", "title": "Neural Machine Translation by Jointly Learning to Align and Translate", "where": "Fig. 1 and Eq. 5, PDF p. 3", "url": "https://arxiv.org/pdf/1409.0473v7#page=3"}, {"id": "p-align", "title": "A Decomposable Attention Model for Natural Language Inference", "where": "§2, PDF p. 2", "url": "https://aclanthology.org/D16-1244.pdf#page=2"}, {"id": "t-context", "title": "Attention Is All You Need", "where": "§§1–2, PDF p. 2", "url": "https://arxiv.org/pdf/1706.03762v7#page=2"}, {"id": "t-design", "title": "Attention Is All You Need", "where": "First version, §§1–3, PDF p. 2", "url": "https://arxiv.org/pdf/1706.03762v1#page=2"}, {"id": "t-cross", "title": "Attention Is All You Need", "where": "§3.2.3, PDF p. 5", "url": "https://arxiv.org/pdf/1706.03762v7#page=5"}, {"id": "t-residual", "title": "Attention Is All You Need", "where": "Side note: residual connections, §3.1, PDF p. 3", "url": "https://arxiv.org/pdf/1706.03762v7#page=3"}, {"id": "t-matrix", "title": "Attention Is All You Need", "where": "First version, §3.2.1, PDF p. 4", "url": "https://arxiv.org/pdf/1706.03762v1#page=4", "date": "2017-06-12"}, {"id": "t-cost", "title": "Attention Is All You Need", "where": "First version, §4, Table 1, PDF p. 6", "url": "https://arxiv.org/pdf/1706.03762v1#page=6", "date": "2017-06-12"}, {"id": "t-next", "title": "Attention Is All You Need", "where": "First version, §7, PDF p. 10", "url": "https://arxiv.org/pdf/1706.03762v1#page=10", "date": "2017-06-12"}, {"id": "f-tile", "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness", "where": "Fig. 1, PDF p. 2", "url": "https://arxiv.org/pdf/2205.14135#page=2"}, {"id": "tx-luong", "title": "Effective Approaches to Attention-based Neural Machine Translation", "date": "2015-08-17", "url": "https://arxiv.org/pdf/1508.04025v1#page=4", "where": "v1, section 3.2 and Figure 3, page 4"}, {"id": "tx-cater", "title": "CATER: A Diagnostic Dataset for Compositional Actions and Temporal Reasoning", "date": "2019-10-10", "url": "https://arxiv.org/pdf/1910.04744v1#page=4", "where": "v1, Figure 2, hidden object and final location, page 4"}, {"id": "tx-sora", "title": "Video generation models as world simulators", "date": "2024-02-15", "url": "https://openai.com/index/video-generation-models-as-world-simulators/", "where": "Technical report, visual patches and long-range coherence sections"}, {"id": "tx-cuda", "title": "CUDA Agent: Large-Scale Agentic RL for High-Performance CUDA Kernel Generation", "date": "2026-02-27", "url": "https://arxiv.org/pdf/2602.24286v1#page=6", "where": "arXiv v1, section 3.2, correctness and timing, pages 5–6"}, {"id": "tx-infer", "title": "FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems", "date": "2026-01-01", "url": "https://arxiv.org/pdf/2601.00227v1#page=2", "where": "v1, Figure 1, workload-based selection, page 2"}, {"id": "tx-fa4", "title": "FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling", "date": "2026-03-05", "url": "https://arxiv.org/pdf/2603.05451v1#page=1", "where": "v1 abstract, attention on Blackwell GPUs"}, {"id": "tx-previs", "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization", "date": "2026-12-01", "url": "https://arxiv.org/html/2612.02018v1#S5.T5", "where": "v1, section 5.3, Table 5, instruction following and motion"}, {"id": "tx-hand", "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization", "date": "2026-12-01", "url": "https://arxiv.org/html/2612.02018v1#A1", "where": "v1, Appendix A, timing, contact, and state checks"}, {"id": "yr-t-1609-08144", "title": "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1609.08144v1#page=1", "date": "2016-09-26"}, {"id": "yr-t-1610-10099", "title": "Neural Machine Translation in Linear Time", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1610.10099v1#page=1", "date": "2016-10-31"}, {"id": "yr-t-1608-06993", "title": "Densely Connected Convolutional Networks", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1608.06993v1#page=1", "date": "2016-08-25"}, {"id": "yr-t-1610-02357", "title": "Deep Learning with Separable Convolutions", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1610.02357v1#page=1", "date": "2016-10-07"}, {"id": "yr-t-1602-01783", "title": "Asynchronous Methods for Deep Reinforcement Learning", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1602.01783v1#page=1", "date": "2016-02-04"}, {"id": "yr-t-1606-01540", "title": "OpenAI Gym", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1606.01540v1#page=1", "date": "2016-06-05"}, {"id": "yr-t-1606-03498", "title": "Improved Techniques for Training GANs", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1606.03498v1#page=1", "date": "2016-06-10"}, {"id": "yr-t-1611-07004", "title": "Image-to-Image Translation with Conditional Adversarial Networks", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1611.07004v1#page=1", "date": "2016-11-21"}, {"id": "yr-t-1605-06065", "title": "One-shot Learning with Memory-Augmented Neural Networks", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1605.06065v1#page=1", "date": "2016-05-19"}, {"id": "yr-t-1606-04080", "title": "Matching Networks for One Shot Learning", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1606.04080v1#page=1", "date": "2016-06-13"}, {"id": "yr-t-1705-03122", "title": "Convolutional Sequence to Sequence Learning", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1705.03122v1#page=1", "date": "2017-05-08"}, {"id": "yr-t-1702-00887", "title": "Structured Attention Networks", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1702.00887v1#page=1", "date": "2017-02-03"}, {"id": "yr-t-1701-07875", "title": "Wasserstein GAN", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1701.07875v1#page=1", "date": "2017-01-26"}, {"id": "yr-t-1703-10593", "title": "Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1703.10593v1#page=1", "date": "2017-03-30"}, {"id": "yr-t-1703-03400", "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1703.03400v1#page=1", "date": "2017-03-09"}, {"id": "yr-t-1703-05175", "title": "Prototypical Networks for Few-shot Learning", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1703.05175v1#page=1", "date": "2017-03-15"}, {"id": "yr-t-1704-01212", "title": "Neural Message Passing for Quantum Chemistry", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1704.01212v1#page=1", "date": "2017-04-04"}, {"id": "yr-t-1706-02216", "title": "Inductive Representation Learning on Large Graphs", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1706.02216v1#page=1", "date": "2017-06-07"}, {"id": "yr-t-1703-03864", "title": "Evolution Strategies as a Scalable Alternative to Reinforcement Learning", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1703.03864v1#page=1", "date": "2017-03-10"}, {"id": "yr-t-1707-06347", "title": "Proximal Policy Optimization Algorithms", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1707.06347v1#page=1", "date": "2017-07-20"}, {"id": "yr-t-1606-01933", "title": "A Decomposable Attention Model for Natural Language Inference", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1606.01933v1#page=1", "date": "2016-06-06"}, {"id": "yr-t-2004-05150", "title": "Longformer: The Long-Document Transformer", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/2004.05150v1#page=1", "date": "2020-04-10"}, {"id": "yr-t-1409-0473", "title": "Neural Machine Translation by Jointly Learning to Align and Translate", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1409.0473v1#page=1", "date": "2014-09-01"}, {"id": "yr-t-2205-14135", "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/2205.14135v1#page=1", "date": "2022-05-27"}, {"id": "yr-t-1609-01704", "title": "Hierarchical Multiscale Recurrent Neural Networks", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1609.01704v1#page=1", "date": "2016-09-06"}, {"id": "yr-t-1703-03130", "title": "A Structured Self-attentive Sentence Embedding", "where": "First version, abstract, p. 1", "url": "https://arxiv.org/pdf/1703.03130v1#page=1", "date": "2017-03-09"}, {"id": "yr-t-seed-bg", "title": "Attention Is All You Need", "where": "First version, §§1–2, p. 2", "url": "https://arxiv.org/pdf/1706.03762v1#page=2", "date": "2017-06-12"}, {"id": "q-t-wmt", "title": "Attention Is All You Need", "date": "2017-06-12", "url": "https://arxiv.org/pdf/1706.03762v1#page=8", "where": "First version, Table 2, WMT translation"}, {"id": "q-t-pos", "title": "Attention Is All You Need", "date": "2017-06-12", "url": "https://arxiv.org/pdf/1706.03762v1#page=5", "where": "First version, §§3.2.3–3.5, decoding mask and positions"}, {"id": "q-t-align", "title": "Neural Machine Translation by Jointly Learning to Align and Translate", "date": "2014-09-01", "url": "https://arxiv.org/pdf/1409.0473v1#page=1", "where": "First version, abstract, long-sentence translation"}, {"id": "q-t-long", "title": "Longformer: The Long-Document Transformer", "date": "2020-04-10", "url": "https://arxiv.org/pdf/2004.05150v1#page=1", "where": "First version, abstract, local and global attention on long documents"}, {"id": "q-t-flash", "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness", "date": "2022-05-27", "url": "https://arxiv.org/pdf/2205.14135v1#page=2", "where": "First version, Fig. 1, memory traffic and latency"}, {"id": "r-first-shortcut", "title": "Deep Residual Learning for Image Recognition", "where": "First version, §3.2, Eq. 1, PDF p. 3", "url": "https://arxiv.org/pdf/1512.03385v1#page=3", "date": "2015-12-10"}, {"id": "t-first-idea", "title": "Attention Is All You Need", "where": "First version, author contributions, PDF p. 1. The authors credit the proposal to replace recurrence with self-attention.", "url": "https://arxiv.org/pdf/1706.03762v1#page=1", "date": "2017-06-12"}], "story": [{"key": "origins", "title": "Give each target word a source", "body": "Cho used one vector per phrase. Bahdanau let each target word attend to source words. The Transformer kept that connection.", "voice": "Primary sources", "asOf": "2014 to 2017", "target": "bahdanau-transformer", "sources": ["b-align", "t-cross"]}, {"key": "idea", "title": "Remove the wait for the previous position", "body": "The authors identify a delay: recurrent training waits for the preceding state. Self-attention connects positions in parallel.", "voice": "Authors’ reasoning", "asOf": "2017", "target": "transformer", "sources": ["t-design", "t-cost"]}, {"key": "timing", "title": "Could parallel attention carry a translation model?", "body": "In 2016, Parikh and colleagues aligned sentence pairs in parallel. Optimized matrix multiplication made dot products fast. Transformer used self-attention in place of recurrence.", "voice": "Reconstruction from papers available at the time", "asOf": "2017-06-12", "target": "transformer", "sources": ["yr-t-1606-01933", "t-matrix", "t-design", "t-first-idea", "t-cost"]}, {"key": "horizon", "title": "A 2017 experiment: attend locally", "body": "The authors proposed local attention for large inputs. Narrow the window and measure both training cost and sensitivity to distant words.", "voice": "Authors’ outlook and a proposed test", "asOf": "2017-06-12", "target": "transformer", "sources": ["t-next", "t-cost"]}, {"key": "today", "title": "For long sequences, measure data movement", "body": "FlashAttention later reduced memory traffic with exact attention. When testing local attention, include an optimized exact implementation as a baseline.", "voice": "Later result and research lesson", "asOf": "2026-12-04", "target": "flash", "sources": ["f-tile", "t-next"]}], "outlook": {"field": "Can a clue early in a long document still change the final answer?", "era": "In 2017, optimized matrix multiplication handled dot products. The number of pairs per layer grew with the square of the input length.", "alternative": "In 2022, FlashAttention kept every pair and reduced memory traffic.", "bet": "In 2017, the authors proposed limiting attention to nearby positions. A longer-context translator was worth trying if it could still recover distant clues.", "test": "Fix the memory budget. Move a clue that determines a word's translation outside the local window. Compare translation accuracy, time, and peak memory for local and optimized full attention.", "sources": ["t-matrix", "t-cost", "t-next", "f-tile"]}, "survey": {"scope": "The map follows gated recurrent memory into word alignment. It locates residual shortcuts in Transformer. Later work changes either the token pairs or the memory access. Stations use first public years. Survey date: 2026-12-04. Annual terms cover AI and deep learning in the two calendar years touching the twelve months before the first public version. Open the calendar to see the dated evidence.", "queries": ["Followed encoder–decoder and attention references in Transformer §§1–4.", "Followed later work on tiled exact attention.", "Trace ResNet in Transformer §3.1. Compare the operations in Longformer and FlashAttention."], "gaps": ["Convolutional translation and positional encodings have histories beyond this map."]}, "future": {"snapshots": [{"id": "publication", "asOf": "2017-06-12", "era": "Optimized matrix multiplication made dot products fast. The number of pairs per layer still grew with the square of sequence length.", "sources": ["t-matrix", "t-cost"], "branches": [{"id": "window", "paper": {"label": "Luong et al.", "date": "2015-08-17", "sources": ["tx-luong"]}, "bridge": "Borrow a local window", "why": "Luong selects a short source window for each translated word. Try a window inside the Transformer encoder and test what distant words still contribute.", "outcome": "A translator for long passages", "condition": "The window must save work and retain clues that resolve an ambiguous word.", "test": "Use the same model and memory budget. Move the clue into the previous paragraph. If the local model saves memory but mistranslates the word, test a longer link.", "sources": ["tx-luong", "t-cost", "t-next"], "trend": {"id": "window-attn", "label": "Sparse attention", "status": "proposal", "mechanism": "Full attention shortens paths but compares all pairs. A local window removes many comparisons.", "sources": ["t-cost", "tx-luong"], "historyIds": ["yr-t-16-time", "yr-t-17-attention"]}}]}, {"id": "2020-04-10", "asOf": "2020-04-10", "era": "Longformer pretrained a document encoder with local windows and a few global positions.", "sources": ["q-t-long"], "branches": [{"id": "document-window", "paper": {"label": "Longformer", "date": "2020-04-10", "sources": ["q-t-long"]}, "bridge": "Add global positions to local windows", "why": "Transformer supplied the attention layer. Longformer changed its connections and chose global positions for each task.", "outcome": "A long-document encoder", "condition": "The window size and number of global positions stay bounded.", "test": "The first paper reports long-document results. Move the same clue to measure its effect on an answer.", "sources": ["q-t-long", "t-next"], "trend": {"id": "long-docs", "label": "Long documents", "status": "observed", "mechanism": "A fixed window limits work. A few global positions connect the document. Longformer tested the combination on long documents.", "sources": ["q-t-long"], "historyIds": ["yr-t-16-time", "yr-t-17-attention"]}}]}, {"id": "2024-02-15", "asOf": "2024-02-15", "era": "The Sora report showed a video transformer working on patches across space and time. It also reported that objects did not always persist through occlusion.", "sources": ["tx-sora"], "branches": [{"id": "hidden-object", "paper": {"label": "CATER", "date": "2019-10-10", "sources": ["tx-cater"]}, "bridge": "Borrow a hidden path", "why": "CATER supplies the final location of a hidden object. Give a video transformer the movement as input, then score where the object reappears.", "outcome": "A shell game for generated video", "condition": "The generator needs an unambiguous path and a visible reveal.", "test": "Reverse only the cone's path. Keep the camera and other actions fixed. An object that reappears in the same cell both times fails the test.", "sources": ["tx-sora", "tx-cater", "t-next"], "trend": {"id": "video-generation", "label": "Video generation", "status": "proposal", "mechanism": "Video models worked with patches across time. A known location after occlusion gives a test for continuity.", "sources": ["tx-sora", "tx-cater"], "historyIds": []}}]}, {"id": "today", "asOf": "2026-12-04", "era": "In 2026, coding agents wrote GPU kernels and measured their correctness and speed. A video benchmark also measured instruction following and natural motion separately.", "sources": ["tx-cuda", "tx-previs"], "branches": [{"id": "kernel", "paper": {"label": "CUDA Agent", "date": "2026-02-27", "sources": ["tx-cuda"]}, "bridge": "Select by measured results", "why": "Transformer motivates a choice between full and local attention. CUDA Agent can implement and time a specified operator. The proposed selector also scores translations that depend on distant clues.", "outcome": "Select attention for long translations", "condition": "FlashInfer-Bench already substitutes kernels by workload. Each operator needs its own reference output and a separate translation test.", "test": "On one B200, compare with FlashAttention-4 under the same memory limit. Use unseen documents and score latency and ambiguous words. Keep full attention if quality-matched gains vanish.", "sources": ["t-cost", "tx-cuda", "tx-infer", "tx-fa4"], "trend": {"id": "coding-agents", "label": "Coding agents", "status": "proposal", "mechanism": "Agents can write kernels and test correctness and latency. This makes it practical to compare attention implementations.", "sources": ["tx-cuda", "tx-fa4"], "historyIds": ["yr-t-16-time", "yr-t-17-parallel"]}}, {"id": "handoff", "paper": {"label": "PrevisWorld", "date": "2026-12-01", "sources": ["tx-previs", "tx-hand"]}, "bridge": "Pin the handoff", "why": "A video transformer can use information across space and time. PrevisWorld supplies contact and timing checks. Condition separately on the recipient and the handoff time.", "outcome": "Move a handoff by one beat", "condition": "The editor must track who holds the cup while leaving the reach free to vary.", "test": "Compare with direct video editing on the same footage, request, and budget. Judge timing, ownership after the cut, and natural motion. Matching all three weakens the case for an event record.", "sources": ["tx-sora", "tx-previs", "tx-hand"], "trend": {"id": "video-control", "label": "Controllable video", "status": "proposal", "mechanism": "A video benchmark scores instruction following and motion separately. These scores support a test of one handoff across a cut.", "sources": ["tx-previs", "tx-hand"], "historyIds": []}}]}]}, "climate": {"published": "2017-06-12", "years": [{"year": 2016, "trends": [{"id": "yr-t-16-translation", "label": "Neural translation", "signals": ["yr-t-1609-08144", "yr-t-1610-10099"], "relation": "documented", "note": "GNMT used deep recurrence. ByteNet used convolutions. Transformer names ByteNet in Section 2 and compares translation results with GNMT in Table 2.", "paperSources": ["yr-t-seed-bg", "q-t-wmt"]}, {"id": "yr-t-16-time", "label": "Long-range dependencies", "signals": ["yr-t-1609-01704", "yr-t-1610-10099"], "relation": "documented", "note": "The paper compares ByteNet’s path between distant words with attention. Multiscale recurrence offered another route at the time.", "paperSources": ["yr-t-seed-bg"]}, {"id": "yr-t-16-vision", "label": "Efficient deep vision networks", "signals": ["yr-t-1608-06993", "yr-t-1610-02357"], "relation": "none", "note": "DenseNet connected layers. Separable convolutions split the work. Transformer cited the earlier ResNet. Its first version gives no link to these two designs.", "paperSources": []}, {"id": "yr-t-16-rlearn", "label": "Deep reinforcement learning", "signals": ["yr-t-1602-01783", "yr-t-1606-01540"], "relation": "none", "note": "Asynchronous training and Gym supported policy experiments. Transformer trained on reference translations. Its paper gives no role to either project.", "paperSources": []}, {"id": "yr-t-16-gan", "label": "Adversarial image generation", "signals": ["yr-t-1606-03498", "yr-t-1611-07004"], "relation": "none", "note": "One team studied GAN training. Another learned image translation from paired images. The Transformer paper reports no adversarial objective.", "paperSources": []}, {"id": "yr-t-16-few", "label": "Learning from few examples", "signals": ["yr-t-1605-06065", "yr-t-1606-04080"], "relation": "none", "note": "Memory and example matching helped recognize new classes. The translation study gives neither approach a role in training.", "paperSources": []}]}, {"year": 2017, "trends": [{"id": "yr-t-17-parallel", "label": "Parallel sequence models", "signals": ["yr-t-1705-03122", "yr-t-1610-10099"], "relation": "documented", "note": "ConvS2S trained across positions in parallel. The authors compare its path length with self-attention.", "paperSources": ["yr-t-seed-bg"]}, {"id": "yr-t-17-attention", "label": "Attention within a sentence", "signals": ["yr-t-1703-03130", "yr-t-1702-00887"], "relation": "documented", "note": "The authors cite Lin’s sentence representation as an earlier use. They choose to build the translation model around attention.", "paperSources": ["yr-t-seed-bg"]}, {"id": "yr-t-17-graphs", "label": "Message passing on graphs", "signals": ["yr-t-1704-01212", "yr-t-1706-02216"], "relation": "plausible", "note": "Graph models aggregate neighbors. Treating words as nodes suggests a comparison with attention. This connection comes from the map author.", "paperSources": ["yr-t-seed-bg"]}, {"id": "yr-t-17-gan", "label": "Adversarial image modeling", "signals": ["yr-t-1701-07875", "yr-t-1703-10593"], "relation": "none", "note": "WGAN studied training stability. CycleGAN used unpaired images. No role for either appears in the translation paper.", "paperSources": []}, {"id": "yr-t-17-meta", "label": "Rapid task adaptation", "signals": ["yr-t-1703-03400", "yr-t-1703-05175"], "relation": "none", "note": "MAML learned an initialization. Prototypical Networks learned class centers. The Transformer paper reports neither training method.", "paperSources": []}, {"id": "yr-t-17-policies", "label": "Learning control policies", "signals": ["yr-t-1703-03864", "yr-t-1707-06347"], "relation": "none", "note": "The translation paper trains on reference text. Its first version gives policy optimization no role in the design.", "paperSources": []}]}]}, "problems": {"items": [{"id": "long-clue", "label": "Can the ending use a clue from the start?", "origin": "Long sentences make it hard to relate distant words.", "sources": ["q-t-align"], "steps": [{"id": "alignment", "date": "2014-09-01", "keyword": "Soft alignment", "status": "tested", "operation": "Let each output word select relevant source words.", "result": "Soft alignment improved translation on the paper’s long sentences.", "remaining": "The encoder still reads the source in sequence.", "sources": ["q-t-align"]}, {"id": "self-attention", "date": "2017-06-12", "keyword": "Self-attention", "status": "tested", "operation": "Let any two input positions connect in one layer.", "result": "Table 1 gives a one-step path. Table 2 reports translation quality.", "remaining": "Doubling length makes four times as many position pairs.", "sources": ["t-cost", "q-t-wmt"]}, {"id": "longformer", "date": "2020-04-10", "keyword": "Longformer", "status": "tested", "operation": "Most words use a local window. Selected positions see the entire document.", "result": "Longformer beat its RoBERTa baseline on long-document tasks.", "remaining": "Does the answer survive when the clue moves away from global positions?", "sources": ["q-t-long"]}], "short": "Distant clues"}, {"id": "memory", "label": "How can a long input fit in GPU memory?", "origin": "Full attention compares every pair of positions.", "sources": ["t-cost"], "steps": [{"id": "self-attention", "date": "2017-06-12", "keyword": "Self-attention", "status": "tested", "operation": "Score position pairs with a matrix multiplication.", "result": "Table 1 shows quadratic work per layer.", "remaining": "How much can sparse connections or fewer memory transfers save?", "sources": ["t-cost", "t-matrix"]}, {"id": "longformer", "date": "2020-04-10", "keyword": "Longformer", "status": "tested", "operation": "Limit the number of positions that each word connects to.", "result": "With a fixed window and global count, work grows linearly with length.", "remaining": "Some word pairs lose their direct connection.", "sources": ["q-t-long"]}, {"id": "flash", "date": "2022-05-27", "keyword": "FlashAttention", "status": "tested", "operation": "Compute in tiles and keep intermediate values on the chip.", "result": "Exact attention used fewer memory transfers. Figure 1 reports a speedup.", "remaining": "The number of position pairs still grows quadratically.", "sources": ["q-t-flash"]}, {"id": "cuda", "date": "2026-12-04", "keyword": "Coding agents", "status": "proposal", "operation": "Let an agent submit implementations. Test correctness before speed.", "result": "Compare exact and local attention on long translations under one memory budget.", "remaining": "Can the generated kernel beat a tuned baseline?", "sources": ["tx-cuda", "tx-fa4", "q-t-flash"]}], "short": "GPU memory"}, {"id": "wait", "label": "Must training wait for the previous word?", "origin": "A recurrent model needs the previous step.", "sources": ["yr-t-seed-bg"], "steps": [{"id": "convs2s", "date": "2017-05-08", "keyword": "ConvS2S", "status": "tested", "operation": "Process sequence positions in parallel with convolutions.", "result": "The authors report speed measurements on translation.", "remaining": "Distant words meet only after several layers.", "sources": ["yr-t-1705-03122"]}, {"id": "self-attention", "date": "2017-06-12", "keyword": "Self-attention", "status": "tested", "operation": "Process many positions at once during training.", "result": "The large model reached 28.4 BLEU on English to German after 3.5 days on eight P100s.", "remaining": "Autoregressive generation still waits for earlier output words.", "sources": ["q-t-wmt", "q-t-pos"]}], "short": "Parallel training"}, {"id": "order", "label": "How does a model keep word order without recurrence?", "origin": "A new word order can change meaning.", "sources": ["q-t-pos"], "steps": [{"id": "self-attention", "date": "2017-06-12", "keyword": "Self-attention", "status": "tested", "operation": "Add a position encoding to each word vector.", "result": "The authors used sinusoidal positions in the model tested on English to German.", "remaining": "The first version leaves the separate effect on word order open.", "sources": ["q-t-pos", "q-t-wmt"]}, {"id": "position-test", "date": "2020-04-10", "keyword": "Position test", "status": "proposal", "operation": "Keep the words fixed and move one distant clue.", "result": "At the same length and window size, test whether the answer follows the clue.", "remaining": "Separate order errors from clues outside the window.", "sources": ["q-t-long", "q-t-pos"]}], "short": "Word order"}, {"id": "track", "label": "After occlusion, does the model retain the object’s location?", "origin": "CATER records the final location of a hidden object.", "sources": ["tx-cater"], "steps": [{"id": "hidden", "date": "2019-10-10", "keyword": "CATER", "status": "tested", "operation": "Hide the target and move its container.", "result": "A known final cell lets the authors score object tracking.", "remaining": "Can the same control test a generated video?", "sources": ["tx-cater"]}, {"id": "sora", "date": "2024-02-15", "keyword": "Sora", "status": "proposal", "operation": "Borrow CATER’s known trajectory and reverse the container’s path.", "result": "Compare the revealed cell in two generated clips.", "remaining": "The test needs reliable control of starting conditions and motion.", "sources": ["tx-sora", "tx-cater"]}], "short": "Occlusion"}], "transfers": [{"step": "2017-05-08~convs2s", "historyIds": ["yr-t-17-parallel"], "routes": []}, {"step": "2017-06-12~self-attention", "historyIds": ["yr-t-17-attention", "yr-t-17-parallel"], "routes": [{"snapshot": "publication", "branch": "window"}]}, {"step": "2020-04-10~longformer", "historyIds": ["yr-t-16-time"], "routes": [{"snapshot": "2020-04-10", "branch": "document-window"}]}, {"step": "2022-05-27~flash", "historyIds": [], "routes": [{"snapshot": "today", "branch": "kernel"}]}, {"step": "2024-02-15~sora", "historyIds": [], "routes": [{"snapshot": "2024-02-15", "branch": "hidden-object"}]}, {"step": "2026-12-04~cuda", "historyIds": [], "routes": [{"snapshot": "today", "branch": "kernel"}]}]}}}
 </script>
 <script>
 'use strict';
@@ -900,6 +362,18 @@
       brand: 'AhaMetro · 灵感地铁', all: '全图', seed: '种子论文', paper: '论文站点', edge: '论文关系',
       story: '想法怎么来的', locale: '切换为英文', lanes: '筛选研究线路', year: '年份',
       direction: '阅读方向', horizontal: '横向 →', vertical: '纵向 ↓',
+      mapViews:'选择地图', past:'来时的路', future:'未来的路', dates:'选择观察日期', publication:'发表时', today:'今天',
+      futureLegend:'★ 已发表论文 · 虚线连接相关变化与分支，终点注明已有后作或待检验组合', published:'★ 已发表', ideaNode:'研究设想', originNode:'本作',
+      eraEvidence:'时代依据', futureBridge:'互补操作', fit:'结合点', proposed:'预期结果', requires:'关键前提', reassess:'什么观察会改变判断',
+      branchEvidence:'分支依据', futureLink:'本分支链接',
+      climate:'发表前的 AI 圈', periods:'观察范围', yearGroup:'年度', pre6:'前 6 个月', pre12:'前 12 个月', wholeYear:'全年',
+      publishedOn:'首次公开', curated:'已收录关键词', beforeRule:'发表当天及以后的事件只作对照。', zeroRule:'零条表示本图在这个范围没有收录。',
+      inWindow:'窗口内有观察', earlier:'窗口前已出现', unclear:'日期范围跨界', noEvent:'窗口内无已核观察', later:'发表当天或以后',
+      ds:'原文有据', ps:'可能有关', ns:'未见直接联系', unproved:'联系待证', paperProof:'论文联系的原文', timeSources:'当时的记录', earlierSources:'更早的记录', contextSources:'发表当天及以后', uncertainSources:'日期精度不足',
+      otherYear:'其他年度的观察',
+      emptyClimate:'这个范围暂无已收录的年度关键词。', closeTrend:'收起关键词', futureFromTrend:'这个词通往的后续分支', fromTrend:'这个变化打开了什么路', backTrend:'查看此前的年度关键词',
+      observed:'已有后作', proposal:'待检验的组合', climateLink:'这个关键词的链接',
+      timeSkip:'部分记录因日期缺失、日期无效、晚于观察日或缺少相应原文，已略去。', noFuture:'此图没有可用的未来观察档。', unknownClimate:'此图没有对应的年度关键词。',
       readFive: '沿五问阅读', perspective: '时间视角', questions: {origins:'来路', idea:'灵感', timing:'为什么是当时', horizon:'当时的下一步', today:'今天的启发'},
       crossing: '轨道交会', pickEdge: '选择要看的关系',
       choice: '本文的设计选择', neutral: {compare:'实验对照', context:'背景引用', parallel:'制图者对照', pending:'待核'},
@@ -918,6 +392,18 @@
       brand: 'AhaMetro', all: 'All lines', seed: 'Seed paper', paper: 'Paper station', edge: 'Paper relationship',
       story: 'Where the idea came from', locale: 'Switch to Chinese', lanes: 'Filter research lines', year: 'Years',
       direction: 'Reading direction', horizontal: 'Horizontal →', vertical: 'Vertical ↓',
+      mapViews:'Choose a map', past:'The road here', future:'The road ahead', dates:'Choose an observation date', publication:'At publication', today:'Today',
+      futureLegend:'★ Published paper · Dashed paths connect related changes to reported follow-ups or proposed combinations', published:'★ Published', ideaNode:'Hypothesis', originNode:'Seed paper',
+      eraEvidence:'Evidence at this date', futureBridge:'Operation to combine', fit:'How they fit', proposed:'Expected outcome', requires:'Key condition', reassess:'What would change the judgment',
+      branchEvidence:'Evidence for this branch', futureLink:'Link to this branch',
+      climate:'AI before publication', periods:'Observation window', yearGroup:'Calendar year', pre6:'Previous 6 months', pre12:'Previous 12 months', wholeYear:'Full year',
+      publishedOn:'First public date', curated:'curated keywords', beforeRule:'Events on or after publication appear as context.', zeroRule:'Zero means this map has no record in that range.',
+      inWindow:'Observed in the window', earlier:'Already present', unclear:'Date spans a boundary', noEvent:'No verified observation in the window', later:'On or after publication',
+      ds:'Documented', ps:'Plausible link', ns:'No direct link found', unproved:'Link unverified', paperProof:'Paper evidence for the link', timeSources:'Contemporary records', earlierSources:'Earlier records', contextSources:'On or after publication', uncertainSources:'Imprecisely dated records',
+      otherYear:'Observations from another year',
+      emptyClimate:'No curated annual keywords in this range.', closeTrend:'Close keyword', futureFromTrend:'Later branches that use this keyword', fromTrend:'What opened this route', backTrend:'See the earlier annual keyword',
+      observed:'Reported follow-up', proposal:'Proposed combination', climateLink:'Link to this keyword',
+      timeSkip:'Some records were omitted because their dates or primary sources could not establish availability by the observation date.', noFuture:'This map has no available future snapshot.', unknownClimate:'This map has no matching annual keyword.',
       readFive: 'Five questions', perspective: 'As of', questions: {origins:'Origins', idea:'The idea', timing:'Why then?', horizon:'Next steps then', today:'Lessons today'},
       crossing: 'Overlapping tracks', pickEdge: 'Choose a relationship',
       choice: 'This paper’s choice', neutral: {compare:'Comparison', context:'Background', parallel:'Map author’s comparison', pending:'Unverified'},
@@ -928,7 +414,7 @@
       more: n => 'Show ' + n + ' more', idle: 'Select a paper or a relationship', evidence: 'Details',
       types: {build:'Adopts or adapts', inspire:'Stated inspiration', compare:'Experimental comparison', context:'Background citation', parallel:'Map author’s comparison', pending:'Unverified'},
       survey: 'Search scope and gaps', scope: 'Scope', queries: 'Search terms', gaps: 'Missing evidence',
-      outlook: 'What could change next', field: 'Research question', era: 'Conditions today', alternative: 'Alternative', bet: 'Prediction', test: 'How to test it',
+      outlook: 'What could change next', field: 'Research question', era: 'What changed, and when', alternative: 'Alternative', bet: 'Prediction', test: 'How to test it',
       bad: 'The map data could not be read. Check the JSON in map-data.', empty: 'There are no paper stations to draw yet.',
       skipped: n => n + ' incomplete or unmatched data item' + (n === 1 ? ' was' : 's were') + ' skipped.', unknownLink: 'This address names an unknown station or relationship. Showing the full map.'
     }
@@ -961,12 +447,31 @@
   function safeURL(value) {
     try {
       const url = new URL(str(value));
-      return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+      return ['http:', 'https:'].includes(url.protocol) && url.hostname && url.port!=='0' ? url.href : '';
     } catch { return ''; }
+  }
+  const actualDay = new Date().toISOString().slice(0,10);
+  function monthDays(y,m) {
+    return m === 2 ? (y%4 === 0 && (y%100 !== 0 || y%400 === 0) ? 29 : 28) : [4,6,9,11].includes(m) ? 30 : 31;
+  }
+  const isoDay = (y,m,d) => String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  function dateRange(value) {
+    const parts = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(str(value));
+    if (!parts) return null;
+    const y=Number(parts[1]), m=Number(parts[2] || 1), d=Number(parts[3] || 1);
+    if (y < 1 || m < 1 || m > 12 || d < 1 || d > monthDays(y,m)) return null;
+    const endMonth = parts[2] ? m : 12;
+    return {first:isoDay(y,m,d),last:isoDay(y,endMonth,parts[3] ? d : monthDays(y,endMonth)),exact:!!parts[3]};
+  }
+  function exactDay(value) { const d=dateRange(value); return d?.exact ? d.last : ''; }
+  function monthsBefore(date,n) {
+    const [y,m,d]=date.split('-').map(Number), serial=y*12+m-1-n;
+    const year=Math.floor(serial/12), month=(serial%12+12)%12+1;
+    return isoDay(year,month,Math.min(d,monthDays(year,month)));
   }
   // Normalize once. Maps keep author-supplied IDs out of CSS selectors and element IDs.
   function readMap(raw) {
-    let skipped = 0;
+    let skipped = 0, temporalOmission = false;
     function index(rows, accept) {
       const byId = new Map();
       for (const row of arr(rows)) {
@@ -977,7 +482,7 @@
       }
       return byId;
     }
-    const sources = index(raw.sources, (r, id) => ({id, title:str(r.title), where:str(r.where), url:safeURL(r.url)}));
+    const sources = index(raw.sources, (r, id) => ({id, title:str(r.title), where:str(r.where), date:str(r.date), range:dateRange(r.date), url:safeURL(r.url)}));
     function refs(value) {
       return [...new Set(strings(value))].filter(id => {
         if (sources.has(id)) return true;
@@ -1017,7 +522,71 @@
     const survey = raw.survey || {}, forecast = raw.outlook || {};
     const outlook = {sources:refs(forecast.sources)};
     for (const key of ['field', 'era', 'alternative', 'bet', 'test']) outlook[key] = str(forecast[key]);
-    return {title:str(raw.title), question:str(raw.question), seed, lanes, nodes, edges, sources, story, questionSteps, order, incident, skipped,
+    const seedYear = nodes.get(seed)?.year;
+    const horizon = exactDay(story.find(s=>s.key === 'horizon')?.asOf);
+    const snapshots = arr(raw.future?.snapshots);
+    const publication = exactDay(snapshots.find(s=>s?.id === 'publication')?.asOf);
+    const climateDate = exactDay(raw.climate?.published);
+    const plausibleFirst = date => date && date<=actualDay && (!seedYear || Number(date.slice(0,4))===seedYear);
+    const firstPublic = [horizon,publication,climateDate].find(plausibleFirst) || '';
+    const statedToday = exactDay(snapshots.find(s=>s?.id === 'today')?.asOf);
+    const latest = statedToday && statedToday <= actualDay && (!firstPublic || statedToday >= firstPublic) ? statedToday : actualDay;
+    function timeSkip() { temporalOmission = true; return null; }
+    function evidenceBy(ids,cutoff) {
+      if (!Array.isArray(ids) || !ids.length) return timeSkip();
+      const list = [];
+      for (const key of ids) {
+        const s=sources.get(str(key));
+        if (!s?.url || !s.range || s.range.last > cutoff) return timeSkip();
+        if (!list.includes(s.id)) list.push(s.id);
+      }
+      return list;
+    }
+    const future = index(raw.future?.snapshots, (row,id) => {
+      const asOf = exactDay(row.asOf), floor = firstPublic || (seedYear ? isoDay(seedYear,12,31) : '');
+      if (!asOf || asOf > actualDay || !(['publication','today'].includes(id) || id === asOf)) return timeSkip();
+      if (id === 'publication' && ((horizon && horizon !== asOf) || (seedYear && Number(asOf.slice(0,4)) !== seedYear))) return timeSkip();
+      if (id !== 'publication' && ((floor && asOf < floor) || (id !== 'today' && asOf > latest))) return timeSkip();
+      const eraSources=evidenceBy(row.sources,asOf);
+      if (!str(row.era) || !eraSources) return timeSkip();
+      const branches = index(row.branches, (r,branchId) => {
+        const p = r.paper || {}, date = str(p.date), label = str(p.label);
+        const span=dateRange(date), paperSources=evidenceBy(p.sources,asOf), branchSources=evidenceBy(r.sources,asOf);
+        if (!label || !span || span.last > asOf || !paperSources || !branchSources || ![r.bridge,r.outcome,r.condition,r.test].every(v=>!!str(v))) return timeSkip();
+        let trend=null;
+        if (r.trend != null) {
+          const tr=r.trend, trSources=evidenceBy(tr.sources,asOf);
+          if (!trSources || !str(tr.id) || !str(tr.label) || !str(tr.mechanism) || !['observed','proposal'].includes(tr.status)) return timeSkip();
+          trend={id:str(tr.id),label:str(tr.label),mechanism:str(tr.mechanism),status:tr.status,sources:trSources,historyIds:[...new Set(strings(tr.historyIds))]};
+        }
+        return {id:branchId,paper:{label,date,sources:paperSources},bridge:str(r.bridge),outcome:str(r.outcome),trend,
+          why:str(r.why),condition:str(r.condition),test:str(r.test),sources:branchSources};
+      });
+      if (!branches.size) return null;
+      return {id,asOf,era:str(row.era),sources:eraSources,branches};
+    });
+    const years=new Map(), trends=new Map();
+    if (raw.climate) {
+      if (!climateDate || climateDate > actualDay || (horizon && horizon!==climateDate) || (publication && publication!==climateDate) ||
+          (seedYear && Number(climateDate.slice(0,4))!==seedYear)) timeSkip();
+      else for (const group of arr(raw.climate.years)) {
+        const year=group?.year;
+        if (!Number.isInteger(year) || year < 1 || year > Number(actualDay.slice(0,4)) || years.has(year)) { skipped++; continue; }
+        const rows=[];
+        for (const r of arr(group.trends)) {
+          const id=str(r?.id), label=str(r?.label);
+          if (!id || !label || trends.has(id) || !['documented','plausible','none'].includes(r.relation)) { skipped++; continue; }
+          const signals=refs(r.signals).filter(i=>{const s=sources.get(i); if(s.url && s.range && s.range.last<=actualDay) return true; timeSkip(); return false;});
+          const proof=refs(r.paperSources).filter(i=>{const s=sources.get(i); if(s.url && s.range && s.range.last<=climateDate) return true; timeSkip(); return false;});
+          const item={id,label,year,relation:r.relation,note:str(r.note),signals,proof,complete:
+            signals.length===new Set(arr(r.signals)).size && proof.length===new Set(arr(r.paperSources)).size};
+          rows.push(item); trends.set(id,item);
+        }
+        if (rows.length) years.set(year,rows);
+      }
+    }
+    return {title:str(raw.title), question:str(raw.question), seed, lanes, nodes, edges, sources, story, questionSteps, order, incident, skipped, future, temporalOmission,
+      climate:{published:climateDate,years,trends},
       survey:{scope:str(survey.scope), queries:strings(survey.queries), gaps:strings(survey.gaps)}, outlook};
   }
   const initialHash = new URLSearchParams(location.hash.slice(1));
@@ -1046,6 +615,8 @@
     sheet:false, origin:null, storyIndex:0, fragmentLang:initialHash.has('lang'),
     direction:validLayout(initialHash.get('layout')) || validLayout(initialQuery.get('layout')), fragmentLayout:!!validLayout(initialHash.get('layout'))};
   const readingDirection = () => state.direction || (defaultVertical.matches ? 'vertical' : 'horizontal');
+  const futureState = {active:false,snapshot:null,branch:null,open:false,origin:null};
+  const climateState = {open:false,period:'12',year:null,trend:null};
   let layout, drawn = new Map(), touchBands = new Map(), measuredWidth = -1, measuredDirection, renderFrame = 0;
   function names(edge) {
     const joiner = ['build', 'inspire'].includes(edge.kind) ? ' → ' : t.and;
@@ -1073,20 +644,21 @@
     }
     return group;
   }
-  function references(ids) {
+  function references(ids, heading = t.refs, showDates = false) {
     const section = element('section', 'references');
-    section.append(element('h3', '', t.refs));
+    section.append(element('h3', '', heading));
     if (!ids.length) { section.append(element('p', 'meta', t.noRefs)); return section; }
     section.append(moreRows(ids, id => {
       const source = data.sources.get(id), row = element('p', 'source');
       const title = source.title || source.url || id;
+      const where = [source.where,showDates ? source.date : ''].filter(Boolean).join(' · ');
       if (source.url) {
         const link = element('a', '', title);
         link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.dataset.source = id;
-        if (source.where) link.setAttribute('aria-label', title + ' · ' + source.where);
+        if (where) link.setAttribute('aria-label', title + ' · ' + where);
         row.append(link);
       } else row.append(document.createTextNode(title));
-      if (source.where) row.append(element('span', 'where', source.where));
+      if (where) row.append(element('span', 'where', where));
       return row;
     }, 2));
     return section;
@@ -1113,6 +685,11 @@
     $('language').lang = locale === 'zh' ? 'en' : 'zh-CN';
     $('language').setAttribute('aria-label', t.locale); $('language').hidden = packs.size < 2;
     $('directions').setAttribute('aria-label',t.direction);
+    $('map-switch').hidden = !data.future.size; $('map-switch').setAttribute('aria-label',t.mapViews);
+    $('history-toggle').textContent = t.past; $('future-toggle').textContent = t.future;
+    $('snapshot-switch').setAttribute('aria-label',t.dates); $('future-map').setAttribute('aria-label',t.future);
+    $('future-window').setAttribute('aria-label',t.future); $('future-legend').textContent = t.futureLegend;
+    $('era-button').textContent = t.eraEvidence + ' ↗'; $('future-close').setAttribute('aria-label',t.close); $('future-close').title = t.close + ' (Esc)';
     $('story-toggle').hidden = !data.story.length; $('close').setAttribute('aria-label', t.close); $('close').title = t.close + ' (Esc)';
     const guide = $('guide');
     guide.hidden = !data.story.length; guide.setAttribute('aria-label', guideLabel);
@@ -1144,7 +721,317 @@
     if (data.outlook.sources.length) outlook.append(references(data.outlook.sources));
     $('survey').hidden = !survey.childElementCount; $('outlook').hidden = !outlook.childElementCount;
     $('application').hidden = !data.nodes.size;
-    notice(data.nodes.size ? (data.skipped ? t.skipped(data.skipped) : '') : t.empty);
+    notice(data.nodes.size ? (data.temporalOmission ? t.timeSkip : data.skipped ? t.skipped(data.skipped) : '') : t.empty);
+    renderClimate();
+  }
+  function climateEvidence(trend,period) {
+    const published=data.climate.published, yearStart=isoDay(trend.year,1,1), yearEnd=isoDay(trend.year,12,31);
+    const windowStart=period==='year' ? yearStart : monthsBefore(published,Number(period));
+    const start=windowStart>yearStart ? windowStart : yearStart;
+    const current=[], earlier=[], later=[], uncertain=[], other=[];
+    for (const id of trend.signals) {
+      const range=data.sources.get(id).range;
+      if (range.first>=published) later.push(id);
+      else if (range.last>=published) uncertain.push(id);
+      else if (range.first>yearEnd) other.push(id);
+      else if (range.last>yearEnd) uncertain.push(id);
+      else if (range.last<start) earlier.push(id);
+      else if (range.first<start) uncertain.push(id);
+      else current.push(id);
+    }
+    const validPrior=current.length+earlier.length>0;
+    const temporal=current.length ? t.inWindow : earlier.length ? t.earlier : uncertain.length ? t.unclear : later.length ? t.later : other.length ? t.otherYear : t.noEvent;
+    const clean=trend.complete && validPrior && !later.length && !uncertain.length && !other.length;
+    const documented=clean && trend.relation==='documented' && trend.proof.length>0;
+    const plausible=clean && trend.relation==='plausible';
+    let relation=t.ns;
+    if (documented) relation=t.ds;
+    else if (plausible) relation=t.ps;
+    else if (validPrior && trend.relation!=='none') relation=t.unproved;
+    return {current,earlier,later,uncertain,other,temporal,relation,canQuote:clean && (documented || plausible || trend.relation==='none')};
+  }
+  function futureMatches(id) {
+    const matches=[];
+    for (const snap of data.future.values()) for (const b of snap.branches.values()) {
+      if (b.trend?.historyIds.includes(id)) matches.push([snap,b]);
+    }
+    return matches.sort((a,b)=>a[0].asOf.localeCompare(b[0].asOf));
+  }
+  function climateYears() {
+    const all=[...data.climate.years.keys()].sort((a,b)=>b-a);
+    if (climateState.period==='year') return all.includes(climateState.year) ? [climateState.year] : [];
+    const upper=Number(data.climate.published.slice(0,4)), lower=Number(monthsBefore(data.climate.published,Number(climateState.period)).slice(0,4));
+    return all.filter(y=>y>=lower && y<=upper);
+  }
+  function climateDetail(trend,e) {
+    const panel=element('div','climate-detail'); panel.id='climate-detail';
+    const head=element('h4','',trend.label+' · '+e.relation);
+    head.id='climate-detail-title'; head.tabIndex=-1; panel.append(head);
+    if (e.canQuote && trend.note) panel.append(element('p','',trend.note));
+    for (const [ids,title] of [[e.current,t.timeSources],[e.earlier,t.earlierSources],[e.other,t.otherYear],[e.uncertain,t.uncertainSources],[e.later,t.contextSources]]) {
+      if (ids.length) panel.append(references(ids,title,true));
+    }
+    if (e.canQuote && trend.proof.length) panel.append(references(trend.proof,t.paperProof,true));
+    const links=futureMatches(trend.id);
+    if (links.length) {
+      panel.append(element('h4','',t.futureFromTrend));
+      for (const [snap,b] of links) {
+        const route=action(snap.asOf+' · '+b.trend.label+' → '+b.outcome,()=>enterFuture(snap.id,b.id,true),'text-button climate-route');
+        route.dataset.climateFuture=b.id; route.dataset.snapshotTarget=snap.id; panel.append(route);
+      }
+    }
+    const link=element('a','permalink',t.climateLink); link.href='#'+fragment(null);
+    const close=action(t.closeTrend,()=>{climateState.trend=null;renderClimate();updateAddress();
+      [...$('climate-results').querySelectorAll('[data-climate-trend]')].find(b=>b.dataset.climateTrend===trend.id)?.focus({preventScroll:true});});
+    panel.append(link,document.createTextNode(' · '),close); return panel;
+  }
+  function renderClimate() {
+    const c=data.climate, box=$('climate-panel');
+    box.hidden=!c.trends.size; $('climate-toggle').textContent=t.climate;
+    if (!c.trends.size) {climateState.open=false;climateState.trend=null;return;}
+    $('climate-toggle').setAttribute('aria-expanded',String(climateState.open)); $('climate-body').hidden=!climateState.open;
+    if (!climateState.open) return;
+    $('climate-periods').setAttribute('aria-label',t.periods);
+    for (const b of $('climate-periods').children) {
+      b.textContent=({'6':t.pre6,'12':t.pre12,year:t.wholeYear})[b.dataset.period];
+      b.setAttribute('aria-pressed',String(b.dataset.period===climateState.period));
+    }
+    const all=[...c.years.keys()].sort((a,b)=>b-a), picker=$('climate-year');
+    if (!c.years.has(climateState.year)) climateState.year=all.find(y=>y<=Number(c.published.slice(0,4))) ?? all[0];
+    picker.hidden=climateState.period!=='year'; picker.setAttribute('aria-label',t.yearGroup); picker.replaceChildren();
+    for (const year of all) {const option=element('option','',year);option.value=String(year);option.selected=year===climateState.year;picker.append(option);}
+    const listed=climateYears(), chosen=c.trends.get(climateState.trend);
+    if (!chosen || !listed.includes(chosen.year)) climateState.trend=null;
+    const windowText=climateState.period==='year' ? isoDay(climateState.year,1,1)+' – '+isoDay(climateState.year,12,31) :
+      monthsBefore(c.published,Number(climateState.period))+' ≤ t < '+c.published;
+    const archive=String(all[all.length-1])+(all.length>1?'–'+all[0]:'')+' · '+c.trends.size+' '+t.curated;
+    $('climate-caption').textContent=t.publishedOn+' · '+c.published+'  |  '+windowText+'  |  '+archive+'. '+t.beforeRule+' '+t.zeroRule;
+    const result=$('climate-results'); result.replaceChildren();
+    if (!listed.length) result.append(element('p','meta',t.emptyClimate));
+    for (const year of listed) {
+      const rows=c.years.get(year),group=element('section','climate-year');
+      group.append(element('h3','',year+' · '+rows.length+' '+t.curated));
+      for (const trend of rows) {
+        const e=climateEvidence(trend,climateState.period),isOpen=climateState.trend===trend.id;
+        const b=action('',()=>{climateState.trend=isOpen ? null : trend.id;renderClimate();updateAddress();
+          const current=[...result.querySelectorAll('[data-climate-trend]')].find(x=>x.dataset.climateTrend===trend.id);
+          (isOpen ? current : $('climate-detail-title'))?.focus({preventScroll:true});},'climate-item');
+        b.dataset.climateTrend=trend.id; b.setAttribute('aria-expanded',String(isOpen));
+        if (isOpen) b.setAttribute('aria-controls','climate-detail');
+        const event=data.sources.get(e.current[0]||e.earlier[0]||(climateState.period==='year' && (e.later[0]||e.uncertain[0])));
+        const context=e.canQuote && trend.note ? trend.note : event ? [event.date,event.title || event.where].filter(Boolean).join(' · ') : e.temporal;
+        b.append(element('strong','',trend.label),element('span','climate-fact',context),
+          element('span','climate-status',(event ? e.temporal+' · ' : '')+e.relation));
+        group.append(b);
+        if (isOpen) group.append(climateDetail(trend,e));
+      }
+      result.append(group);
+    }
+  }
+  function openClimate(id=null,focus=false,write=true) {
+    if (!data.climate.trends.size) return;
+    if (futureState.active) enterHistory(false);
+    climateState.open=true;
+    const trend=data.climate.trends.get(id);
+    if (trend) {
+      if (climateState.period==='year' || !climateYears().includes(trend.year)) {climateState.period='year';climateState.year=trend.year;}
+      climateState.trend=trend.id;
+    } else climateState.trend=null;
+    if (state.sheet) {state.sheet=false;renderCard();}
+    renderClimate(); if (write) updateAddress();
+    if (focus) ($('climate-detail-title') || $('climate-toggle')).focus();
+  }
+  function mapVisibility(wantsFuture) {
+    const future = wantsFuture && data.future.size > 0;
+    futureState.active = future;
+    $('history-pane').hidden = future; $('future-pane').hidden = !future;
+    $('atlas').classList.toggle('atlas-future',future);
+    $('history-toggle').setAttribute('aria-pressed',String(!future));
+    $('future-toggle').setAttribute('aria-pressed',String(future));
+    const slot = $(future ? 'future-direction-slot' : 'history-direction-slot');
+    if ($('directions').parentElement !== slot) slot.append($('directions'));
+    for (const b of $('directions').children) b.setAttribute('aria-controls',future ? 'future-board' : 'chart');
+  }
+  function selectedSnapshot() {
+    return data.future.get(futureState.snapshot) || data.future.get('today') ||
+      [...data.future.values()].sort((a,b) => b.asOf.localeCompare(a.asOf))[0];
+  }
+  function futureLabel(s) { return s.id === 'publication' ? t.publication : s.id === 'today' ? t.today : s.asOf; }
+  function futureNode(kind, meta, label, handler) {
+    const b = action('',handler,'future-node '+kind);
+    b.append(element('small','',meta),element('strong','',label));
+    b.title = label; b.setAttribute('aria-controls','future-dock');
+    return b;
+  }
+  function futureRails() {
+    if (!futureState.active) return;
+    const board = $('future-board'), rails = $('future-rails'), seed = $('future-seed');
+    if (!rails || !seed || !board.clientWidth) return;
+    const frame = board.getBoundingClientRect(), vertical = board.dataset.layout === 'vertical';
+    function box(el) {
+      const r = el.getBoundingClientRect(), x = r.left-frame.left, y = r.top-frame.top;
+      return {x,y,r:x+r.width,b:y+r.height,cx:x+r.width/2,cy:y+r.height/2};
+    }
+    const root = box(seed), paths = document.createDocumentFragment();
+    rails.setAttribute('viewBox','0 0 '+frame.width+' '+frame.height);
+    for (const row of board.querySelectorAll('.future-row')) {
+      const paper = row.querySelector('.future-paper'), end = row.querySelector('.future-idea');
+      const a = box(paper), b = box(end), bridge = box(row.querySelector('.future-bridge'));
+      const midX = (root.r+a.x)/2;
+      const before = vertical ? 'M'+root.x+' '+root.cy+'H10V'+a.cy+'H'+a.x :
+        'M'+root.r+' '+root.cy+'H'+midX+'V'+a.cy+'H'+a.x;
+      const after = vertical ? 'M'+(a.x+8)+' '+a.b+'V'+b.y+' M'+(a.x+8)+' '+bridge.cy+'H'+bridge.x :
+        'M'+a.r+' '+a.cy+'H'+b.x;
+      paths.append(vector('path',{d:before}),vector('path',{d:after}));
+      const hit = vector('path',{d:after,class:'future-hit'});
+      hit.addEventListener('click',() => openFutureCard(row.dataset.row,paper));
+      paths.append(hit);
+    }
+    rails.replaceChildren(paths);
+  }
+  function futureOrientation() {
+    const direction = readingDirection(); $('future-board').dataset.layout = direction;
+    for (const b of $('directions').children) b.setAttribute('aria-pressed',String(b.dataset.layoutChoice === direction));
+    futureRails();
+  }
+  function renderFutureCard() {
+    const snap = selectedSnapshot(), branch = snap?.branches.get(futureState.branch), copy = $('future-copy');
+    if (!snap) return;
+    const seed = data.nodes.get(data.seed);
+    $('future-dock').classList.toggle('open',futureState.open); $('atlas').classList.toggle('with-sheet',futureState.open);
+    $('future-close').hidden = !futureState.open; $('future-dock').scrollTop = 0; copy.replaceChildren();
+    $('future-kicker').textContent = (branch ? branch.trend?.status==='observed' ? t.observed : t.proposal : t.perspective) + ' · ' + snap.asOf;
+    $('future-title').textContent = branch ? branch.outcome : futureLabel(snap);
+    if (branch) {
+      const paper = section(t.published + ' · ' + branch.paper.date,branch.paper.label), operation = section(t.futureBridge,branch.bridge);
+      paper.lastElementChild.id = 'future-paper-title'; operation.lastElementChild.id = 'future-operation';
+      paper.lastElementChild.tabIndex = operation.lastElementChild.tabIndex = -1;
+      copy.append(paper,references(branch.paper.sources,t.refs,true),operation);
+      if (branch.why) copy.append(section(t.fit,branch.why));
+      if (branch.trend) {
+        const tr=branch.trend, panel=section(t.fromTrend,tr.label+' · '+tr.mechanism);
+        panel.lastElementChild.id='future-trend-title';panel.lastElementChild.tabIndex=-1;
+        panel.append(references(tr.sources,t.refs,true));
+        for (const id of tr.historyIds) {
+          const earlier=data.climate.trends.get(id);
+          if (!earlier) continue;
+          const back=action(t.backTrend+' · '+earlier.year+' '+earlier.label,()=>openClimate(id,true),'text-button climate-route');
+          back.dataset.historyId=id;panel.append(back);
+        }
+        copy.append(panel);
+      }
+      if (branch.condition) copy.append(section(t.requires,branch.condition));
+      if (branch.test) copy.append(section(t.reassess,branch.test));
+      if (branch.sources.length) copy.append(references(branch.sources,t.branchEvidence,true));
+      const epoch = element('details'); epoch.append(element('summary','',t.eraEvidence+' · '+snap.asOf));
+      if (snap.era) epoch.append(element('p','meta',snap.era));
+      epoch.append(references(snap.sources,t.refs,true)); copy.append(epoch);
+      const link = element('a','permalink',t.futureLink); link.href = '#'+fragment(null); copy.append(link);
+    } else {
+      if (snap.era) copy.append(element('p','lede',snap.era));
+      copy.append(references(snap.sources,t.eraEvidence,true));
+      if (seed) {
+        const datedSeed=seed.sources.filter(id=>{const s=data.sources.get(id);return s?.url && s.range && s.range.last<=snap.asOf;});
+        if (datedSeed.length) copy.append(section(t.originNode+' · '+seed.label,seed.choice || seed.change || seed.title),references(datedSeed,t.refs,true));
+      }
+    }
+    for (const row of $('future-board').querySelectorAll('.future-row')) {
+      const chosen = row.dataset.row === branch?.id; row.classList.toggle('current',chosen);
+      for (const b of row.querySelectorAll('button')) b.setAttribute('aria-pressed',String(chosen));
+    }
+  }
+  function futureOrigin(fallback) {
+    const origin = futureState.origin;
+    if (origin?.element?.isConnected) return origin.element;
+    if (origin?.branch) {
+      const match = [...$('future-board').querySelectorAll('[data-future-branch]')]
+        .find(b => b.dataset.futureBranch === origin.branch && b.dataset.part === origin.part);
+      if (match) return match;
+    }
+    return $(origin?.id || '') || fallback;
+  }
+  function openFutureCard(id, trigger, write = true) {
+    const snap = selectedSnapshot();
+    if (!snap) return;
+    futureState.branch = snap.branches.has(id) ? id : null; futureState.open = true;
+    if (trigger) futureState.origin = {element:trigger,branch:trigger.dataset.futureBranch,part:trigger.dataset.part,id:trigger.id};
+    renderFutureCard(); if (write) updateAddress();
+    const focus = trigger?.dataset.part === 'paper' ? $('future-paper-title') : trigger?.dataset.part === 'bridge' ? $('future-operation') :
+      trigger?.dataset.part === 'trend' ? $('future-trend-title') : $('future-title');
+    (focus || $('future-title')).focus({preventScroll:true});
+    if (focus) {
+      const panel = $('future-dock'), r = focus.getBoundingClientRect(), box = panel.getBoundingClientRect();
+      if (r.bottom > box.bottom) panel.scrollTop += r.bottom-box.bottom+12;
+    }
+    const row = $('future-board').querySelector('.future-row.current');
+    const spot = trigger?.closest('.future-row') ? trigger : row?.querySelector('.future-paper') || $('future-seed');
+    const region = $('future-window');
+    if (spot && screen.matches) {
+      let bounds = region.getBoundingClientRect();
+      const topOfSheet = $('future-dock').getBoundingClientRect().top;
+      if (topOfSheet-bounds.top < 75 || bounds.bottom < 45) {window.scrollBy(0,bounds.top-12); bounds = region.getBoundingClientRect();}
+      const mark = spot.getBoundingClientRect(), visible = Math.max(44,Math.min(bounds.height,topOfSheet-bounds.top));
+      if (mark.top < bounds.top || mark.bottom > bounds.top+visible) region.scrollTop += (mark.top+mark.bottom)/2-bounds.top-visible/2;
+    } else if (spot && !trigger) spot.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  function closeFutureCard() {
+    const goBack = futureOrigin($('future-toggle'));
+    futureState.branch = null; futureState.open = false; renderFutureCard(); updateAddress();
+    goBack?.focus({preventScroll:true});
+  }
+  function renderFuture() {
+    const snap = selectedSnapshot();
+    if (!snap) return;
+    futureState.snapshot = snap.id;
+    if (!snap.branches.has(futureState.branch)) futureState.branch = null;
+    const buttons = $('snapshot-switch'); buttons.replaceChildren();
+    for (const choice of [...data.future.values()].sort((a,b) => a.asOf.localeCompare(b.asOf))) {
+      const label = futureLabel(choice);
+      const b = action(label === choice.asOf ? label : label+' · '+choice.asOf,() => {
+        enterFuture(choice.id,null,false);
+        [...buttons.children].find(el => el.dataset.snapshot === choice.id)?.focus({preventScroll:true});
+      },'snapshot-button');
+      b.dataset.snapshot=choice.id; b.setAttribute('aria-pressed',String(choice.id===snap.id)); buttons.append(b);
+    }
+    $('future-era').textContent = snap.era;
+    const board = $('future-board'), seed = data.nodes.get(data.seed), branches = element('div','future-rows');
+    const root = futureNode('future-seed',t.originNode+' · '+seed.year,seed.label,event=>openFutureCard(null,event.currentTarget));
+    root.id='future-seed';
+    board.replaceChildren(vector('svg',{id:'future-rails',class:'future-rails','aria-hidden':'true'}),root,branches);
+    for (const b of snap.branches.values()) {
+      const row=element('div','future-row'); row.dataset.row=b.id;
+      const open=event=>openFutureCard(b.id,event.currentTarget);
+      const paper=futureNode('future-paper',t.published+' · '+b.paper.date,b.paper.label,open);
+      const bridge=action(b.bridge,open,'future-bridge'); bridge.setAttribute('aria-controls','future-dock');
+      const idea=futureNode('future-idea',b.trend?.status==='observed' ? t.observed : t.proposal,b.outcome,open);
+      idea.classList.toggle('reported',b.trend?.status==='observed');
+      for (const [button,part] of [[paper,'paper'],[bridge,'bridge'],[idea,'outcome']]) {
+        button.dataset.futureBranch=b.id; button.dataset.part=part; row.append(button);
+      }
+      if (b.trend) {
+        const combo=element('div','future-action'), label=action(b.trend.label,open,'future-trend');
+        label.dataset.futureBranch=b.id;label.dataset.part='trend';label.setAttribute('aria-controls','future-dock');
+        bridge.replaceWith(combo);combo.append(label,bridge);
+      }
+      branches.append(row);
+    }
+    futureOrientation(); renderFutureCard();
+  }
+  function enterFuture(snapshotId, branchId, open = false, write = true) {
+    if (!data.future.size) return;
+    mapVisibility(true);
+    futureState.snapshot=snapshotId; const snap=selectedSnapshot();
+    futureState.snapshot=snap.id; futureState.branch=snap.branches.has(branchId) ? branchId : null;
+    futureState.open=open && !!futureState.branch;
+    renderFuture();
+    if (futureState.open) openFutureCard(futureState.branch,null,false);
+    if (write) updateAddress();
+  }
+  function enterHistory(write = true) {
+    const changed = futureState.active;
+    mapVisibility(false);
+    if (changed) { draw(); renderCard(); renderClimate(); reveal(state.active,state.sheet); }
+    if (write) updateAddress();
   }
   // A single station model drives both projections. Horizontal maps group stations by year and
   // line. Vertical maps give each station a reading row beside its track.
@@ -1482,10 +1369,18 @@
   }
   function fragment(view, includeLanguage = state.fragmentLang, includeLayout = state.fragmentLayout) {
     const params = new URLSearchParams();
-    if (view && view.type !== 'crossing') params.set(view.type, view.type === 'story' ? view.index + 1 : view.id);
+    if (futureState.active) {
+      params.set('future',futureState.snapshot);
+      if (futureState.branch) params.set('branch',futureState.branch);
+    } else if (climateState.open && !view) {
+      params.set('climate','');
+      if (climateState.period!=='12') params.set('window',climateState.period);
+      if (climateState.period==='year' && climateState.year) params.set('year',climateState.year);
+      if (climateState.trend) params.set('trend',climateState.trend);
+    } else if (view && view.type !== 'crossing') params.set(view.type, view.type === 'story' ? view.index + 1 : view.id);
     if (includeLanguage) params.set('lang', locale);
     if (includeLayout && state.direction) params.set('layout',state.direction);
-    return params.toString();
+    return params.toString().replace(/^climate=(?=&|$)/,'climate');
   }
   function updateAddress(setting = '') {
     const url = new URL(location.href);
@@ -1601,6 +1496,7 @@
     }
   }
   function show(view, trigger, writeURL = true, focus = true) {
+    if (climateState.open) {climateState.open=false;renderClimate();}
     remember(trigger);
     state.view = view; state.sheet = true;
     if (view.type === 'story') state.storyIndex = view.index;
@@ -1663,9 +1559,12 @@
   }
   function chooseDirection(value, writeURL = true) {
     if (!validLayout(value)) return;
-    const anchor = visibleAnchor(), before = readingDirection();
+    const anchor = futureState.active ? null : visibleAnchor(), before = readingDirection();
     state.direction = value;
-    if (before !== value) redrawAt(anchor);
+    if (before !== value) {
+      if (futureState.active) futureOrientation();
+      else redrawAt(anchor);
+    }
     if (writeURL) updateAddress('layout');
   }
   function translate(next, writeURL = true) {
@@ -1685,13 +1584,42 @@
     } else if (state.view && !(state.view.type === 'node' ? data.nodes : data.edges).has(state.view.id)) state.view = null;
     if (!state.view) state.sheet = false;
     if (!data.nodes.has(state.active) && !data.edges.has(state.active)) state.active = data.seed;
-    renderIntro(); draw(); renderCard(); reveal(state.active, state.sheet);
+    renderIntro(); mapVisibility(futureState.active);
+    if (futureState.active) renderFuture();
+    else { draw(); renderCard(); reveal(state.active, state.sheet); }
     if (writeURL) updateAddress('lang');
   }
   function readAddress(initial = false) {
     const hash = new URLSearchParams(location.hash.slice(1));
     if (validLayout(hash.get('layout'))) { state.fragmentLayout = true; chooseDirection(hash.get('layout'),false); }
     if (hash.has('lang')) { state.fragmentLang = true; translate(hash.get('lang'),false); }
+    const historical = ['node','edge','story'].some(key => hash.has(key));
+    if (hash.has('future') && !historical && data.future.size) {
+      const snapshot = hash.get('future'), branch = hash.get('branch');
+      if (futureState.active && snapshot === futureState.snapshot && branch === futureState.branch) return;
+      enterFuture(snapshot,branch,!!branch,false);
+      if (snapshot !== futureState.snapshot || branch !== futureState.branch) updateAddress();
+      return;
+    }
+    if (futureState.active) enterHistory(false);
+    if (hash.has('future') && !historical && !data.future.size) {
+      climateState.open=false;state.sheet=false;state.active=data.seed;state.view=data.seed?{type:'node',id:data.seed}:null;
+      renderClimate();renderCard();markGraph();reveal(state.active);updateAddress();
+      notice([t.noFuture,data.temporalOmission?t.timeSkip:''].filter(Boolean).join(' '));return;
+    }
+    if (hash.has('climate') && !historical && data.climate.trends.size) {
+      const period=hash.get('window') || '12', requested=hash.get('trend');
+      climateState.period=['6','12','year'].includes(period) ? period : '12';
+      climateState.year=Number(hash.get('year')) || null;
+      openClimate(requested,false,false);
+      if (requested && !data.climate.trends.has(requested)) {notice(t.unknownClimate);updateAddress();}
+      return;
+    }
+    if (hash.has('climate') && !historical && !data.climate.trends.size) {
+      climateState.open=false;state.sheet=false;renderCard();updateAddress();
+      notice([t.unknownClimate,data.temporalOmission?t.timeSkip:''].filter(Boolean).join(' '));return;
+    }
+    if (climateState.open) {climateState.open=false;renderClimate();}
     let view;
     if (hash.has('node') && data.nodes.has(hash.get('node'))) view = {type:'node', id:hash.get('node')};
     else if (hash.has('edge') && data.edges.has(hash.get('edge'))) view = {type:'edge', id:hash.get('edge')};
@@ -1709,6 +1637,18 @@
     } else if (!initial && state.sheet) closeCard(false,false);
   }
   $('chart').addEventListener('click',pickTrack);
+  $('history-toggle').addEventListener('click',() => enterHistory());
+  $('climate-toggle').addEventListener('click',()=>{
+    if (!climateState.open) openClimate(climateState.trend);
+    else {climateState.open=false;renderClimate();updateAddress();}
+  });
+  for (const b of $('climate-periods').children) b.addEventListener('click',()=>{
+    climateState.period=b.dataset.period;renderClimate();updateAddress();
+  });
+  $('climate-year').addEventListener('change',e=>{climateState.year=Number(e.target.value);renderClimate();updateAddress();});
+  $('future-toggle').addEventListener('click',() => enterFuture(futureState.snapshot,futureState.branch,futureState.open));
+  $('future-close').addEventListener('click',closeFutureCard);
+  $('era-button').addEventListener('click',event=>openFutureCard(null,event.currentTarget));
   for (const btn of $('directions').children) btn.addEventListener('click',() => chooseDirection(btn.dataset.layoutChoice));
   $('language').addEventListener('click', () => translate(locale === 'zh' ? 'en' : 'zh'));
   $('seed-control').addEventListener('click', event => openItem('node',data.seed,event.currentTarget));
@@ -1718,6 +1658,18 @@
   $('close').addEventListener('click', () => closeCard());
   window.addEventListener('hashchange', () => readAddress());
   document.addEventListener('keydown', event => {
+    if (futureState.active) {
+      if (event.key === 'Escape' && futureState.open) { event.preventDefault(); closeFutureCard(); }
+      return;
+    }
+    if (climateState.open && event.key==='Escape') {
+      event.preventDefault();
+      const id=climateState.trend;
+      if (id) climateState.trend=null; else climateState.open=false;
+      renderClimate();updateAddress();
+      const b=id && [...$('climate-results').querySelectorAll('[data-climate-trend]')].find(x=>x.dataset.climateTrend===id);
+      (b || $('climate-toggle')).focus({preventScroll:true});return;
+    }
     if (event.key === 'Escape' && state.view && (!screen.matches || state.sheet)) {
       event.preventDefault(); closeCard();
     }
@@ -1726,17 +1678,274 @@
     if (renderFrame || !data.nodes.size) return;
     renderFrame = requestAnimationFrame(() => {
       renderFrame = 0;
+      if (futureState.active) { futureOrientation(); return; }
       if (measuredWidth === $('viewport').clientWidth && measuredDirection === readingDirection()) return;
       redrawAt(visibleAnchor());
     });
   }
-  renderIntro();
+  renderIntro(); mapVisibility(false);
   if (data.nodes.size) {
     draw(); renderCard(); reveal(state.active);
     readAddress(true);
   }
-  if ('ResizeObserver' in window) new ResizeObserver(resized).observe($('viewport'));
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(resized).observe($('viewport'));
+    new ResizeObserver(() => { if (futureState.active) futureRails(); }).observe($('future-board'));
+  }
   window.addEventListener('resize',resized);
+})();
+</script>
+<script id="question-interaction">
+(() => {
+  'use strict';
+  const value = document.getElementById('map-data');
+  let pack;
+  try { pack = JSON.parse(value.textContent); } catch { return; }
+  const app = document.getElementById('application');
+  const nav = document.getElementById('map-switch');
+  if (!app || !nav) return;
+  const dictionaries = {
+    zh:{mode:'问题线路',q:'选一个长期问题',method:'选一个方法或年度关键词',all:'沿所选问题看',diagram:'问题和方法的交会图',hint:'一条线是一个问题。换乘站连接同一种方法回应的多个问题。',sample:'选站看实验或推测',action:'加入了什么',result:'论文测到了什么',proposal:'建议检验什么',unlinked:'查到的关系',open:'还剩什么',sources:'打开依据',related:'在这一站换线',tested:'● 原文实测',guess:'◇ 待检验',none:'○ 未见直接联系',missing:'当前材料没有把这个方法连到所选问题。',select:'选一个有记录的问题',question:'问题',axis:'时间',horizontal:'横向 →',vertical:'纵向 ↓',link:'切换读图方向',control:'切换问题线路',early:'问题从何而来',later:'这一步的原文',choice:'个问题在此换乘'},
+    en:{mode:'Research questions',q:'Choose a lasting question',method:'Choose a method or a trend',all:'Follow this question',diagram:'Questions and methods at their intersections',hint:'Each line follows a question. A transfer connects questions that use the same method.',sample:'Select a station to see the evidence',action:'What changed',result:'What the paper measured',proposal:'What to test',unlinked:'Connection on record',open:'What remains open',sources:'Open the evidence',related:'Change lines here',tested:'● Tested in the paper',guess:'◇ Proposed test',none:'○ No documented link',missing:'The sources on this map give no link between this method and this question.',select:'Choose a question on record',question:'Question',axis:'Time',horizontal:'Horizontal →',vertical:'Vertical ↓',link:'Change reading direction',control:'Switch question lines',early:'Source for the question',later:'Source for this step',choice:'questions meet here'}
+  };
+  const el = (tag,cls,txt) => { const n = document.createElement(tag); if (cls) n.className=cls; if (txt!==undefined) n.textContent=txt; return n; };
+  const svg = (tag,attrs,txt) => { const n=document.createElementNS('http://www.w3.org/2000/svg',tag); for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v); if(txt!==undefined)n.textContent=txt;return n; };
+  const button=(cls,txt,fun)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fun);return b;};
+  const lang=()=>document.documentElement.lang.startsWith('en')?'en':'zh';
+  const map=()=>pack[lang()]||pack;
+  const texts=()=>dictionaries[lang()];
+  const nonempty=x=>typeof x==='string' && x.trim().length>0;
+  const publicURL=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:null;}catch{return null;}};
+  function endDate(s) {
+    if(typeof s!=='string'||!/^\d{4}(-\d{2})?(-\d{2})?$/.test(s))return '';
+    const a=s.split('-').map(Number),y=a[0],m=a[1]??12;
+    if(y<1000||m<1||m>12)return '';
+    const last=new Date(Date.UTC(y,m,0)).getUTCDate(),d=a[2]??last;
+    return d>=1&&d<=last?[y,String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-'):'';
+  }
+  function dataNow(){
+    const sourceList=Array.isArray(map().sources)?map().sources:[];
+    const refs=new Map(sourceList.filter(s=>s&&nonempty(s.id)&&publicURL(s.url)&&endDate(s.date)).map(s=>[s.id,s]));
+    const today=new Date().toISOString().slice(0,10);
+    const validRefs=(ids,cut)=>Array.isArray(ids)&&ids.length&&ids.every(id=>refs.has(id)&&endDate(refs.get(id).date)<=cut);
+    const questions=[], rawQuestions=[], events=new Map(), names=new Map(), conflicts=new Set();
+    for(const raw of Array.isArray(map().problems?.items)?map().problems.items:[]){
+      if(!raw||![raw.id,raw.label,raw.origin].every(nonempty)||rawQuestions.some(q=>q.id===raw.id)||!validRefs(raw.sources,today))continue;
+      const steps=(Array.isArray(raw.steps)?raw.steps:[]).filter(s=>s&&[s.id,s.keyword,s.operation,s.result,s.remaining].every(nonempty)&&['tested','proposal','unlinked'].includes(s.status)&&String(s.date).length===10&&endDate(s.date)===s.date&&s.date<=today&&validRefs(s.sources,s.date)).sort((a,b)=>a.date.localeCompare(b.date));
+      const seen=new Set(),duplicates=new Set();
+      for(const s of steps){if(seen.has(s.id))duplicates.add(s.id);seen.add(s.id);}
+      const unique=steps.filter(s=>!duplicates.has(s.id));
+      for(const s of unique){
+        const k=s.date+'~'+s.id,n=s.keyword.trim();
+        if(names.has(k)&&names.get(k)!==n)conflicts.add(k);else names.set(k,n);
+      }
+      if(unique.length)rawQuestions.push({...raw,steps:unique});
+    }
+    for(const raw of rawQuestions){
+      const steps=raw.steps.filter(s=>!conflicts.has(s.date+'~'+s.id));if(!steps.length)continue;
+      const q={...raw,steps};questions.push(q);
+      for(const s of steps){const k=s.date+'~'+s.id;if(!events.has(k))events.set(k,{key:k,s,uses:[]});events.get(k).uses.push({q,s});}
+    }
+    const transfers=Array.isArray(map().problems?.transfers)?map().problems.transfers:[];
+    return {qs:questions,events:[...events.values()].sort((a,b)=>a.s.date.localeCompare(b.s.date)||a.key.localeCompare(b.key)),refs,transfers,conflicts};
+  }
+  if(!dataNow().qs.length)return;
+  const $=id=>document.getElementById(id);
+  const qsURL=()=>new URL(location.href);
+  const section=el('section','qroom');section.id='problem-workbench';section.hidden=true;
+  const entry=button('question-tab','',()=>activate(true));entry.id='problem-toggle';entry.setAttribute('aria-controls',section.id);
+  nav.prepend(entry);nav.after(section);
+  const controls=el('div','qcontrols');const qLabel=el('label'),mLabel=el('label'),qText=el('span'),mText=el('span');
+  const qSelect=el('select'),mSelect=el('select');qSelect.id='problem-choice';mSelect.id='change-choice';
+  qLabel.append(qText,qSelect);mLabel.append(mText,mSelect);controls.append(qLabel,mLabel);
+  const plot=el('div','qplotwrap'),legend=el('div','qleg'),caption=el('span'),orient=button('text-button','',toggleDirection),keys=el('div','qkeys');
+  keys.setAttribute('role','group');legend.append(caption,orient);const details=el('article','qread');details.id='question-result';section.append(controls,keys,plot,legend,details);
+  let active=false,currentQ='',eventKey='',directMethod=false,orientation=null;
+  const phone=matchMedia('(max-width:600px)');
+  function readLocation(){
+    const u=qsURL(),h=new URLSearchParams(u.hash.slice(1)),from=h.has('question')?h:u.searchParams;
+    currentQ=from.get('question')||'';eventKey=from.get('change')||'';directMethod=from.get('by')==='method';
+    const layout=h.get('layout')||u.searchParams.get('layout');orientation=['horizontal','vertical'].includes(layout)?layout:null;
+  }
+  function otherMap(){const h=new URLSearchParams(location.hash.slice(1));return ['node','edge','story','climate','future'].some(k=>h.has(k));}
+  function writeLocation(){
+    const u=qsURL();
+    for(const k of ['question','change','by'])u.searchParams.delete(k);
+    if(active){u.searchParams.delete('view');u.searchParams.delete('fromQuestion');u.searchParams.delete('fromChange');u.searchParams.set('question',currentQ);if(eventKey)u.searchParams.set('change',eventKey);if(directMethod)u.searchParams.set('by','method');u.hash='';}
+    if(orientation)u.searchParams.set('layout',orientation);
+    try{history.replaceState(null,'',u.href);}catch{
+      const h=new URLSearchParams(active?'':location.hash.slice(1));
+      for(const k of ['question','change','by'])h.delete(k);
+      if(active){h.set('question',currentQ);h.set('change',eventKey);if(directMethod)h.set('by','method');}
+      h.set('lang',lang());if(orientation)h.set('layout',orientation);
+      if(location.hash.slice(1)!==h.toString())location.hash=h.toString();
+    }
+  }
+  function activate(remember){
+    if(!dataNow().qs.length)return;
+    if(!active){const preferred=new URLSearchParams(location.hash.slice(1)).get('layout')||qsURL().searchParams.get('layout');orientation=['horizontal','vertical'].includes(preferred)?preferred:null;}
+    if(!active){const legacy=document.querySelector('dialog[open]');if(legacy?.close)legacy.close();}
+    active=true;app.classList.add('question-active');$('atlas').classList.add('qfocus');section.hidden=false;
+    refresh();if(remember)writeLocation();
+  }
+  function deactivate(remember){
+    if(!active)return;
+    active=false;app.classList.remove('question-active');$('atlas').classList.remove('qfocus');section.hidden=true;entry.setAttribute('aria-pressed','false');
+    if(remember)writeLocation(); window.dispatchEvent(new Event('resize'));
+  }
+  function vertical(){return (orientation|| (phone.matches?'vertical':'horizontal'))==='vertical';}
+  function toggleDirection(){orientation=vertical()?'horizontal':'vertical';$('layout-'+orientation)?.click();refresh();writeLocation();}
+  function choose(q,ev,mode){currentQ=q;eventKey=ev;directMethod=mode;refresh();writeLocation();}
+  qSelect.addEventListener('change',()=>{const id=qSelect.value; if(!directMethod)eventKey='';choose(id,eventKey,directMethod);});
+  mSelect.addEventListener('change',()=>{const val=mSelect.value;choose(currentQ,val,Boolean(val));});
+  function option(sel,val,txt){const o=el('option','',txt);o.value=val;sel.append(o);}
+  function paintGraph(c,q,ev,dict){
+    const v=vertical(),w=plot.clientWidth||620,laneCount=c.qs.length;
+    const used=c.events.filter(e=>e.uses.some(a=>a.s.status!=='unlinked'));
+    if(!used.length){plot.replaceChildren();return;}
+    const laneGap=v?Math.max(23,Math.min(52,(w-74)/Math.max(1,laneCount))):29;
+    const timeGap=v?55:Math.max(94,Math.min(145,(w-50)/Math.max(1,used.length-1)));
+    const near=v?57:39,lead=v?48:52,last=lead+(used.length-1)*timeGap;
+    const lane=i=>near+i*laneGap;
+    const width=v?Math.max(w,lane(laneCount-1)+35):Math.max(w,last+65);
+    const height=v?last+42:lane(laneCount-1)+39;
+    const s=svg('svg',{class:'qplot',width,height,viewBox:'0 0 '+width+' '+height,role:'group','aria-label':dict.diagram});
+    const points=(at,level)=>v?[level,at]:[at,level];
+    const command=(x,y)=>points(x,y).join(' ');
+    const connect=(e)=>e.uses.filter(u=>u.s.status!=='unlinked').map(u=>c.qs.indexOf(u.q));
+    const hubs=used.map((e,i)=>{
+      const idx=connect(e);let center=idx.reduce((a,b)=>a+lane(b),0)/idx.length;
+      if(idx.length>1&&c.qs.some((_,j)=>!idx.includes(j)&&Math.abs(center-lane(j))<14)){
+        const closest=idx.reduce((a,b)=>Math.abs(lane(a)-center)<=Math.abs(lane(b)-center)?a:b);center=lane(closest);
+      }
+      return {e,idx,x:lead+i*timeGap,y:center};
+    });
+    for(const [i,line] of c.qs.entries()){
+      const level=lane(i),color='var(--r'+(i%8)+')';
+      const connected=hubs.filter(h=>h.idx.includes(i));if(!connected.length)continue;
+      const known=[...line.sources.map(id=>endDate(c.refs.get(id)?.date)).filter(Boolean),connected[0].e.s.date].sort()[0];
+      const segment=hubs.filter(h=>h.e.s.date>=known&&h.x<=connected[connected.length-1].x);
+      let d='M'+command(segment[0].x-18,level);
+      for(const h of segment){const changed=h.idx.includes(i);d+=' L'+command(h.x-18,level)+' L'+command(h.x-4,changed?h.y:level)+' L'+command(h.x+4,changed?h.y:level)+' L'+command(h.x+18,level);}
+      s.append(svg('path',{d,class:'qline',stroke:color,'stroke-dasharray':i<8?'none':'6 3','stroke-width':line.id===q.id?3.5:1.8,opacity:line.id===q.id?1:.42}));
+      const [ax,ay]=points(segment[0].x-26,level),start=svg('g',{class:'qstop',role:'button',tabindex:'0','aria-label':line.label});
+      start.append(svg('title',{},line.label),svg('circle',{cx:ax,cy:ay,r:12,fill:'transparent'}),svg('text',{x:ax,y:ay+3,'text-anchor':'middle',class:'qlane'},String(i+1)));
+      const pick=()=>{choose(line.id,'',false);qSelect.focus({preventScroll:true});};
+      start.addEventListener('click',pick);start.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();pick();}});s.append(start);
+    }
+    for(const [hi,h] of hubs.entries()){
+      const [x,y]=points(h.x,h.y),shared=h.idx.length>1,on=h.e.key===ev?.key;
+      const proposal=h.e.uses.filter(k=>k.s.status!=='unlinked').every(k=>k.s.status==='proposal');
+      const g=svg('g',{class:'qstop',role:'button',tabindex:'0','aria-label':h.e.s.date+' '+h.e.s.keyword+', '+h.idx.length+' '+dict.choice,'aria-pressed':String(on)});
+      g.append(svg('title',{},h.e.s.date+' · '+h.e.s.keyword),svg('circle',{cx:x,cy:y,r:16,fill:'transparent'}));
+      if(on)g.append(svg('circle',{cx:x,cy:y,r:12,fill:'none',stroke:'var(--focus)','stroke-width':2}));
+      if(proposal)g.append(svg('path',{d:'M'+x+' '+(y-7)+'l7 7 -7 7 -7 -7z',class:'qring',fill:'var(--surface)',stroke:'var(--r1)','stroke-width':2}));
+      else g.append(svg('circle',{cx:x,cy:y,r:shared?7:5,class:'qring',fill:'var(--surface)',stroke:shared?'var(--ink)':'var(--r'+(h.idx[0]%8)+')','stroke-width':2.4}));
+      if(shared)g.append(svg('circle',{cx:x,cy:y,r:2.8,fill:'var(--ink)'}));
+      const axis=points(h.x,v?7:height-9);
+      s.append(svg('text',{x:axis[0],y:axis[1]+(v?3:0),'text-anchor':v?'start':'middle',class:'qaxis'},h.e.s.date.slice(0,4)));
+      if(on||shared||hubs.length<=4){
+        let nx=x+(v?10:0),ny=y+(v?-12:-15),anchor=v?'start':'middle';
+        if(v && x>w*.48){nx=x-8;anchor='end';}
+        if(!v && hi===0){nx=Math.max(nx-12,5);anchor='start';}
+        if(!v && hi===hubs.length-1){nx=x+(width-x>135?8:-8);anchor=width-x>135?'start':'end';}
+        const label=h.e.s.keyword.length>22?h.e.s.keyword.slice(0,20)+'…':h.e.s.keyword;
+        g.append(svg('text',{x:nx,y:ny,'text-anchor':anchor,class:'qname'},label));
+      }
+      const select=()=>{const match=h.e.uses.find(o=>o.q.id===q.id&&o.s.status!=='unlinked')||h.e.uses.find(o=>o.s.status!=='unlinked');choose(match.q.id,h.e.key,true);};
+      g.addEventListener('click',select);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();mSelect.focus({preventScroll:true});}});s.append(g);
+    }
+    plot.replaceChildren(s);
+    if(active && ev){const pos=hubs.find(h=>h.e.key===ev.key);if(pos){if(v){if(pos.x<plot.scrollTop+15||pos.x>plot.scrollTop+plot.clientHeight-15)plot.scrollTop=pos.x-plot.clientHeight*.5;}else if(pos.x<plot.scrollLeft+15||pos.x>plot.scrollLeft+plot.clientWidth-15)plot.scrollLeft=pos.x-plot.clientWidth*.5;}}
+  }
+  function renderResult(c,q,ev,step,t){
+    details.replaceChildren();
+    const head=el('div','qsummary');head.append(el('strong','',(step?.keyword||ev.s.keyword)+' · '+ev.s.date.slice(0,4)));
+    const status=step?.status||'unlinked',badge=el('span','qstatus',status==='tested'?t.tested:status==='proposal'?t.guess:t.none);badge.dataset.status=status;head.append(badge);details.append(head);
+    if(step){const path=el('div','qjourney');[[t.action,step.operation],[status==='tested'?t.result:status==='proposal'?t.proposal:t.unlinked,step.result],[t.open,step.remaining]].forEach(([title,copy])=>{const box=el('div');box.append(el('small','',title),document.createTextNode(copy));path.append(box);});details.append(path);}
+    else details.append(el('p','',t.missing));
+    const others=ev.uses.filter(u=>u.q.id!==q.id&&u.s.status!=='unlinked');
+    if(others.length){const cross=el('div','qcross');for(const o of others){cross.append(button('',t.related+' · '+o.q.label,()=>{choose(o.q.id,ev.key,true);qSelect.focus({preventScroll:true});}));}details.append(cross);}
+    const transfer=c.transfers.find(item=>item?.step===ev.key);
+    if(transfer){
+      const links=el('div','qcross'),zh=lang()==='zh';
+      const add=(txt,hash)=>{const a=el('a','',txt+' ↗'),u=qsURL();for(const k of ['question','change','by'])u.searchParams.delete(k);u.searchParams.set('fromQuestion',q.id);u.searchParams.set('fromChange',ev.key);u.hash=hash;a.href=u.href;links.append(a);};
+      for(const id of Array.isArray(transfer.historyIds)?transfer.historyIds:[]){
+        const years=map().climate?.years;
+        const year=Array.isArray(years)&&years.find(y=>Array.isArray(y?.trends)&&y.trends.some(x=>x?.id===id));
+        const row=year&&year.trends.find(x=>x?.id===id);
+        if(row)add(year.year+(zh?' AI 圈 · ':' in AI · ')+row.label,'climate&trend='+encodeURIComponent(id));
+      }
+      for(const target of Array.isArray(transfer.routes)?transfer.routes:[]){
+        const stages=map().future?.snapshots,stage=Array.isArray(stages)&&stages.find(x=>x?.id===target?.snapshot);
+        const b=Array.isArray(stage?.branches)&&stage.branches.find(x=>x?.id===target?.branch);
+        if(b)add(stage.asOf+' · '+b.outcome,'future='+encodeURIComponent(stage.id)+'&branch='+encodeURIComponent(b.id));
+      }
+      if(links.childElementCount)details.append(links);
+    }
+    const sources=el('details','qsources');sources.append(el('summary','',t.sources));
+    const upto=ev.s.date, roots=q.sources.filter(id=>endDate(c.refs.get(id)?.date)<=upto);
+    if(roots.length)sources.append(el('p','',q.origin));
+    const ids=[...new Set([...(step?.sources||ev.s.sources),...roots])];
+    for(const id of ids){const ref=c.refs.get(id);if(!ref)continue;const a=el('a','',ref.title+' · '+ref.where+' ↗');a.href=publicURL(ref.url);a.target='_blank';a.rel='noopener noreferrer';sources.append(a);}
+    details.append(sources);
+  }
+  function refresh(){
+    const t=texts(),c=dataNow();entry.textContent=t.mode;entry.setAttribute('aria-pressed',String(active));entry.hidden=!c.qs.length;
+    if(!c.qs.length)return;nav.hidden=false;
+    if(!active)return;
+    const q=c.qs.find(o=>o.id===currentQ)||c.qs[0]; currentQ=q.id;
+    const junction=c.events.filter(e=>e.uses.some(u=>u.q.id===q.id&&u.s.status==='tested')).sort((a,b)=>b.uses.length-a.uses.length)[0];
+    const defaultStep=junction?.s||q.steps.find(s=>s.status==='tested')||q.steps[0];
+    const ev=c.events.find(e=>e.key===eventKey)||c.events.find(e=>e.key===defaultStep.date+'~'+defaultStep.id);eventKey=ev.key;
+    const step=ev.uses.find(x=>x.q.id===q.id)?.s;
+    entry.setAttribute('aria-pressed','true');$('history-toggle').setAttribute('aria-pressed','false');$('future-toggle').setAttribute('aria-pressed','false');
+    section.setAttribute('aria-label',t.mode);qText.textContent=t.q;mText.textContent=t.method;
+    qSelect.replaceChildren();for(const [i,item] of c.qs.entries())option(qSelect,item.id,(i+1)+' · '+item.label);qSelect.value=q.id;
+    keys.replaceChildren();keys.setAttribute('aria-label',t.control);
+    for(const [i,line] of c.qs.entries()){
+      if(!nonempty(line.short))continue;
+      const b=button('qkey',(i+1)+' · '+line.short,()=>{choose(line.id,'',false);qSelect.focus({preventScroll:true});});
+      b.style.setProperty('--track','var(--r'+(i%8)+')');b.title=line.label;b.setAttribute('aria-pressed',String(line.id===q.id));keys.append(b);
+    }
+    keys.hidden=!keys.childElementCount;
+    mSelect.replaceChildren();option(mSelect,'',t.all);for(const e of c.events)option(mSelect,e.key,e.s.date.slice(0,4)+' · '+e.s.keyword);mSelect.value=directMethod?ev.key:'';
+    caption.textContent=t.hint+(c.conflicts.size?(lang()==='zh'?' 名称冲突的站点已跳过。':' Stations with conflicting names were skipped.'):'');orient.textContent=vertical()?t.vertical:t.horizontal;orient.setAttribute('aria-label',t.link);paintGraph(c,q,ev,t);renderResult(c,q,ev,step,t);
+  }
+  ['history-toggle','future-toggle','seed-control','guide'].forEach(id=>$(id)?.addEventListener('click',()=>{
+    deactivate(true);
+    if(id==='history-toggle'){
+      const u=qsURL();u.searchParams.set('view','history');try{history.replaceState(null,'',u.href);}catch{}
+    }
+  },true));
+  function onAddress(){readLocation();if(otherMap()){deactivate(false);return;}if(currentQ)activate(false);else if(!location.hash&&!qsURL().searchParams.has('view'))activate(false);else deactivate(false);}
+  window.addEventListener('popstate',onAddress);window.addEventListener('hashchange',()=>{
+    const h=new URLSearchParams(location.hash.slice(1));
+    if(h.has('question')){readLocation();activate(false);}else if(otherMap()&&active)deactivate(false);
+  });
+  function returnLinks(panel,match){
+    if(!panel||panel.querySelector('.q-return'))return;
+    const c=dataNow(),links=el('div','qcross q-return'),url=qsURL(),from=url.searchParams.get('fromQuestion'),at=url.searchParams.get('fromChange');
+    for(const item of c.transfers.filter(match)){
+      const ev=c.events.find(e=>e.key===item.step);if(!ev)continue;
+      const use=ev.uses.find(o=>o.q.id===from&&ev.key===at&&o.s.status!=='unlinked')||ev.uses.find(o=>o.s.status!=='unlinked');if(!use)continue;
+      const u=qsURL();u.hash='';u.searchParams.delete('fromQuestion');u.searchParams.delete('fromChange');u.searchParams.set('question',use.q.id);u.searchParams.set('change',ev.key);u.searchParams.set('by','method');
+      const l=el('a','',(lang()==='zh'?'问题线路 · ':'Question lines · ')+ev.s.date.slice(0,4)+' '+ev.s.keyword+' ↗');l.href=u.href;links.append(l);
+    }
+    if(links.childElementCount)panel.append(links);
+  }
+  const climateResults=$('climate-results'),futureCopy=$('future-copy');
+  function wireClimate(){const id=climateResults?.querySelector('[data-climate-trend][aria-expanded="true"]')?.dataset.climateTrend;
+    if(id)returnLinks($('climate-detail'),t=>Array.isArray(t?.historyIds)&&t.historyIds.includes(id));}
+  function wireFuture(){const id=document.querySelector('.future-row.current')?.dataset.row,stage=document.querySelector('[data-snapshot][aria-pressed="true"]')?.dataset.snapshot;
+    if(id&&stage)returnLinks(futureCopy,t=>Array.isArray(t?.routes)&&t.routes.some(r=>r?.snapshot===stage&&r.branch===id));}
+  if(climateResults){wireClimate();new MutationObserver(wireClimate).observe(climateResults,{childList:true});}
+  if(futureCopy){wireFuture();new MutationObserver(wireFuture).observe(futureCopy,{childList:true});}
+  new MutationObserver(()=>{refresh();if(active)writeLocation();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  let lastWidth=0;
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(active&&Math.abs(plot.clientWidth-lastWidth)>1){lastWidth=plot.clientWidth;refresh();}}).observe(plot);
+  phone.addEventListener?.('change',()=>{if(active)refresh();});
+  readLocation();refresh();if(!otherMap()&&(currentQ||(!location.hash&&qsURL().searchParams.get('view')!=='history')))activate(false);
 })();
 </script>
 </body>

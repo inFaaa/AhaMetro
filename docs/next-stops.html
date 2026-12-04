@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下一站能做出什么？ · AhaMetro</title>
+  <meta name="author" content="Jinfa Huang">
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="alternate" hreflang="zh-CN" href="next-stops.html">
+  <link rel="alternate" hreflang="en" href="next-stops-en.html">
+</head>
+<body>
+  <header class="site-head"><div class="note-head">
+    <a class="brand" href="index.html">AhaMetro</a>
+    <nav class="language" aria-label="语言">
+      <a lang="zh-CN" hreflang="zh-CN" href="next-stops.html" aria-current="true">中文</a>
+      <a lang="en" hreflang="en" href="next-stops-en.html">EN</a>
+    </nav>
+  </div></header>
+  <main class="note-body"><article>
+<h1>下一站能做出什么？</h1>
+<p>一篇经典论文，一篇刚发表的评测。把时钟分别拨回它们发表那天。 </p>
+<h2>2017 年的 Transformer</h2>
+<p>2017 年，Transformer 把一个序列中任意两个位置直接连上，每层需要比较的位置对随序列长度平方增长。作者在首版结尾提出，对长输入可以试局部注意力。站回当年，一个具体问题是，把一篇长文交给模型，只看附近的词，开头的线索还能不能影响结尾的判断？<a href="https://arxiv.org/pdf/1706.03762v1#page=6">首版表 1，第 6 页</a> · <a href="https://arxiv.org/pdf/1706.03762v1#page=10">首版 §7，第 10 页</a></p>
+<p>到 2020 年，Longformer 已把局部窗口和少数全局位置结合，用来处理长文档。到 2022 年，FlashAttention 走出了另一条路，保留完整注意力，通过减少显存读写来加速。今天如果要做长文问答，可以把关键线索移到窗口外，在同一显存预算下比较这两种做法。<a href="https://arxiv.org/abs/2004.05150">Longformer</a> · <a href="https://arxiv.org/abs/2205.14135">FlashAttention</a></p>
+<p class="note-stops"><a class="text-link" href="maps/transformer.html?lang=zh#future=publication">看 2017 年发表时的路线</a> · <a class="text-link" href="maps/transformer.html?lang=zh#future=2024-02-15">站到 2024 年 Sora 公布那天</a> · <a class="text-link" href="maps/transformer.html?lang=zh#future=today&amp;branch=kernel">看 2026 年的编程 Agent 分支</a></p>
+<p><a class="text-link" href="maps/transformer.html?question=long-clue&amp;change=2020-04-10~longformer&amp;by=method">在 Longformer 换乘站切换“远处线索”和“显存”</a></p>
+<h2>2026 年 12 月的 PrevisWorld</h2>
+<p>以 2026 年 12 月 1 日为观察点。创作者已能把三维草稿送进视频生成器，预演工具的使用者仍提到按导演意图修改动作很费工。PrevisWorld 把三档草稿配上同一创作任务。表 5 的四个后端从粗档到细档都更贴合指令，动作自然度却都下降。比较中草稿和提示都会变。<a href="https://arxiv.org/html/2607.27380v2#S3.SS2">VideoCoCo §3.2</a> · <a href="https://arxiv.org/html/2602.03838v1#S5.SS3.SSS3">PrevizWhiz 访谈 §5.3.3</a> · <a href="https://arxiv.org/html/2612.02018v1#S5.T5">PrevisWorld 表 5</a></p>
+<p>制图者推测，一个值得做的原型是让导演把递杯子推迟一拍，下一镜仍由接杯者拿杯子，演员可以自然地伸手。前提是系统能单独记录交接时刻和持杯人。今天就能试一个对照。给事件编辑器和直接改视频的编辑器相同素材、修改指令和时间预算，盲看交接是否准时、下一镜谁拿杯子、手势是否自然。如果直接改视频也能同样稳定地改对，单独维护事件记录的理由就弱了。这是建议检验的原型。</p>
+<p><a class="text-link" href="maps/transformer.html?lang=zh#future=today&amp;branch=handoff">打开递杯子的方向站</a></p>
+  </article></main>
+</body>
+</html>

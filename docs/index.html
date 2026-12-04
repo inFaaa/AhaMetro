@@ -43,8 +43,9 @@
   <main id="main" class="wrap" tabindex="-1">
     <section class="hero" aria-labelledby="title">
       <div>
-        <h1 id="title"><span data-en="Where did this">这个研究想法，</span><br><span data-en="idea come from?">从哪里来？</span></h1>
-        <p class="hero-lede" data-en="Give AhaMetro one paper. It draws that paper’s own metro map, with five short answers you can open, from where the idea began to what we can learn from it today.">给 AhaMetro 一篇论文，它就为这篇论文画一张地铁图。点开五个短答案，从想法的来路一路读到今天还能借鉴什么。</p>
+        <h1 id="title"><span data-en="Where did this idea start?">这个想法从哪来，</span><br><span data-en="What can it lead to?">下一站能去哪？</span></h1>
+        <p class="hero-lede" data-en="Give AhaMetro one paper. Trace a method on one map and a lasting question on the other. At their junction, see what made the idea possible then.">给 AhaMetro 一篇论文。一张图看技术支线怎样汇合，一张图看一个老问题怎样有了新解。点到同一站，看看为什么恰好在那时做得成。</p>
+        <p><a class="text-link note-zh-entry" href="compare.html">同一篇 Transformer，对照技术子领域与研究问题 ↗</a><a class="text-link note-en-entry" href="compare-en.html">Compare technical subfields and research questions for Transformer ↗</a></p>
       </div>
 
       <figure class="hero-figure">
@@ -75,7 +76,7 @@
     <section id="try" class="band" tabindex="-1" aria-labelledby="try-title">
       <div class="section-head">
         <h2 id="try-title" data-en="Pick a paper">选一篇试读</h2>
-        <p data-en="Open a station for the paper, a line for its source, or a question for a short answer.">点站读论文，点线查出处，也可以从一个问题直接进入。</p>
+        <p data-en="Choose a lasting question. Select a transfer to see what else the same method addressed.">先选一个老问题，点换乘站看同一篇研究还解决了什么。</p>
       </div>
       <div>
         <div class="paper-tabs" role="tablist" aria-label="选择论文" data-aria-en="Choose a paper">
@@ -89,9 +90,15 @@
         <article class="paper-panel" id="panel-transformer" role="tabpanel" aria-labelledby="tab-transformer" tabindex="0">
           <p class="paper-author" data-en="Vaswani et al. · 2017">Vaswani 等 · 2017</p>
           <h3 data-en="How can a translation model train without recurrence?">翻译模型训练时，为什么不必逐词传递状态？</h3>
-          <p class="description" data-en="Early attention models for translation still read the source sentence word by word. Follow the change that lets a Transformer encoder process positions in parallel within a layer.">早期的注意力翻译模型仍要按顺序读入原句。沿线走到 Transformer，看看自注意力怎样让编码器在一层内并行处理各个位置。</p>
+          <p class="description" data-en="Select Longformer to see where distant clues and GPU memory meet.">点 Longformer，看长距离线索与显存这两条问题线怎样相遇。</p>
           <div class="panel-links">
-            <a class="text-link" href="maps/transformer.html?lang=zh" data-paper-link="transformer"><span data-en="Open the Transformer map">打开 Transformer 地图</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link note-zh-entry" href="maps/transformer.html?lang=zh&amp;view=history">子领域线路</a>
+            <a class="text-link note-en-entry" href="maps/transformer.html?lang=en&amp;view=history">Technical subfields</a>
+            <a class="text-link" href="maps/transformer.html?lang=zh" data-paper-link="transformer"><span data-en="Research questions">问题线路</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link note-zh-entry" href="maps/transformer.html?lang=zh#story=3">为什么是 2017 年？</a>
+            <a class="text-link note-en-entry" href="maps/transformer.html?lang=en#story=3">Why 2017?</a>
+            <a class="text-link note-zh-entry" href="maps/transformer.html?lang=zh#future=today">未来的路 ★</a>
+            <a class="text-link note-en-entry" href="maps/transformer.html?lang=en#future=today">Future routes ★</a>
             <a class="source" href="https://arxiv.org/pdf/1706.03762#page=6"><span data-en="Original paper, §4">论文原文 §4</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </article>
@@ -100,7 +107,13 @@
           <h3 data-en="Why did adding layers raise the training error?">为什么网络更深，训练误差却更高？</h3>
           <p class="description" data-en="On CIFAR-10, a 56-layer plain network had higher training error than a 20-layer one. Follow the shortcut and see how adding the input back changes the function each block learns.">在 CIFAR-10 上，56 层普通网络的训练误差高过 20 层。沿着捷径走一遍，看看把输入加回来以后，每个块要学的函数发生了什么变化。</p>
           <div class="panel-links">
-            <a class="text-link" href="maps/resnet.html?lang=zh" data-paper-link="resnet"><span data-en="Open the ResNet map">打开 ResNet 地图</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link note-zh-entry" href="maps/resnet.html?lang=zh&amp;view=history">子领域线路</a>
+            <a class="text-link note-en-entry" href="maps/resnet.html?lang=en&amp;view=history">Technical subfields</a>
+            <a class="text-link" href="maps/resnet.html?lang=zh" data-paper-link="resnet"><span data-en="Research questions">问题线路</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link note-zh-entry" href="maps/resnet.html?lang=zh#story=3">为什么是 2015 年？</a>
+            <a class="text-link note-en-entry" href="maps/resnet.html?lang=en#story=3">Why 2015?</a>
+            <a class="text-link note-zh-entry" href="maps/resnet.html?lang=zh#future=today">未来的路 ★</a>
+            <a class="text-link note-en-entry" href="maps/resnet.html?lang=en#future=today">Future routes ★</a>
             <a class="source" href="https://arxiv.org/pdf/1512.03385#page=1"><span data-en="Original paper, Fig. 1">论文原文 图 1</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </article>
@@ -113,14 +126,16 @@
             <li><a href="maps/transformer.html?lang=zh#story=4" data-story="4"><span class="stop" aria-hidden="true">4</span><span data-en="What was a plausible next step at publication?">站在发表当年，下一步能做什么？</span></a></li>
             <li><a href="maps/transformer.html?lang=zh#story=5" data-story="5"><span class="stop" aria-hidden="true">5</span><span data-en="What does later evidence teach us today?">有了后来的证据，今天能借鉴什么？</span></a></li>
           </ol>
+          <a class="text-link note-zh-entry" href="next-stops.html">经典论文和刚发的论文，怎样往前看？</a>
+          <a class="text-link note-en-entry" href="next-stops-en.html">How does a forecast change for a new paper?</a>
         </div>
       </div>
     </section>
 
     <section id="watch" class="band" tabindex="-1" aria-labelledby="watch-title">
       <div class="section-head">
-        <h2 id="watch-title" data-en="Watch a map in use">看一次走图</h2>
-        <p data-en="Each recording follows one paper and includes Chinese and English captions.">每段实录跟读一篇论文，自带中英字幕。</p>
+        <h2 id="watch-title" data-en="Watch a history-map walkthrough">看一次来路图实录</h2>
+        <p data-en="Each recording follows a connection to its original paper. Both include Chinese and English captions.">每段实录沿一条连线翻到原论文，自带中英字幕。</p>
         <label class="film-choice"><span data-en="Recording">选择录屏</span>
           <select id="film-choice"><option value="transformer">Transformer</option><option value="resnet">ResNet</option></select>
         </label>

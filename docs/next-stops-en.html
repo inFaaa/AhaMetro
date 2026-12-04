@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What can someone build next? · AhaMetro</title>
+  <meta name="author" content="Jinfa Huang">
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="alternate" hreflang="zh-CN" href="next-stops.html">
+  <link rel="alternate" hreflang="en" href="next-stops-en.html">
+</head>
+<body>
+  <header class="site-head"><div class="note-head">
+    <a class="brand" href="index.html?lang=en">AhaMetro</a>
+    <nav class="language" aria-label="Language">
+      <a lang="zh-CN" hreflang="zh-CN" href="next-stops.html">中文</a>
+      <a lang="en" hreflang="en" href="next-stops-en.html" aria-current="true">EN</a>
+    </nav>
+  </div></header>
+  <main class="note-body"><article>
+<h1>What can someone build next?</h1>
+<p>Two papers, two points in time. </p>
+<h2>Transformer in 2017</h2>
+<p>In 2017, the number of pairs in full attention grew with the square of sequence length. The authors proposed local attention for long inputs. A question they could ask then was whether an early clue still affected the answer at the end. <a href="https://arxiv.org/pdf/1706.03762v1#page=6">First version, Table 1</a> · <a href="https://arxiv.org/pdf/1706.03762v1#page=10">Section 7</a></p>
+<p>Longformer combined local windows with selected global positions for long documents in 2020. FlashAttention kept full attention and reduced memory traffic in 2022. Today, a reader can move the decisive clue outside the local window and compare the two approaches under the same memory budget. <a href="https://arxiv.org/abs/2004.05150">Longformer</a> · <a href="https://arxiv.org/abs/2205.14135">FlashAttention</a></p>
+<p class="note-stops"><a class="text-link" href="maps/transformer.html?lang=en#future=publication">At publication in 2017</a> · <a class="text-link" href="maps/transformer.html?lang=en#future=2024-02-15">At the Sora announcement in 2024</a> · <a class="text-link" href="maps/transformer.html?lang=en#future=today&amp;branch=kernel">At the coding-agent branch in 2026</a></p>
+<p><a class="text-link" href="maps/transformer.html?lang=en&amp;question=long-clue&amp;change=2020-04-10~longformer&amp;by=method">Change from distant clues to GPU memory at Longformer</a></p>
+<h2>PrevisWorld in December 2026</h2>
+<p>Take December 1, 2026 as the starting point. VideoCoCo already turned a rough 3D draft into video. Filmmakers in the PrevizWhiz study described how hard it was to match a specific intent. In PrevisWorld, all four generators followed instructions better with the detailed draft than with the rough draft. All four scored lower on natural motion. Both the drafts and prompts varied. <a href="https://arxiv.org/html/2607.27380v2#S3.SS2">VideoCoCo, section 3.2</a> · <a href="https://arxiv.org/html/2602.03838v1#S5.SS3.SSS3">PrevizWhiz interviews</a> · <a href="https://arxiv.org/html/2612.02018v1#S5.T5">PrevisWorld, Table 5</a></p>
+<p>The map maker proposes an editor that lets a director delay a cup handoff by one beat. The recipient still holds the cup after the cut. The actor has room to reach for it naturally. This requires a way to store handoff time and cup ownership separately. Give this editor and a direct video editor the same footage, request, and time budget. Ask blind viewers to judge timing, ownership, and motion. Equal results weaken the case for storing the event separately.</p>
+<p><a class="text-link" href="maps/transformer.html?lang=en#future=today&amp;branch=handoff">Open the handoff branch</a></p>
+  </article></main>
+</body>
+</html>
