@@ -6,7 +6,7 @@
 
 [打开 AhaMetro、试走一站](https://infaaa.github.io/AhaMetro/?lang=zh) · [下载技能](https://github.com/inFaaa/AhaMetro/releases/latest/download/aha-metro.zip)
 
-<a href="https://infaaa.github.io/AhaMetro/?lang=zh"><img src="https://infaaa.github.io/AhaMetro/media/interchange-1200.webp" width="720" alt="两份旧论文各伸出一条轨道，在同一站台会合。点图进入 AhaMetro。"></a>
+<a href="https://infaaa.github.io/AhaMetro/?lang=zh"><img src="https://infaaa.github.io/AhaMetro/media/interchange-1200.webp?v=43623f8a73d3" width="720" alt="两份旧论文各伸出一条轨道，在同一站台会合。点图进入 AhaMetro。"></a>
 
 ## 先看全线
 

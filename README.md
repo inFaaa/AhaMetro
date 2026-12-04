@@ -6,7 +6,7 @@ Give your agent a paper. Follow one line through the methods the authors used. C
 
 [Explore AhaMetro](https://infaaa.github.io/AhaMetro/) · [Download the skill](https://github.com/inFaaa/AhaMetro/releases/latest/download/aha-metro.zip)
 
-<a href="https://infaaa.github.io/AhaMetro/"><img src="https://infaaa.github.io/AhaMetro/media/interchange-1200.webp" width="720" alt="Two papers send tracks to the same station. Open AhaMetro."></a>
+<a href="https://infaaa.github.io/AhaMetro/"><img src="https://infaaa.github.io/AhaMetro/media/interchange-1200.webp?v=43623f8a73d3" width="720" alt="Two papers send tracks to the same station. Open AhaMetro."></a>
 
 ## Explore a map
 
