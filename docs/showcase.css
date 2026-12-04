@@ -51,6 +51,7 @@ svg { display: block; }
 .language { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 20px; padding: 2px; }
 .language a { min-width: 40px; min-height: 31px; padding: 4px 9px; display: grid; place-items: center; color: var(--muted); font-size: 13px; font-weight: 600; border-radius: 18px; line-height: 1.2; }
 .language a[aria-current="true"] { color: var(--navy); background: var(--light-blue); }
+.language a[aria-current="true"] { display: none; }
 .language a:hover { color: var(--blue); }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(335px, .98fr); align-items: center; gap: clamp(38px, 7vw, 96px); padding-block: clamp(40px, 6.1vw, 82px) clamp(40px, 5.3vw, 71px); }

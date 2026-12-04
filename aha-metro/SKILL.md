@@ -1,13 +1,13 @@
 ---
 name: aha-metro
-description: Trace a paper through specific methods, shared research questions, and dated AI trends on an interactive subway map. 以技术子领域画线路，看方法怎样汇合、分开，再切到问题和年度趋势。
+description: Trace a paper through specific methods, shared research questions, and dated AI trends on an interactive subway map.
 ---
 
 # AhaMetro
 
 [中文完整指南](references/workflow.zh.md) · [Open the example and reusable map](assets/lineage-map.html)
 
-A paper link, identifier, or PDF is enough. Return one interactive HTML file per paper. Give readers an entry by technical subfield and an entry by research question. Link the history view with `?view=history`. Use the reader’s language. For a bilingual map, keep the controls, sources, and evidence equivalent.
+A paper link, identifier, or PDF is enough. Return one interactive HTML file per paper. Give readers an entry by technical subfield and an entry by research question. Link the history view with `?view=history`. Use the requested language. A bilingual map opens in English and links to its Chinese view. For a bilingual map, keep the controls, sources, and evidence equivalent.
 
 ## Read one junction in two ways
 

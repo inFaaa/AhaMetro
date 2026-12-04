@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
-<title>AhaMetro · 灵感地铁</title>
+<title>AhaMetro</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -288,7 +288,7 @@
       <div class="guide" id="guide" role="group" hidden><button type="button" class="story-toggle" id="story-toggle" aria-controls="dock" hidden><span id="story-label"></span><span class="arr" aria-hidden="true">→</span></button></div>
     </div>
   </header>
-  <noscript>请启用 JavaScript 查看交互图。 Enable JavaScript to open the interactive map.</noscript>
+  <noscript>Enable JavaScript to open the interactive map.</noscript>
   <p id="notice" class="notice" role="status" hidden></p>
   <div id="application" hidden>
     <div id="map-switch" class="map-switch" role="group" hidden><button type="button" id="history-toggle" aria-controls="history-pane"></button><button type="button" id="future-toggle" aria-controls="future-pane"></button></div>
@@ -591,7 +591,7 @@
   }
   const initialHash = new URLSearchParams(location.hash.slice(1));
   const initialQuery = new URLSearchParams(location.search);
-  let locale = (initialHash.get('lang') || initialQuery.get('lang')) === 'en' ? 'en' : 'zh';
+  let locale = (initialHash.get('lang') || initialQuery.get('lang')) === 'zh' ? 'zh' : 'en';
   let t = words[locale], packs, data;
   function notice(message) { $('notice').textContent = message; $('notice').hidden = !message; }
   try {
@@ -681,7 +681,7 @@
     for (const [id, value] of Object.entries({brand:t.brand, title:data.title || t.brand, question:data.question, 'story-label':guideLabel,
       'seed-label':t.seed, 'seed-name':data.nodes.get(data.seed)?.label || '', 'layout-horizontal':t.horizontal, 'layout-vertical':t.vertical, hint:t.hint, previous:'← ' + t.previous, next:t.next + ' →',
       'survey-label':t.survey, 'outlook-label':t.outlook})) $(id).textContent = value;
-    $('language').textContent = locale === 'zh' ? 'English' : '中文';
+    $('language').textContent = locale === 'zh' ? 'English' : '简体中文';
     $('language').lang = locale === 'zh' ? 'en' : 'zh-CN';
     $('language').setAttribute('aria-label', t.locale); $('language').hidden = packs.size < 2;
     $('directions').setAttribute('aria-label',t.direction);

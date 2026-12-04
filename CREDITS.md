@@ -1,5 +1,7 @@
 # Credits
 
+[简体中文](CREDITS.zh-CN.md)
+
 Jinfa Huang and the AhaMetro contributors release the original code and skill under the [Apache License 2.0](LICENSE).
 
 The showcase uses Hanken Grotesk. The font comes with its own [SIL Open Font License](docs/media/Hanken-OFL.txt). The page design draws on [Wenhao Chai’s research site](https://wenhaochai.com/).

@@ -1,4 +1,4 @@
 interface:
-  display_name: "AhaMetro · 灵感地铁"
+  display_name: "AhaMetro"
   short_description: "Trace a paper through technical subfields and shared questions"
   default_prompt: "Use $aha-metro on this paper. Build an interactive map of its technical subfields, shared questions, and future directions."

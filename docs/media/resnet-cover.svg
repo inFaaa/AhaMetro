@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#1a3e36"/>
+  <g fill="none" stroke-width="7" stroke-linecap="round">
+    <path d="M0 264h800" stroke="#9fddc7"/>
+    <path d="M112 264h48q15 0 29-14l64-64q14-14 34-14h219q18 0 33 15l63 63q14 14 32 14h57" stroke="#ffba87"/>
+  </g>
+  <g fill="#1a3e36" stroke="#ddf4e9" stroke-width="5"><circle cx="153" cy="264" r="10"/><circle cx="398" cy="172" r="10"/><circle cx="635" cy="264" r="13"/></g>
+  <g fill="#f5faf9" font-family="system-ui,sans-serif"><text x="43" y="98" font-size="49" font-weight="620">ResNet</text><text x="142" y="346" font-size="24">x</text><text x="379" y="136" font-size="24">F(x)</text><text x="577" y="346" font-size="24">F(x) + x</text></g>
+</svg>
