@@ -16,7 +16,7 @@
 
 | 字段 | 内容 |
 | --- | --- |
-| `title`, `question`, `seed` | 标题、读者的一个问题、入口站 ID |
+| `title`, `question`, `seed` | 标题、论文作者实际研究的问题、入口站 ID |
 | `lanes[]` | `id, label`。用 `label` 写「长文档稀疏注意力」这类子领域 |
 | `nodes[]` | `id, label, year, lane, title, authors, change, sources`。`year` 用整数，`lane` 引用线路 ID。`choice` 写作者自己的设计选择 |
 | `edges[]` | `id, from, to, kind, label, why, sources`。`from` 和 `to` 引用站点 ID。`delta` 写「＋输入」这类短操作 |
@@ -98,7 +98,7 @@
 
 每条问题包含 `id, label, origin, sources, steps`。可选的 `short` 用于图例上的短线名。每一步包含 `id, date, keyword, status, operation, result, remaining, sources`。实测用 `tested`，待试用 `proposal`，无已知联系用 `unlinked`。每个来源在这一步的日期前或当天已公开。
 
-在 `problems.transfers[]` 中填写 `{step: "YYYY-MM-DD~STEP", historyIds: ["TREND"], routes: [{snapshot: "today", branch: "BRANCH"}]}`。使用同一份地图中的 ID。两条问题线在同一工作换乘时，两个步骤的 `id`、`date` 和站名 `keyword` 三项都须相同。各条线可以在 `result` 和 `remaining` 中分别写自己的发现。用 `?question=ID` 打开一条问题线路，`?view=history` 打开方法谱系。
+在 `problems.transfers[]` 中填写 `{step: "YYYY-MM-DD~STEP", historyIds: ["TREND"], routes: [{snapshot: "today", branch: "BRANCH"}]}`。使用同一份地图中的 ID。两条问题线在同一工作换乘时，两个步骤的 `id`、`date` 和站名 `keyword` 三项都须相同。各条线可以在 `result` 和 `remaining` 中分别写自己的发现。用 `?view=atlas&question=ID` 打开一条问题线路，`?view=history` 打开方法谱系。
 
 ## 采用与灵感
 

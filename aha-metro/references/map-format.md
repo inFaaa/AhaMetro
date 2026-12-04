@@ -18,7 +18,7 @@ The [complete Transformer example](../examples/transformer.json) connects a rese
 
 | Key | Contents |
 | --- | --- |
-| `title`, `question`, `seed` | Short title, one reader question, entry station ID |
+| `title`, `question`, `seed` | Short title, the question the paper investigated, entry station ID |
 | `lanes[]` | `id, label`. Use a technical subfield such as sparse document attention for the label |
 | `nodes[]` | `id, label, year, lane, title, authors, change, sources`; add `choice` for the paper’s own decision |
 | `edges[]` | `id, from, to, kind, label, why, sources`; use `delta` for the short operation on the line |

@@ -4,6 +4,8 @@
 
 ## Research
 
+Read the introduction and one experiment or argument. Write the paper’s own question in `question`. Give each line a question in `label` and a concrete starting point in `origin`. In ResNet Figure 1, a plain 56-layer network made more training errors than a 20-layer network. Use training error for that question. Use test error for a separate question about new images. Label a cross-domain analogy as an extension.
+
 Choose lasting questions in the paper’s field. Distinguish their success conditions. Find an original paper that documents each problem. Reuse a question ID across studies when its meaning stays the same.
 
 For AI, survey the broader AI and deep learning community before relating its yearly themes to the seed. Look for two dated, independent signals per theme when available. Record how you selected the themes. Keep gaps visible.

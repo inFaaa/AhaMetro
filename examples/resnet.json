@@ -1,7 +1,7 @@
 {
   "zh": {
     "title": "ResNet 的方法地铁图",
-    "question": "多加几层，为什么连训练集都学得更差？",
+    "question": "同一批训练图像上，56 层普通网络比 20 层错得更多。让每组卷积只学对输入的修正，能让深网更容易训练吗？",
     "seed": "resnet",
     "lanes": [
       {
@@ -1074,8 +1074,8 @@
       "items": [
         {
           "id": "deep-train",
-          "label": "多加几层，为什么反而难学？",
-          "origin": "相同训练集上，更深的平直网络会有更高训练误差。",
+          "label": "在同一批训练图像上，为什么更深的网络反而错得更多？",
+          "origin": "在 CIFAR-10 上，56 层普通网络的训练误差高于 20 层。要判断捷径是否让网络更容易训练，先看训练集上的误差曲线。",
           "sources": [
             "q-r-block"
           ],
@@ -1086,7 +1086,7 @@
               "keyword": "残差短接",
               "status": "tested",
               "operation": "给输入一条绕过两层卷积的直路。",
-              "result": "同为 34 层，ImageNet 验证错误率从 28.54% 降到 25.03%。",
+              "result": "在 ImageNet 的同深度对照里，图 4 显示 34 层残差网的训练误差低于 34 层普通网。表 2 另报验证错误率。",
               "remaining": "更多层也能改善新数据上的结果吗？",
               "sources": [
                 "q-r-train",
@@ -1099,19 +1099,19 @@
               "keyword": "预激活",
               "status": "tested",
               "operation": "把归一化和激活移到权重层之前。",
-              "result": "164 层模型的 CIFAR-10 测试错误率从 5.93% 降到 5.46%。",
+              "result": "后作将激活移到卷积之前，比较不同深度的训练曲线。它另报 164 层模型的测试错误率从 5.93% 降至 5.46%。",
               "remaining": "操作换位置和泛化改善各贡献多少？",
               "sources": [
                 "q-r-preact"
               ]
             }
           ],
-          "short": "训练退化"
+          "short": "深度与训练误差"
         },
         {
           "id": "generalize",
-          "label": "训练得动，泛化也更好吗？",
-          "origin": "原作者发现 1202 层已能拟合训练集，测试误差却高于 110 层。",
+          "label": "深网已经拟合了训练集，再加深还能认准新图像吗？",
+          "origin": "在 CIFAR-10 上，1202 层残差网能拟合训练图像，却比 110 层残差网分错更多测试图像。这条线只追踪未参与训练的图像。",
           "sources": [
             "ns-res-seed-reg"
           ],
@@ -1142,12 +1142,12 @@
               ]
             }
           ],
-          "short": "泛化"
+          "short": "新图像上的错误率"
         },
         {
           "id": "signal",
-          "label": "信号能穿过几百层吗？",
-          "origin": "深层网络需要一条可持续传递输入的路径。",
+          "label": "跨过几百层，输入和梯度还有一条直达的路吗？",
+          "origin": "一个残差块把输入加回输出。把这些块串起来，前向的输入和反向的梯度各要经过哪些操作？",
           "sources": [
             "ns-res-seed-add"
           ],
@@ -1191,12 +1191,12 @@
               ]
             }
           ],
-          "short": "信号传递"
+          "short": "输入和梯度的直通路径"
         },
         {
           "id": "budget",
-          "label": "训练能更省，还保留深度吗？",
-          "origin": "深模型的每次参数更新要运行很多层。",
+          "label": "训练时少算一些层，测试时还能分得一样准吗？",
+          "origin": "每一批图像都经过全部残差块会花时间。比较训练时间和同一测试集的分类错误率，看跳算部分层的代价。",
           "sources": [
             "q-r-stoch"
           ],
@@ -1215,12 +1215,12 @@
               ]
             }
           ],
-          "short": "训练成本"
+          "short": "省下训练时间"
         },
         {
           "id": "search",
-          "label": "哪些位置值得放短接？",
-          "origin": "ResNet 选择了一种短接布局。换一组位置还能不能迁移，是另一道题。",
+          "label": "固定深度和捷径条数，把捷径放在哪里最管用？",
+          "origin": "ResNet 在每组卷积外放一条捷径。要单独检验位置的作用，可以保持网络深度和捷径条数相同，再比较验证错误率。",
           "sources": [
             "ns-res-seed-add"
           ],
@@ -1253,7 +1253,7 @@
               ]
             }
           ],
-          "short": "短接布局"
+          "short": "捷径的位置"
         }
       ],
       "transfers": [
@@ -1381,7 +1381,7 @@
   },
   "en": {
     "title": "The ResNet lineage",
-    "question": "Why can adding layers make a network fit even its training data worse?",
+    "question": "A plain 56-layer network made more training errors than a 20-layer one. Can deep networks fit the data better if each block learns a correction to its input?",
     "seed": "resnet",
     "lanes": [
       {
@@ -2454,8 +2454,8 @@
       "items": [
         {
           "id": "deep-train",
-          "label": "Why can extra layers make training harder?",
-          "origin": "A deeper plain network can have higher training error on the same data.",
+          "label": "Why does the deeper network make more mistakes on the same training images?",
+          "origin": "On CIFAR-10, a plain 56-layer network had higher training error than a 20-layer network. The training curves show whether shortcuts help a deeper model fit the data.",
           "sources": [
             "q-r-block"
           ],
@@ -2466,7 +2466,7 @@
               "keyword": "Residual skips",
               "status": "tested",
               "operation": "Let the input bypass two convolutional layers.",
-              "result": "At 34 layers, ImageNet validation error fell from 28.54% to 25.03%.",
+              "result": "On ImageNet, Figure 4 shows lower training error for the 34-layer residual network than for the plain 34-layer network. Table 2 reports validation error separately.",
               "remaining": "Do more layers also help on new examples?",
               "sources": [
                 "q-r-train",
@@ -2479,19 +2479,19 @@
               "keyword": "Pre-activation",
               "status": "tested",
               "operation": "Move normalization and activation before the weight layers.",
-              "result": "CIFAR-10 test error fell from 5.93% to 5.46% at 164 layers.",
+              "result": "The follow-up moved activation before convolution and compared training curves at several depths. It also reported a drop in test error from 5.93% to 5.46% at 164 layers.",
               "remaining": "How much of the gain comes from easier training?",
               "sources": [
                 "q-r-preact"
               ]
             }
           ],
-          "short": "Training depth"
+          "short": "Depth and training error"
         },
         {
           "id": "generalize",
-          "label": "Does a trainable deeper network generalize better?",
-          "origin": "The 1,202-layer network fit its training data but had higher test error than the 110-layer network.",
+          "label": "Once a network fits the training images, do more layers help it classify new images?",
+          "origin": "The 1,202-layer residual network fit CIFAR-10 training images but made more test errors than the 110-layer network. This line follows performance on unseen images.",
           "sources": [
             "ns-res-seed-reg"
           ],
@@ -2522,12 +2522,12 @@
               ]
             }
           ],
-          "short": "Generalization"
+          "short": "Errors on new images"
         },
         {
           "id": "signal",
-          "label": "Can a signal travel through hundreds of layers?",
-          "origin": "Deep stacks need a path that can carry the input forward.",
+          "label": "Can inputs and gradients travel directly through hundreds of layers?",
+          "origin": "One residual block adds its input back to the output. Follow the operations on that path as inputs travel forward and gradients travel backward across blocks.",
           "sources": [
             "ns-res-seed-add"
           ],
@@ -2571,12 +2571,12 @@
               ]
             }
           ],
-          "short": "Signal paths"
+          "short": "Paths for inputs and gradients"
         },
         {
           "id": "budget",
-          "label": "Can training cost less while the final network stays deep?",
-          "origin": "Each update in a deep network runs many layers.",
+          "label": "Can the model skip layers during training and still classify test images as well?",
+          "origin": "Running every block on each batch takes time. Compare training time and classification error on the same test set when training skips some blocks.",
           "sources": [
             "q-r-stoch"
           ],
@@ -2595,12 +2595,12 @@
               ]
             }
           ],
-          "short": "Training cost"
+          "short": "Time spent on training"
         },
         {
           "id": "search",
-          "label": "Where does a shortcut earn its place?",
-          "origin": "ResNet chose a shortcut layout. A different layout can be tested for transfer.",
+          "label": "With depth and shortcut count fixed, which shortcut positions reduce error?",
+          "origin": "ResNet placed shortcuts around groups of convolutions. A proposed test moves the same number of shortcuts in a fixed network and compares validation error.",
           "sources": [
             "ns-res-seed-add"
           ],
@@ -2633,7 +2633,7 @@
               ]
             }
           ],
-          "short": "Shortcut layout"
+          "short": "Shortcut positions"
         }
       ],
       "transfers": [

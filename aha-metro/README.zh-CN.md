@@ -22,4 +22,4 @@
 
 在 [Transformer 方法图](assets/lineage-map.html?lang=zh&view=history#edge=resnet-transformer)上查一条捷径的来源，到 [Longformer](assets/lineage-map.html?lang=zh&question=long-clue&change=2020-04-10~longformer&by=method) 换一道老问题，或拨回 [2017 年 6 月](assets/lineage-map.html?lang=zh#future=publication) 看当时能试什么。
 
-打开 HTML 就是全图。沿一条问题线看几篇论文怎样回答同一个问题，或切到「方法谱系」，看后作从前作借了什么。点「逐站读」，还能走到发表年和调研年，看看同期进展与二三十年前的老办法怎样接上。[未来的路](references/outlook.zh.md) · [Apache 2.0 许可证](LICENSE)
+打开 HTML 先看全线总览。分岔颜色对应不同的技术选择，虚线表示待验证的连接。沿一条问题线看几篇论文怎样回答同一个问题，或切到「方法谱系」，看后作从前作借了什么。点「逐站读」，还能走到发表年和调研年，看看同期进展与二三十年前的老办法怎样接上。[未来的路](references/outlook.zh.md) · [Apache 2.0 许可证](LICENSE)

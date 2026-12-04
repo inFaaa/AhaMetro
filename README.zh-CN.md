@@ -12,12 +12,12 @@
 
 | 论文 | 从这里上车 |
 | --- | --- |
-| Transformer | [打开 Transformer 全图](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&view=atlas) |
-| ResNet | [打开 ResNet 全图](https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=zh&view=atlas) |
+| Transformer | [打开 Transformer 全图](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&overview=1) |
+| ResNet | [打开 ResNet 全图](https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=zh&overview=1) |
 
 在每一站，都能翻到相关的那段原文。我受费曼学习法启发，喜欢带着几道老问题看新方法。比如 Longformer，一次设计同时回应了「长文开头的线索能传多远」和「显存能不能装下整篇文章」。[在这一站换乘](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&question=long-clue&change=2020-04-10~longformer&by=method)
 
-直接打开 HTML 就是全图，离线也能读。沿一条问题线看几篇论文，也可以切到「方法谱系」追一项技术。选站就能翻到相关原文。「逐站读」把你带回发表那年，再看今天能试什么。比如沿[显存问题](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&question=memory&change=2026-12-04~cuda&by=method)往前走，可以看今天写内核的 Agent 能向一个 1999 年的算法借哪一步。
+直接打开 HTML 就能看到方法交会、再分开的全线总览，离线也能读。有据的技术分岔用不同颜色，尚待检验的连接用虚线。沿一条问题线看几篇论文，也可以切到「方法谱系」追一项技术。选站就能翻到相关原文。「逐站读」把你带回发表那年，再看今天能试什么。比如沿[显存问题](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&question=memory&change=2026-12-04~cuda&by=method)往前走，可以看今天写内核的 Agent 能向一个 1999 年的算法借哪一步。
 
 ## 给自己的论文画图
 

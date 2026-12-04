@@ -1,7 +1,7 @@
 {
   "zh": {
     "title": "Transformer 的方法地铁图",
-    "question": "翻译模型怎样摆脱逐词传递的隐藏状态？",
+    "question": "机器翻译能否去掉逐词递推，在训练时并行处理一句话里的词，同时保持译文质量？",
     "seed": "transformer",
     "lanes": [
       {
@@ -206,7 +206,7 @@
         "sources": [
           "f-tile"
         ],
-        "delta": "换分块计算"
+        "delta": "分块计算，少读写显存"
       },
       {
         "id": "resnet-transformer",
@@ -227,7 +227,7 @@
         "to": "longformer",
         "kind": "build",
         "label": "把全连接注意力换成局部窗口和全局位置",
-        "delta": "换稀疏连接",
+        "delta": "少算词对",
         "why": "Longformer 首版 §1 直接指出 Transformer 自注意力的平方开销。它改变词对之间的连接，保留局部窗口与少数全局位置。",
         "sources": [
           "yr-t-2004-05150"
@@ -1106,8 +1106,8 @@
       "items": [
         {
           "id": "long-clue",
-          "label": "能用上开头那条线索吗？",
-          "origin": "长句翻译会丢掉词与词之间的联系。",
+          "label": "翻译长句时，怎样找到与当前译词相关的远处源词？",
+          "origin": "早期翻译模型把整句压进一个向量，句子越长越难译。沿这条线看，一个译词怎样取得远处的源词信息。",
           "sources": [
             "q-t-align"
           ],
@@ -1130,7 +1130,7 @@
               "keyword": "自注意力",
               "status": "tested",
               "operation": "同一层里，任意两个输入词直接相连。",
-              "result": "表 1 的最长路径缩为一步。翻译结果见表 2。",
+              "result": "表 1 说明两个输入词只隔一步。表 2 报告整体翻译质量，单条远距线索的作用仍需另测。",
               "remaining": "句长翻倍，位置对增至四倍。",
               "sources": [
                 "t-cost",
@@ -1150,12 +1150,12 @@
               ]
             }
           ],
-          "short": "长程线索"
+          "short": "长句中的远距取词"
         },
         {
           "id": "memory",
-          "label": "长输入怎样放进显存？",
-          "origin": "完整注意力需要比较所有位置对。",
+          "label": "文档变长后，怎样算注意力才放得进 GPU 显存？",
+          "origin": "输入长度翻倍，完整注意力要算的词对变为四倍。沿线比较两件事：哪些词对还要算，哪些中间结果需要存进显存。",
           "sources": [
             "t-cost"
           ],
@@ -1179,7 +1179,7 @@
               "keyword": "Longformer",
               "status": "tested",
               "operation": "限制每个词直接相连的位置数。",
-              "result": "窗口和全局位置数固定时，计算随长度线性增长。",
+              "result": "固定窗口宽度和全局位置数，词对数量随长度线性增长。省下的计算来自减少直接相连的词对。",
               "remaining": "有些词对失去了直接连接。",
               "sources": [
                 "q-t-long"
@@ -1191,7 +1191,7 @@
               "keyword": "FlashAttention",
               "status": "tested",
               "operation": "按块计算，把中间结果留在片上。",
-              "result": "精确注意力减少了显存读写，图 1 实测加速。",
+              "result": "各词仍与所有词比较，计算按块完成，显存不用存下整张注意力矩阵。原文图 1 左图画出数据怎样搬运，右图实测耗时。",
               "remaining": "位置对的数量仍随长度平方增长。",
               "sources": [
                 "q-t-flash"
@@ -1212,12 +1212,12 @@
               ]
             }
           ],
-          "short": "显存"
+          "short": "长文注意力的显存开销"
         },
         {
           "id": "wait",
-          "label": "训练必须等前一个词吗？",
-          "origin": "循环模型的一步依赖上一步。",
+          "label": "训练翻译模型时，一句话里的词能同时计算吗？",
+          "origin": "循环编码器要等上一个位置算完，才能算下一个。沿线看每句话里有多少步必须串行，以及论文怎样测训练成本。",
           "sources": [
             "yr-t-seed-bg"
           ],
@@ -1248,12 +1248,12 @@
               ]
             }
           ],
-          "short": "并行训练"
+          "short": "句内并行训练"
         },
         {
           "id": "order",
-          "label": "没有循环，怎么知道词序？",
-          "origin": "两句使用相同的词，顺序可以改变意思。",
+          "label": "句子里的词同时计算，模型怎样分清谁追谁？",
+          "origin": "“狗追猫”和“猫追狗”用的是同一组词。读这一站看词的位置怎样进入模型，再看原文实际测了什么。",
           "sources": [
             "q-t-pos"
           ],
@@ -1285,12 +1285,12 @@
               ]
             }
           ],
-          "short": "词序"
+          "short": "辨别词序"
         },
         {
           "id": "track",
-          "label": "遮挡以后，模型还记得物体在哪吗？",
-          "origin": "CATER 给遮挡中的目标留下可核对的最终位置。",
+          "label": "视频延伸 · 物体被挡住后，还能追踪它的位置吗？",
+          "origin": "这条线把“保住早先的线索”借到视频里。CATER 藏起一个球、移动容器，再用球最后所在的格子检验追踪结果。",
           "sources": [
             "tx-cater"
           ],
@@ -1321,7 +1321,7 @@
               ]
             }
           ],
-          "short": "遮挡追踪"
+          "short": "视频延伸 · 遮挡追踪"
         }
       ],
       "transfers": [
@@ -1456,7 +1456,7 @@
   },
   "en": {
     "title": "The Transformer lineage",
-    "question": "How did translation models get past passing a hidden state from word to word?",
+    "question": "Can a translation model train on all words in a sentence in parallel and still match the quality of a recurrent model?",
     "seed": "transformer",
     "lanes": [
       {
@@ -1661,7 +1661,7 @@
         "sources": [
           "f-tile"
         ],
-        "delta": "Tile attention"
+        "delta": "Tile exact attention"
       },
       {
         "id": "resnet-transformer",
@@ -1682,7 +1682,7 @@
         "to": "longformer",
         "kind": "build",
         "label": "Replace full attention with local windows and global positions",
-        "delta": "Use sparse links",
+        "delta": "Attend to fewer pairs",
         "why": "Longformer identifies the quadratic cost of Transformer attention. It changes which token pairs connect and retains a few global positions.",
         "sources": [
           "yr-t-2004-05150"
@@ -2561,8 +2561,8 @@
       "items": [
         {
           "id": "long-clue",
-          "label": "Can the ending use a clue from the start?",
-          "origin": "Long sentences make it hard to relate distant words.",
+          "label": "How can a translation model use a distant source word when it chooses the next translated word?",
+          "origin": "Early encoders compressed a sentence into one vector and struggled on longer sentences. Follow how a translated word gets information from a distant source word.",
           "sources": [
             "q-t-align"
           ],
@@ -2585,7 +2585,7 @@
               "keyword": "Self-attention",
               "status": "tested",
               "operation": "Let any two input positions connect in one layer.",
-              "result": "Table 1 gives a one-step path. Table 2 reports translation quality.",
+              "result": "Table 1 gives a one-step path between input words. Table 2 reports overall translation quality. Testing a single distant clue needs a separate comparison.",
               "remaining": "Doubling length makes four times as many position pairs.",
               "sources": [
                 "t-cost",
@@ -2605,12 +2605,12 @@
               ]
             }
           ],
-          "short": "Distant clues"
+          "short": "Distant words in translation"
         },
         {
           "id": "memory",
-          "label": "How can a long input fit in GPU memory?",
-          "origin": "Full attention compares every pair of positions.",
+          "label": "How can attention fit in GPU memory as a document gets longer?",
+          "origin": "Twice as many tokens means four times as many pairs for full attention. Follow which pairs each method computes and which intermediate values it stores in GPU memory.",
           "sources": [
             "t-cost"
           ],
@@ -2634,7 +2634,7 @@
               "keyword": "Longformer",
               "status": "tested",
               "operation": "Limit the number of positions that each word connects to.",
-              "result": "With a fixed window and global count, work grows linearly with length.",
+              "result": "With a fixed window and a fixed number of global positions, the number of pairs grows linearly with length. Most distant pairs lose their direct connection.",
               "remaining": "Some word pairs lose their direct connection.",
               "sources": [
                 "q-t-long"
@@ -2646,7 +2646,7 @@
               "keyword": "FlashAttention",
               "status": "tested",
               "operation": "Compute in tiles and keep intermediate values on the chip.",
-              "result": "Exact attention used fewer memory transfers. Figure 1 reports a speedup.",
+              "result": "Each token still attends to every token. Tiling avoids storing the full attention matrix in GPU memory. Figure 1 illustrates data movement and reports runtime.",
               "remaining": "The number of position pairs still grows quadratically.",
               "sources": [
                 "q-t-flash"
@@ -2667,12 +2667,12 @@
               ]
             }
           ],
-          "short": "GPU memory"
+          "short": "GPU memory for long inputs"
         },
         {
           "id": "wait",
-          "label": "Must training wait for the previous word?",
-          "origin": "A recurrent model needs the previous step.",
+          "label": "Can a translation model process many words at once during training?",
+          "origin": "A recurrent encoder waits for each previous position. Follow how many steps must run in sequence and how the authors measure training cost.",
           "sources": [
             "yr-t-seed-bg"
           ],
@@ -2703,12 +2703,12 @@
               ]
             }
           ],
-          "short": "Parallel training"
+          "short": "Parallel work within a sentence"
         },
         {
           "id": "order",
-          "label": "How does a model keep word order without recurrence?",
-          "origin": "A new word order can change meaning.",
+          "label": "When words are processed together, how does the model tell who chased whom?",
+          "origin": "“Dogs chase cats” and “Cats chase dogs” use the same words. Follow how word positions enter the model and what the paper tested.",
           "sources": [
             "q-t-pos"
           ],
@@ -2744,8 +2744,8 @@
         },
         {
           "id": "track",
-          "label": "After occlusion, does the model retain the object’s location?",
-          "origin": "CATER records the final location of a hidden object.",
+          "label": "Video extension: Can a model locate an object after it disappears from view?",
+          "origin": "This later analogy takes the idea of keeping an earlier clue into video. CATER hides a ball and moves its container. The final grid cell gives a score for tracking.",
           "sources": [
             "tx-cater"
           ],
@@ -2776,7 +2776,7 @@
               ]
             }
           ],
-          "short": "Occlusion"
+          "short": "Video extension: occlusion"
         }
       ],
       "transfers": [

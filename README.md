@@ -12,12 +12,12 @@ Give your agent a paper. Follow one line through the methods the authors used. C
 
 | Paper | Start here |
 | --- | --- |
-| Transformer | [Open the Transformer map](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&view=atlas) |
-| ResNet | [Open the ResNet map](https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&view=atlas) |
+| Transformer | [Open the Transformer map](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&overview=1) |
+| ResNet | [Open the ResNet map](https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&overview=1) |
 
 Each stop has a passage from the paper. At Longformer, change from distant clues to GPU memory. Both questions led to the same design. [Try the transfer](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&question=long-clue&change=2020-04-10~longformer&by=method)
 
-The HTML opens on the full map, including offline. Follow a question across papers or select Methods to follow a technical choice. Tap a stop to read its evidence. In “Read stop by stop”, explore what the authors could do at publication and what a researcher can try today. Follow [the memory question](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&question=memory&change=2026-12-04~cuda&by=method) to see what a coding agent can borrow from a 1999 algorithm.
+The HTML opens on the route overview, including offline. Colored branches show different methods. Dashed lines mark proposed links. Follow a question across papers or select Methods to follow a technical choice. Tap a stop to read its evidence. In “Read stop by stop”, explore what the authors could do at publication and what a researcher can try today. Follow [the memory question](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&question=memory&change=2026-12-04~cuda&by=method) to see what a coding agent can borrow from a 1999 algorithm.
 
 ## Use it with your own paper
 
