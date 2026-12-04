@@ -1,22 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.200
-What runs through a ResNet shortcut?
+00:00:00.000 --> 00:00:04.191
+Start at the overview, then open Methods.
 
-00:00:02.200 --> 00:00:05.000
-Select ResNet to see the earlier deep networks.
+00:00:04.191 --> 00:00:07.951
+Select the magenta line, Stacks of small convolutions.
 
-00:00:05.000 --> 00:00:08.533
-Follow the line back to VGG’s stack of small convolutions.
+00:00:07.951 --> 00:00:12.719
+The filter highlights the route from VGG to ResNet.
 
-00:00:08.533 --> 00:00:11.200
-Open section 3.3 in the ResNet paper.
+00:00:12.719 --> 00:00:16.818
+The edge says what ResNet kept from VGG. Open its source.
 
-00:00:11.200 --> 00:00:14.200
-The authors first built a VGG-style plain network.
+00:00:16.818 --> 00:00:19.582
+The link goes to section 3.3 of the ResNet paper.
 
-00:00:14.200 --> 00:00:18.333
-The shortcut in Figure 2 adds the input x directly to F(x).
+00:00:19.582 --> 00:00:23.539
+The authors credit VGG when describing their plain baseline.
 
-00:00:18.333 --> 00:00:20.933
-Try your own paper and trace one connection.
+00:00:23.539 --> 00:00:29.320
+Most convolutional layers use 3 × 3 filters. This is the baseline for the shortcut comparison.
