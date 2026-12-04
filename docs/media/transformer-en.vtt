@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.200
+How did Transformer move beyond recurrence?
+
+00:00:02.200 --> 00:00:05.000
+Select Transformer to see its connections.
+
+00:00:05.000 --> 00:00:08.733
+Follow the line to Bahdanau’s translation model.
+
+00:00:08.733 --> 00:00:11.733
+The decoder still attends to the source. Open page 5.
+
+00:00:11.733 --> 00:00:16.200
+Self-attention replaces recurrence between input positions.
+
+00:00:16.200 --> 00:00:18.800
+Try your own paper and trace one connection.

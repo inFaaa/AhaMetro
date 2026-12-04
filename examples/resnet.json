@@ -1,0 +1,614 @@
+{
+  "zh": {
+    "title": "ResNet 的方法地铁图",
+    "question": "多加几层，为什么连训练集都学得更差？",
+    "seed": "resnet",
+    "lanes": [
+      {
+        "id": "depth",
+        "label": "加深卷积网"
+      },
+      {
+        "id": "path",
+        "label": "让信息跨层"
+      },
+      {
+        "id": "opt",
+        "label": "训练条件"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "lstm",
+        "label": "LSTM",
+        "year": 1997,
+        "lane": "path",
+        "title": "Long Short-Term Memory",
+        "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
+        "change": "输入门和输出门控制记忆读写，让信息能在时间上保留。",
+        "sources": [
+          "l-gate"
+        ]
+      },
+      {
+        "id": "vgg",
+        "label": "VGG",
+        "year": 2014,
+        "lane": "depth",
+        "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+        "authors": "Karen Simonyan & Andrew Zisserman",
+        "change": "连续堆叠小卷积核，系统比较不同深度的图像分类网络。",
+        "sources": [
+          "v-depth"
+        ]
+      },
+      {
+        "id": "bn",
+        "label": "批归一化",
+        "year": 2015,
+        "lane": "opt",
+        "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+        "authors": "Sergey Ioffe & Christian Szegedy",
+        "change": "按小批数据归一化中间激活，让网络在训练时更容易使用较大学习率。",
+        "sources": [
+          "bn-paper"
+        ]
+      },
+      {
+        "id": "highway",
+        "label": "Highway Networks",
+        "year": 2015,
+        "lane": "path",
+        "title": "Highway Networks",
+        "authors": "Rupesh Kumar Srivastava, Klaus Greff & Jürgen Schmidhuber",
+        "change": "一个随输入变化的门调节哪些值直接通过、哪些值经过变换。",
+        "sources": [
+          "h-gate"
+        ]
+      },
+      {
+        "id": "resnet",
+        "label": "ResNet",
+        "year": 2015,
+        "lane": "depth",
+        "title": "Deep Residual Learning for Image Recognition",
+        "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun",
+        "change": "维度相同时，把输入直接加回支路的输出。即使支路学到零，输入也能传到下一块。",
+        "sources": [
+          "r-block",
+          "r-train"
+        ],
+        "choice": "保留输入 x，让支路学目标映射与 x 的差，再相加。匹配维度时，捷径无需训练参数。"
+      },
+      {
+        "id": "preact",
+        "label": "预激活残差块",
+        "year": 2016,
+        "lane": "path",
+        "title": "Identity Mappings in Deep Residual Networks",
+        "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun",
+        "change": "把激活和归一化移到权重层之前，给加法之后留出直接传递的路径。",
+        "sources": [
+          "i-ablate"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "lstm-highway",
+        "from": "lstm",
+        "to": "highway",
+        "kind": "inspire",
+        "label": "把时间上的门控移到深度方向",
+        "why": "Highway 作者明确说受到 LSTM 启发，提出在前馈网络的层之间控制信息通行。",
+        "sources": [
+          "h-gate"
+        ],
+        "delta": "换到层间"
+      },
+      {
+        "id": "vgg-resnet",
+        "from": "vgg",
+        "to": "resnet",
+        "kind": "inspire",
+        "label": "沿用堆小卷积的思路搭普通基线",
+        "why": "ResNet 的普通网络沿着 VGG 的设计思路搭建。作者随后给它加上捷径，以比较两种训练结果。",
+        "sources": [
+          "r-vgg",
+          "v-depth"
+        ],
+        "delta": "沿用小卷积"
+      },
+      {
+        "id": "bn-resnet",
+        "from": "bn",
+        "to": "resnet",
+        "kind": "build",
+        "label": "在卷积后加入批归一化",
+        "why": "ResNet 的实现用批归一化训练网络。普通网络与残差网络的比较保留了这项训练条件。",
+        "sources": [
+          "r-bn",
+          "bn-paper"
+        ],
+        "delta": "＋归一化"
+      },
+      {
+        "id": "highway-resnet",
+        "from": "highway",
+        "to": "resnet",
+        "kind": "context",
+        "label": "同是跨层传递，门控方式不同",
+        "why": "ResNet 将 Highway 列为同期相关工作。Highway 学门值，ResNet 的等维恒等捷径直接相加。",
+        "sources": [
+          "r-context",
+          "h-gate"
+        ],
+        "delta": "同期对照"
+      },
+      {
+        "id": "resnet-preact",
+        "from": "resnet",
+        "to": "preact",
+        "kind": "build",
+        "label": "把激活移到权重层之前",
+        "why": "后作在同一类残差块中移动激活位置，通过对照实验检验直接通路。",
+        "sources": [
+          "i-ablate"
+        ],
+        "delta": "移激活位置"
+      }
+    ],
+    "sources": [
+      {
+        "id": "l-gate",
+        "title": "Long Short-Term Memory",
+        "where": "§4.1，PDF 第 9 页",
+        "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"
+      },
+      {
+        "id": "v-depth",
+        "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+        "where": "§2.1，PDF 第 2 页",
+        "url": "https://arxiv.org/pdf/1409.1556#page=2"
+      },
+      {
+        "id": "bn-paper",
+        "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+        "where": "摘要，PDF 第 1 页",
+        "url": "https://proceedings.mlr.press/v37/ioffe15.pdf#page=1"
+      },
+      {
+        "id": "h-gate",
+        "title": "Highway Networks",
+        "where": "摘要，PDF 第 1 页",
+        "url": "https://arxiv.org/pdf/1505.00387#page=1"
+      },
+      {
+        "id": "r-train",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "首版图 1，PDF 第 1 页",
+        "url": "https://arxiv.org/pdf/1512.03385v1#page=1"
+      },
+      {
+        "id": "r-block",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "图 2，PDF 第 2 页",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"
+      },
+      {
+        "id": "r-choice",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "首版 §3.1–3.2，PDF 第 3 页",
+        "url": "https://arxiv.org/pdf/1512.03385v1#page=3"
+      },
+      {
+        "id": "r-context",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "§2，PDF 第 2 页",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"
+      },
+      {
+        "id": "r-vgg",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "§3.3，PDF 第 3 页",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=3"
+      },
+      {
+        "id": "r-bn",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "§3.4，PDF 第 4 页",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=4"
+      },
+      {
+        "id": "r-then",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "首版 §4.2，PDF 第 8 页",
+        "url": "https://arxiv.org/pdf/1512.03385v1#page=8"
+      },
+      {
+        "id": "i-ablate",
+        "title": "Identity Mappings in Deep Residual Networks",
+        "where": "表 2、图 4，PDF 第 8 页",
+        "url": "https://arxiv.org/pdf/1603.05027#page=8"
+      }
+    ],
+    "story": [
+      {
+        "key": "origins",
+        "title": "先搭一张没有捷径的深网",
+        "body": "VGG 说明小卷积可以堆深。ResNet 先按这个思路搭普通网络，才有了可以加上捷径的对照。",
+        "voice": "作者明确引用",
+        "asOf": "2014 → 2015",
+        "target": "vgg-resnet",
+        "sources": [
+          "r-vgg",
+          "v-depth"
+        ]
+      },
+      {
+        "key": "idea",
+        "title": "让新增的层容易学会“原样传过”",
+        "body": "图 1 里，56 层普通网络的训练误差比 20 层高。作者问：如果额外的层只需学一个零修正，恒等映射会不会更容易？",
+        "voice": "作者的动机",
+        "asOf": "2015",
+        "target": "resnet",
+        "sources": [
+          "r-train",
+          "r-choice"
+        ]
+      },
+      {
+        "key": "timing",
+        "title": "深网已经训练得动，退化才看得清",
+        "body": "小卷积、合适的初始化和归一化让几十层普通网能收敛。加深仍让训练误差升高，作者于是能单独检验捷径带来的变化。",
+        "voice": "依据实验设置重建",
+        "asOf": "2015",
+        "target": "bn-resnet",
+        "sources": [
+          "r-train",
+          "r-bn",
+          "v-depth"
+        ]
+      },
+      {
+        "key": "horizon",
+        "title": "当时可试：深到能拟合以后呢？",
+        "body": "首版中，1202 层网络能拟合训练集，测试误差高于 110 层。下一步可固定模型和数据，改变正则化，看测试差距是否缩小。",
+        "voice": "依据首版提出的实验",
+        "asOf": "2015-12-10",
+        "target": "resnet",
+        "sources": [
+          "r-then"
+        ]
+      },
+      {
+        "key": "today",
+        "title": "今天改残差块，先画清直接通路",
+        "body": "后作只改变激活的位置就得到不同结果。今天比较残差块时，可以固定深度和训练设置，单独检验加法后的操作。",
+        "voice": "后续对照与研究启发",
+        "asOf": "2026-12-04",
+        "target": "preact",
+        "sources": [
+          "i-ablate",
+          "r-choice"
+        ]
+      }
+    ],
+    "survey": {
+      "scope": "聚焦图像分类中的训练退化与跨层通路。站点按首次公开年排，ResNet 预印本为 2015 年，会议版为 2016 年。调研截至 2026-12-04。",
+      "queries": [
+        "沿 ResNet §2–3 核查 Highway、VGG 与批归一化",
+        "从 Highway 回查门控来源，再向前追预激活的对照"
+      ],
+      "gaps": [
+        "多重网格与残差编码在原文是另一组类比，可从 §2 另行展开。"
+      ]
+    }
+  },
+  "en": {
+    "title": "The ResNet lineage",
+    "question": "Why can adding layers make a network fit even its training data worse?",
+    "seed": "resnet",
+    "lanes": [
+      {
+        "id": "depth",
+        "label": "Deeper convolutional networks"
+      },
+      {
+        "id": "path",
+        "label": "Paths through layers"
+      },
+      {
+        "id": "opt",
+        "label": "Training conditions"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "lstm",
+        "label": "LSTM",
+        "year": 1997,
+        "lane": "path",
+        "title": "Long Short-Term Memory",
+        "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
+        "change": "Input and output gates control access to a memory cell across time.",
+        "sources": [
+          "l-gate"
+        ]
+      },
+      {
+        "id": "vgg",
+        "label": "VGG",
+        "year": 2014,
+        "lane": "depth",
+        "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+        "authors": "Karen Simonyan & Andrew Zisserman",
+        "change": "Stacks small convolution filters and compares image classifiers at several depths.",
+        "sources": [
+          "v-depth"
+        ]
+      },
+      {
+        "id": "bn",
+        "label": "Batch Normalization",
+        "year": 2015,
+        "lane": "opt",
+        "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+        "authors": "Sergey Ioffe & Christian Szegedy",
+        "change": "Normalizes activations over a mini-batch and permits higher learning rates in the reported experiments.",
+        "sources": [
+          "bn-paper"
+        ]
+      },
+      {
+        "id": "highway",
+        "label": "Highway Networks",
+        "year": 2015,
+        "lane": "path",
+        "title": "Highway Networks",
+        "authors": "Rupesh Kumar Srivastava, Klaus Greff & Jürgen Schmidhuber",
+        "change": "An input-dependent gate controls how much information passes directly across layers.",
+        "sources": [
+          "h-gate"
+        ]
+      },
+      {
+        "id": "resnet",
+        "label": "ResNet",
+        "year": 2015,
+        "lane": "depth",
+        "title": "Deep Residual Learning for Image Recognition",
+        "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun",
+        "change": "When dimensions match, the block adds its input to the branch output. A zero branch can still pass the input through the sum.",
+        "sources": [
+          "r-block",
+          "r-train"
+        ],
+        "choice": "Pass x directly through the shortcut. Train the branch to learn a correction. The shortcut needs no parameters when dimensions match."
+      },
+      {
+        "id": "preact",
+        "label": "Pre-activation ResNet",
+        "year": 2016,
+        "lane": "path",
+        "title": "Identity Mappings in Deep Residual Networks",
+        "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun",
+        "change": "Moves activation and normalization before the weight layers to leave a direct path after addition.",
+        "sources": [
+          "i-ablate"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "lstm-highway",
+        "from": "lstm",
+        "to": "highway",
+        "kind": "inspire",
+        "label": "Use a gate across layers",
+        "why": "The Highway authors credit LSTM and use a gate to regulate flow across feed-forward layers.",
+        "sources": [
+          "h-gate"
+        ],
+        "delta": "Gate layers"
+      },
+      {
+        "id": "vgg-resnet",
+        "from": "vgg",
+        "to": "resnet",
+        "kind": "inspire",
+        "label": "Stack small filters for the plain baseline",
+        "why": "ResNet credits VGG for the design of its plain baseline. The authors then add shortcuts to compare training.",
+        "sources": [
+          "r-vgg",
+          "v-depth"
+        ],
+        "delta": "Keep small filters"
+      },
+      {
+        "id": "bn-resnet",
+        "from": "bn",
+        "to": "resnet",
+        "kind": "build",
+        "label": "Normalize after each convolution",
+        "why": "The authors use batch normalization after convolutions. It is part of the training setup for the plain and residual networks.",
+        "sources": [
+          "r-bn",
+          "bn-paper"
+        ],
+        "delta": "+ normalization"
+      },
+      {
+        "id": "highway-resnet",
+        "from": "highway",
+        "to": "resnet",
+        "kind": "context",
+        "label": "Compare two ways to pass a signal",
+        "why": "ResNet describes Highway as concurrent work. Highway learns a gate. ResNet uses direct addition on an identity shortcut.",
+        "sources": [
+          "r-context",
+          "h-gate"
+        ],
+        "delta": "Related work"
+      },
+      {
+        "id": "resnet-preact",
+        "from": "resnet",
+        "to": "preact",
+        "kind": "build",
+        "label": "Move activation before the weights",
+        "why": "The follow-up moves the activation and compares block designs to test the direct path.",
+        "sources": [
+          "i-ablate"
+        ],
+        "delta": "Move activation"
+      }
+    ],
+    "sources": [
+      {
+        "id": "l-gate",
+        "title": "Long Short-Term Memory",
+        "where": "§4.1, PDF p. 9",
+        "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"
+      },
+      {
+        "id": "v-depth",
+        "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+        "where": "§2.1, PDF p. 2",
+        "url": "https://arxiv.org/pdf/1409.1556#page=2"
+      },
+      {
+        "id": "bn-paper",
+        "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+        "where": "Abstract, PDF p. 1",
+        "url": "https://proceedings.mlr.press/v37/ioffe15.pdf#page=1"
+      },
+      {
+        "id": "h-gate",
+        "title": "Highway Networks",
+        "where": "Abstract, PDF p. 1",
+        "url": "https://arxiv.org/pdf/1505.00387#page=1"
+      },
+      {
+        "id": "r-train",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "First version, Fig. 1, PDF p. 1",
+        "url": "https://arxiv.org/pdf/1512.03385v1#page=1"
+      },
+      {
+        "id": "r-block",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "Fig. 2, PDF p. 2",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"
+      },
+      {
+        "id": "r-choice",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "First version, §§3.1–3.2, PDF p. 3",
+        "url": "https://arxiv.org/pdf/1512.03385v1#page=3"
+      },
+      {
+        "id": "r-context",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "§2, PDF p. 2",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=2"
+      },
+      {
+        "id": "r-vgg",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "§3.3, PDF p. 3",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=3"
+      },
+      {
+        "id": "r-bn",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "§3.4, PDF p. 4",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=4"
+      },
+      {
+        "id": "r-then",
+        "title": "Deep Residual Learning for Image Recognition",
+        "where": "First version, §4.2, PDF p. 8",
+        "url": "https://arxiv.org/pdf/1512.03385v1#page=8"
+      },
+      {
+        "id": "i-ablate",
+        "title": "Identity Mappings in Deep Residual Networks",
+        "where": "Table 2 and Fig. 4, PDF p. 8",
+        "url": "https://arxiv.org/pdf/1603.05027#page=8"
+      }
+    ],
+    "story": [
+      {
+        "key": "origins",
+        "title": "Start with a deep network without shortcuts",
+        "body": "VGG showed how to stack small filters. ResNet used that design for a plain baseline, then added shortcuts for comparison.",
+        "voice": "Credited in the paper",
+        "asOf": "2014 → 2015",
+        "target": "vgg-resnet",
+        "sources": [
+          "r-vgg",
+          "v-depth"
+        ]
+      },
+      {
+        "key": "idea",
+        "title": "Make it easy for extra layers to pass the input",
+        "body": "Figure 1 shows higher training error at 56 plain layers than at 20. The authors ask whether a zero correction makes the identity easier to learn.",
+        "voice": "Authors’ motivation",
+        "asOf": "2015",
+        "target": "resnet",
+        "sources": [
+          "r-train",
+          "r-choice"
+        ]
+      },
+      {
+        "key": "timing",
+        "title": "Trainable deep baselines made the failure visible",
+        "body": "Small filters, initialization, and normalization made deep plain networks trainable. Their rising training error gave the authors a way to test shortcuts.",
+        "voice": "Reconstruction from the setup",
+        "asOf": "2015",
+        "target": "bn-resnet",
+        "sources": [
+          "r-train",
+          "r-bn",
+          "v-depth"
+        ]
+      },
+      {
+        "key": "horizon",
+        "title": "A 2015 question: what happens once a deep net fits?",
+        "body": "At 1,202 layers the network fit the training set but tested worse than at 110. One next test was to vary regularization at fixed depth and data.",
+        "voice": "Proposed test from the first paper",
+        "asOf": "2015-12-10",
+        "target": "resnet",
+        "sources": [
+          "r-then"
+        ]
+      },
+      {
+        "key": "today",
+        "title": "Trace the direct path before changing a block",
+        "body": "Later experiments found that moving the activation changed the result. To compare blocks today, hold depth and training fixed and vary the operation after addition.",
+        "voice": "Later comparison and research lesson",
+        "asOf": "2026-12-04",
+        "target": "preact",
+        "sources": [
+          "i-ablate",
+          "r-choice"
+        ]
+      }
+    ],
+    "survey": {
+      "scope": "The map traces training degradation and shortcuts in image classification. Dates use first public versions. ResNet appeared in 2015 and at CVPR in 2016. Survey date: 2026-12-04.",
+      "queries": [
+        "Checked Highway, VGG, and batch normalization against ResNet §§2–3.",
+        "Traced gates through Highway and followed later pre-activation comparisons."
+      ],
+      "gaps": [
+        "ResNet §2 also discusses multigrid and residual coding as analogies. They form a separate line of inquiry."
+      ]
+    }
+  }
+}

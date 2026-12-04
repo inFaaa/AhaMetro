@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.200
+What runs through a ResNet shortcut?
+
+00:00:02.200 --> 00:00:05.000
+Select ResNet to see the earlier deep networks.
+
+00:00:05.000 --> 00:00:08.533
+Follow the line back to VGG’s stack of small convolutions.
+
+00:00:08.533 --> 00:00:11.200
+Open section 3.3 in the ResNet paper.
+
+00:00:11.200 --> 00:00:14.200
+The authors first built a VGG-style plain network.
+
+00:00:14.200 --> 00:00:18.333
+The shortcut in Figure 2 adds the input x directly to F(x).
+
+00:00:18.333 --> 00:00:20.933
+Try your own paper and trace one connection.

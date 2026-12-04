@@ -1,0 +1,1743 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>AhaMetro · 灵感地铁</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f5f5ef; --surface: #fffffa; --soft: #eef1ea; --ink: #172e2c;
+    --muted: #51625d; --line: #ccd4c9; --guide: #e3e8df; --accent: #175b4b;
+    --on-accent: #fff; --wash: #e3eee6; --focus: #9d491b;
+    --r0: #126c58; --r1: #945023; --r2: #66529d; --r3: #2266a1;
+    --r4: #a04260; --r5: #547124; --r6: #895b08; --r7: #147183;
+    font: 16px/1.5 "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #111a1a; --surface: #172222; --soft: #1e2d2b; --ink: #edf3e9;
+      --muted: #b0c1b8; --line: #3d514a; --guide: #2b3b35; --accent: #9edbb7;
+      --on-accent: #102c22; --wash: #233d31; --focus: #ffb881;
+      --r0: #74d4ac; --r1: #efa96e; --r2: #b9a5f0; --r3: #92c6ff;
+      --r4: #eea5bc; --r5: #accf78; --r6: #e7c56b; --r7: #87d5de;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--page); color: var(--ink); }
+  button, a, summary { -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { opacity: .42; cursor: default; }
+  :where(button, a, summary, [tabindex]):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  h1, h2, h3, p { margin: 0; }
+  .shell { width: min(1510px, 100%); margin: auto; padding: 22px clamp(16px, 3.2vw, 58px) 40px; }
+  .mast { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .brand, .seed-control, .kind, .chip { display: inline-flex; align-items: center; gap: 8px; }
+  .brand { font-size: 13px; font-weight: 650; letter-spacing: .055em; }
+  .brand svg { width: 30px; height: 21px; color: var(--accent); }
+  .language { min-height: 32px; border: 1px solid var(--line); border-radius: 5px; padding: 2px 10px; background: transparent; font-size: 13px; }
+  .intro { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: clamp(15px, 2.1vw, 30px) 0 17px; }
+  .intro > div { min-width: 0; }
+  h1 { font-size: clamp(27px, 3.2vw, 48px); line-height: 1.15; letter-spacing: -.04em; font-weight: 670; overflow-wrap: anywhere; }
+  .question { margin-top: 8px; color: var(--muted); font-size: clamp(15px, 1.35vw, 19px); overflow-wrap: anywhere; }
+  .story-toggle { border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); padding: 9px 14px; display: inline-flex; align-items: center; gap: 12px; flex: none; min-height: 42px; font-size: 14px; font-weight: 630; }
+  .story-toggle .arr { font-size: 18px; line-height: 1; }
+  .guide { flex: none; }
+  .intro.five { display: block; padding-bottom: 10px; }
+  .five .guide { display: flex; flex-wrap: wrap; align-items: stretch; gap: 3px; margin-top: 11px; }
+  .five .story-toggle { min-height: 37px; padding: 5px 11px; font-size: 13px; }
+  .question-link { min-height: 37px; border: 0; border-bottom: 2px solid var(--line); background: transparent; padding: 4px 12px; font-size: 13px; }
+  .question-link:hover, .question-link[aria-current="step"] { border-color: var(--accent); background: var(--wash); color: var(--accent); }
+  .question-link[aria-current="step"] { font-weight: 700; }
+  .filters { display: flex; gap: 6px; align-items: center; overflow-x: auto; padding: 4px 3px 10px; scrollbar-width: thin; }
+  .chip { flex: none; min-height: 38px; border: 1px solid var(--line); border-radius: 24px; background: transparent; padding: 5px 13px; font-size: 13px; }
+  .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--wash); font-weight: 680; }
+  .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--route); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(244px, 25%, 320px); gap: clamp(12px, 1.6vw, 25px); align-items: start; }
+  .map, .dock { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .map { overflow: hidden; }
+  .mapbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; padding: 7px 12px; border-bottom: 1px solid var(--line); }
+  .directions { display: inline-flex; flex: none; gap: 2px; align-items: stretch; border: 1px solid var(--line); padding: 2px; border-radius: 6px; }
+  .directions button { min-height: 32px; padding: 3px 8px; border: 0; border-radius: 4px; background: transparent; color: var(--muted); font-size: 12px; }
+  .directions button[aria-pressed="true"] { background: var(--wash); color: var(--accent); font-weight: 690; }
+  .seed-control { border: 0; background: transparent; padding: 4px 2px; color: var(--accent); min-height: 35px; font-size: 13px; max-width: 100%; overflow-wrap: anywhere; text-align: start; }
+  .seed-control::before { content: ""; width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--accent); outline: 1px solid var(--accent); outline-offset: 2px; border-radius: 50%; flex: none; margin: 0 3px; }
+  .seed-control b { font-size: 14px; }
+  .axis-note, .hint, .meta, .kind, .where, .permalink { color: var(--muted); font-size: 12px; }
+  .axis-note { font-variant-numeric: tabular-nums; }
+  .viewport { overflow: auto; position: relative; max-height: min(66vh, 710px); overscroll-behavior: contain; scrollbar-width: thin; }
+  .chart { display: block; max-width: none; font-family: inherit; }
+  .chart .year-line, .chart .row-rule { stroke: var(--guide); stroke-width: 1; pointer-events: none; }
+  .chart .tick { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .chart .wire, .chart .hit, .chart .edge-glow { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .wire { stroke: var(--route); stroke-width: 3.2; pointer-events: none; }
+  .chart .hit, .chart .touch-band { fill: none; stroke: transparent; pointer-events: stroke; cursor: pointer; }
+  .chart .touch-band { stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; }
+  .chart .hit { stroke-width: 3.4; }
+  .chart .edge-glow { stroke: var(--focus); stroke-width: 9; opacity: 0; pointer-events: none; }
+  .chart .feature { cursor: pointer; }
+  .chart .edge:is(:hover, :focus-visible, .selected, .at-crossing) .edge-glow { opacity: .38; }
+  .chart .edge:is(:focus-visible, .selected) .wire { stroke-width: 4.4; }
+  .chart .node-ring, .chart .outer-ring { stroke: var(--route); fill: var(--surface); }
+  .chart .node-ring { stroke-width: 3.2; }
+  .chart .outer-ring { stroke-width: 1.8; }
+  .chart .seed-core { fill: var(--route); }
+  .chart .select-ring { fill: none; stroke: var(--focus); stroke-width: 2.5; opacity: 0; }
+  .chart .station:is(:hover, :focus-visible, .selected) .select-ring { opacity: 1; }
+  .chart .station:focus-visible, .chart .edge:focus-visible { outline: none; }
+  .chart .station text { fill: var(--ink); font-size: 13px; font-weight: 590; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .chart .station.seed text { font-weight: 760; }
+  .chart .station .node-meta { fill: var(--muted); font-size: 11.5px; font-weight: 450; }
+  .chart[data-layout="vertical"] .station text { font-size: 14px; }
+  .chart[data-layout="vertical"] .station .node-meta { font-size: 12px; }
+  .chart .faded { opacity: .09; pointer-events: none; }
+  .chart .faded .hit, .chart .touch-band.faded { pointer-events: none; }
+  .operation-tag { cursor: pointer; }
+  .operation-tag rect { fill: var(--surface); stroke: var(--route); stroke-width: .9; }
+  .operation-tag line { stroke: var(--route); stroke-width: 1.2; pointer-events: none; }
+  .operation-tag circle { fill: var(--route); pointer-events: none; }
+  .operation-tag text { fill: var(--ink); font-size: 11.5px; font-weight: 620; }
+  .operation-fallback { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 3px 12px; border-bottom: 1px solid var(--guide); }
+  .operation-fallback button { padding: 3px 0; background: transparent; border: 0; font-size: 12px; color: var(--accent); text-align: start; overflow-wrap: anywhere; }
+  .mapfoot { padding: 9px 13px 11px; border-top: 1px solid var(--line); }
+  .legend { display: flex; flex-wrap: wrap; gap: 3px 14px; }
+  .legend:empty { display: none; }
+  .kind { gap: 5px; }
+  .kind svg { width: 25px; height: 9px; flex: none; }
+  .hint { margin-top: 4px; }
+  .dock { overflow: auto; max-height: min(76vh, 800px); overscroll-behavior: contain; scrollbar-width: thin; }
+  .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; z-index: 1; background: var(--surface); padding: 8px 15px 3px; }
+  .eyebrow { font-size: 12px; font-weight: 690; color: var(--accent); }
+  .close { border: 0; background: transparent; color: var(--muted); min-height: 34px; min-width: 36px; border-radius: 4px; font-size: 21px; line-height: 1; }
+  .panel-body { padding: 2px 16px 17px; overflow-wrap: anywhere; }
+  .panel-body h2 { font-size: clamp(20px, 1.8vw, 28px); line-height: 1.27; letter-spacing: -.025em; margin: 4px 0 6px; }
+  .panel-body h2:focus { outline: none; }
+  .panel-body h2:focus-visible { text-decoration: underline; text-decoration-color: var(--focus); text-underline-offset: .17em; text-decoration-thickness: 1px; }
+  .lede { font-size: 15px; line-height: 1.55; margin: 8px 0; }
+  .meta { margin: 5px 0; line-height: 1.5; }
+  .as-of { color: var(--accent); font-weight: 630; }
+  .design-choice { margin: 10px 0; padding-inline-start: 9px; border-inline-start: 3px solid var(--accent); }
+  .design-choice p { font-size: 14px; line-height: 1.5; }
+  .references, .related, .target-link { margin-top: 14px; }
+  .panel-body h3, .survey h3 { font-size: 13px; font-weight: 680; margin: 0 0 4px; }
+  .source { margin: 4px 0 6px; font-size: 13px; }
+  .where { margin-inline-start: 5px; }
+  .related-row { display: grid; gap: 2px; width: 100%; text-align: start; background: transparent; border: 0; border-top: 1px solid var(--guide); padding: 8px 1px; min-height: 42px; font-size: 13px; line-height: 1.45; }
+  .related-row:hover, .text-button:hover, .seed-control:hover { color: var(--accent); text-decoration: underline; }
+  .related-row small { color: var(--muted); font-size: 12px; }
+  .text-button { min-height: 35px; padding: 4px 0; border: 0; background: transparent; color: var(--accent); font-size: 13px; text-align: start; }
+  .endpoint-list { display: flex; flex-wrap: wrap; gap: 3px 13px; }
+  .permalink { display: inline-block; margin-top: 12px; }
+  .step-nav { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding: 8px 14px; background: var(--surface); }
+  .step-nav button { min-height: 38px; border: 1px solid var(--line); background: var(--soft); border-radius: 5px; padding: 5px 10px; font-size: 13px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 6px 0; }
+  .survey { border-top: 1px solid var(--line); margin-top: 15px; padding-top: 3px; overflow-wrap: anywhere; }
+  .survey section { margin: 8px 0 12px; }
+  .survey p, .survey li { font-size: 14px; }
+  .survey ul { margin: 3px 0; padding-inline-start: 20px; }
+  .notice { padding: 8px 0; color: var(--muted); font-size: 13px; }
+  @media (max-width: 760px) {
+    .shell { padding: 10px 12px 30px; }
+    .shell.with-sheet { padding-bottom: 50vh; }
+    .mast { padding-bottom: 6px; }
+    .intro { align-items: start; gap: 9px; flex-direction: column; padding: 12px 0 6px; }
+    h1 { font-size: clamp(25px, 5.8vw, 36px); }
+    .question { margin-top: 4px; }
+    .story-toggle { min-height: 36px; padding: 5px 11px; font-size: 13px; }
+    .intro.five { padding-bottom: 5px; }
+    .five .guide { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2px 5px; margin-top: 7px; }
+    .five .story-toggle { justify-content: center; gap: 4px; }
+    .question-link, .five .story-toggle { min-width: 0; padding: 4px 2px; font-size: 12.5px; line-height: 1.2; }
+    .filters { padding-bottom: 7px; }
+    .chip { min-height: 35px; padding: 3px 10px; }
+    .layout { display: block; }
+    .mapbar { padding: 4px 10px; }
+    .viewport { max-height: min(62vh, 585px); }
+    .mapfoot { padding: 7px 10px; }
+    .dock { display: none; }
+    .dock.open { display: block; position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; max-height: min(46vh, 405px); max-height: min(46dvh, 405px); border-radius: 13px 13px 0 0; box-shadow: 0 -3px 12px #1112; padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .panel-top { padding-top: 3px; }
+    .panel-body { padding-bottom: 10px; }
+    .panel-body h2 { font-size: 21px; margin: 2px 0 3px; }
+    .panel-body .lede { margin: 5px 0; }
+    .step-nav { position: sticky; bottom: 0; padding-block: 5px; }
+  }
+  @media (forced-colors: active) {
+    .chart .wire, .chart .node-ring, .chart .outer-ring { stroke: CanvasText; }
+    .chart .select-ring, .chart .edge-glow { stroke: Highlight; }
+  }
+</style>
+</head>
+<body>
+<main class="shell" id="atlas">
+  <header>
+    <div class="mast">
+      <div class="brand"><svg aria-hidden="true" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 15h8l10-10h10M2 5h8l10 10h10" stroke-linejoin="round"/><circle cx="16" cy="9" r="3" fill="var(--surface)"/></svg><span id="brand"></span></div>
+      <button type="button" class="language" id="language" hidden></button>
+    </div>
+    <div class="intro">
+      <div><h1 id="title"></h1><p class="question" id="question"></p></div>
+      <div class="guide" id="guide" role="group" hidden><button type="button" class="story-toggle" id="story-toggle" aria-controls="dock" hidden><span id="story-label"></span><span class="arr" aria-hidden="true">→</span></button></div>
+    </div>
+  </header>
+  <noscript>请启用 JavaScript 查看交互图。 Enable JavaScript to open the interactive map.</noscript>
+  <p id="notice" class="notice" role="status" hidden></p>
+  <div id="application" hidden>
+    <div class="filters" id="filters" role="group"></div>
+    <div class="layout">
+      <section class="map" id="map">
+        <div class="mapbar">
+          <button type="button" class="seed-control" id="seed-control"><span id="seed-label"></span><b id="seed-name"></b></button>
+          <div class="directions" id="directions" role="group"><button type="button" id="layout-horizontal" data-layout-choice="horizontal" aria-controls="chart"></button><button type="button" id="layout-vertical" data-layout-choice="vertical" aria-controls="chart"></button></div>
+          <span class="axis-note" id="axis-note"></span>
+        </div>
+        <div id="operation-fallback" class="operation-fallback" hidden></div>
+        <div class="viewport" id="viewport" role="region"><svg id="chart" class="chart" role="group"></svg></div>
+        <div class="mapfoot"><div class="legend" id="legend"></div><p class="hint" id="hint"></p></div>
+      </section>
+      <aside class="dock" id="dock" aria-labelledby="card-title">
+        <div class="panel-top"><span class="eyebrow" id="kicker"></span><button type="button" class="close" id="close"><span aria-hidden="true">×</span></button></div>
+        <div class="panel-body"><h2 id="card-title" tabindex="-1"></h2><div id="card-copy"></div></div>
+        <div class="step-nav" id="step-nav" hidden><button type="button" id="previous"></button><button type="button" id="next"></button></div>
+      </aside>
+    </div>
+    <details class="survey" id="outlook" hidden><summary id="outlook-label"></summary><div id="outlook-copy"></div></details>
+    <details class="survey" id="survey" hidden><summary id="survey-label"></summary><div id="survey-copy"></div></details>
+  </div>
+</main>
+
+<!-- Replace this block with one map, or {"zh": mapInChinese, "en": mapInEnglish}.
+     Keep node/edge IDs and story order stable across languages. Encode < as \u003c in JSON strings. -->
+<script id="map-data" type="application/json">
+{
+ "zh": {
+  "title": "Transformer 的方法地铁图",
+  "question": "翻译模型怎样摆脱逐词传递的隐藏状态？",
+  "seed": "transformer",
+  "lanes": [
+   {
+    "id": "memory",
+    "label": "记住上下文"
+   },
+   {
+    "id": "align",
+    "label": "对齐与注意力"
+   },
+   {
+    "id": "compute",
+    "label": "并行计算"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "lstm",
+    "label": "LSTM",
+    "year": 1997,
+    "lane": "memory",
+    "title": "Long Short-Term Memory",
+    "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
+    "change": "门控制信息何时写入和读出，让记忆可以跨越许多时间步。",
+    "sources": [
+     "lstm-gate"
+    ]
+   },
+   {
+    "id": "cho",
+    "label": "RNN 编解码器",
+    "year": 2014,
+    "lane": "memory",
+    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+    "authors": "Kyunghyun Cho et al.",
+    "change": "编码器把源短语压成定长向量，解码器用它给目标短语打分。",
+    "sources": [
+     "cho-code"
+    ]
+   },
+   {
+    "id": "bahdanau",
+    "label": "Bahdanau 软对齐",
+    "year": 2014,
+    "lane": "align",
+    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "authors": "Dzmitry Bahdanau, Kyunghyun Cho & Yoshua Bengio",
+    "change": "每生成一个目标词，解码器都重新给源词分配权重。",
+    "sources": [
+     "b-align"
+    ]
+   },
+   {
+    "id": "parikh",
+    "label": "可分解注意力",
+    "year": 2016,
+    "lane": "align",
+    "title": "A Decomposable Attention Model for Natural Language Inference",
+    "authors": "Ankur Parikh et al.",
+    "change": "前馈网络对齐两句话中的词，判断两句是否蕴含、矛盾或中立。",
+    "sources": [
+     "p-align"
+    ]
+   },
+   {
+    "id": "transformer",
+    "label": "Transformer",
+    "year": 2017,
+    "lane": "compute",
+    "title": "Attention Is All You Need",
+    "authors": "Ashish Vaswani et al.",
+    "change": "自注意力让同一序列的词直接联系。训练能并行处理词的位置，译文生成仍逐词进行。",
+    "sources": [
+     "t-design",
+     "t-cost",
+     "t-residual"
+    ],
+    "choice": "让词用自注意力交换信息，用位置编码把顺序交还给模型。"
+   },
+   {
+    "id": "flash",
+    "label": "FlashAttention",
+    "year": 2022,
+    "lane": "compute",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "authors": "Tri Dao et al.",
+    "change": "分块计算相同的精确注意力，减少显存读写。",
+    "sources": [
+     "f-tile"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "id": "lstm-cho",
+    "from": "lstm",
+    "to": "cho",
+    "kind": "inspire",
+    "label": "用门控制隐藏状态更新",
+    "why": "Cho 等明确说明新单元受 LSTM 启发，重新设计了更新门和重置门。",
+    "sources": [
+     "cho-gates"
+    ],
+    "delta": "换门控"
+   },
+   {
+    "id": "cho-bahdanau",
+    "from": "cho",
+    "to": "bahdanau",
+    "kind": "build",
+    "label": "让解码器每步重选上下文",
+    "why": "前作把整段压成一个向量。Bahdanau 保留编解码结构，改为按当前目标词对源端状态加权。",
+    "sources": [
+     "b-framework",
+     "b-align"
+    ],
+    "delta": "＋逐词对齐"
+   },
+   {
+    "id": "bahdanau-parikh",
+    "from": "bahdanau",
+    "to": "parikh",
+    "kind": "build",
+    "label": "用软对齐比较句子",
+    "why": "Parikh 把神经注意力用在两句间的词对齐，再聚合比较结果。",
+    "sources": [
+     "p-align"
+    ],
+    "delta": "换成句对"
+   },
+   {
+    "id": "bahdanau-transformer",
+    "from": "bahdanau",
+    "to": "transformer",
+    "kind": "build",
+    "label": "保留编解码器间的注意力",
+    "why": "解码器仍从源词中选信息。Transformer 让各序列内部的词也通过注意力交换信息。",
+    "sources": [
+     "t-cross",
+     "b-align"
+    ],
+    "delta": "沿用源端对齐"
+   },
+   {
+    "id": "parikh-transformer",
+    "from": "parikh",
+    "to": "transformer",
+    "kind": "context",
+    "label": "引用无循环注意力的先例",
+    "why": "Transformer 将这项句对分类工作列为已有先例。翻译还要生成一串输出。",
+    "sources": [
+     "t-context",
+     "p-align"
+    ],
+    "delta": "背景"
+   },
+   {
+    "id": "transformer-flash",
+    "from": "transformer",
+    "to": "flash",
+    "kind": "build",
+    "label": "改变注意力的内存访问顺序",
+    "why": "FlashAttention 保留精确注意力，换掉先写出整张注意力矩阵的实现。",
+    "sources": [
+     "f-tile"
+    ],
+    "delta": "换分块计算"
+   }
+  ],
+  "sources": [
+   {
+    "id": "lstm-gate",
+    "title": "Long Short-Term Memory",
+    "where": "§4.1，PDF 第 9 页",
+    "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"
+   },
+   {
+    "id": "cho-code",
+    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+    "where": "摘要，PDF 第 1 页",
+    "url": "https://aclanthology.org/D14-1179.pdf#page=1"
+   },
+   {
+    "id": "cho-gates",
+    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+    "where": "§2.3，PDF 第 3 页",
+    "url": "https://aclanthology.org/D14-1179.pdf#page=3"
+   },
+   {
+    "id": "b-framework",
+    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "where": "§2.1–3，PDF 第 2 页",
+    "url": "https://arxiv.org/pdf/1409.0473v7#page=2"
+   },
+   {
+    "id": "b-align",
+    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "where": "图 1、式 5，PDF 第 3 页",
+    "url": "https://arxiv.org/pdf/1409.0473v7#page=3"
+   },
+   {
+    "id": "p-align",
+    "title": "A Decomposable Attention Model for Natural Language Inference",
+    "where": "§2，PDF 第 2 页",
+    "url": "https://aclanthology.org/D16-1244.pdf#page=2"
+   },
+   {
+    "id": "t-context",
+    "title": "Attention Is All You Need",
+    "where": "§1–2，PDF 第 2 页",
+    "url": "https://arxiv.org/pdf/1706.03762v7#page=2"
+   },
+   {
+    "id": "t-design",
+    "title": "Attention Is All You Need",
+    "where": "首版 §1–3，PDF 第 2 页",
+    "url": "https://arxiv.org/pdf/1706.03762v1#page=2"
+   },
+   {
+    "id": "t-cross",
+    "title": "Attention Is All You Need",
+    "where": "§3.2.3，PDF 第 5 页",
+    "url": "https://arxiv.org/pdf/1706.03762v7#page=5"
+   },
+   {
+    "id": "t-residual",
+    "title": "Attention Is All You Need",
+    "where": "旁支 · §3.1 的残差连接，PDF 第 3 页",
+    "url": "https://arxiv.org/pdf/1706.03762v7#page=3"
+   },
+   {
+    "id": "t-matrix",
+    "title": "Attention Is All You Need",
+    "where": "首版 §3.2.1，PDF 第 4 页",
+    "url": "https://arxiv.org/pdf/1706.03762v1#page=4"
+   },
+   {
+    "id": "t-cost",
+    "title": "Attention Is All You Need",
+    "where": "首版 §4 表 1，PDF 第 6 页",
+    "url": "https://arxiv.org/pdf/1706.03762v1#page=6"
+   },
+   {
+    "id": "t-next",
+    "title": "Attention Is All You Need",
+    "where": "首版 §7，PDF 第 10 页",
+    "url": "https://arxiv.org/pdf/1706.03762v1#page=10"
+   },
+   {
+    "id": "f-tile",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "where": "图 1，PDF 第 2 页",
+    "url": "https://arxiv.org/pdf/2205.14135#page=2"
+   }
+  ],
+  "story": [
+   {
+    "key": "origins",
+    "title": "先找到译词该看哪里",
+    "body": "Cho 把短语压进一个向量。Bahdanau 让每个译词重选源词，Transformer 保留了这条编解码器之间的联系。",
+    "voice": "原文事实",
+    "asOf": "2014 → 2017",
+    "target": "bahdanau-transformer",
+    "sources": [
+     "b-align",
+     "t-cross"
+    ]
+   },
+   {
+    "key": "idea",
+    "title": "去掉必须等上一词的那一步",
+    "body": "作者指出，循环状态迫使训练在一个句子里逐步计算。让词直接相互注意，就能并行建立联系。",
+    "voice": "作者的论证",
+    "asOf": "2017",
+    "target": "transformer",
+    "sources": [
+     "t-design",
+     "t-cost"
+    ]
+   },
+   {
+    "key": "timing",
+    "title": "注意力已经能对齐，点积已经能并行",
+    "body": "前作已能学出词的对应。点积又能调用优化好的矩阵乘法。把两件事放到一起，才有条件认真试整句并行。",
+    "voice": "根据原文重建",
+    "asOf": "2017",
+    "target": "transformer",
+    "sources": [
+     "b-align",
+     "t-matrix",
+     "t-cost"
+    ]
+   },
+   {
+    "key": "horizon",
+    "title": "当时可试：只看邻近的词",
+    "body": "作者提出限制注意范围以处理长输入。可以逐步缩小窗口，量训练成本，也看远处的信息还能否改变答案。",
+    "voice": "作者展望与可做的对照",
+    "asOf": "2017-06-12",
+    "target": "transformer",
+    "sources": [
+     "t-next",
+     "t-cost"
+    ]
+   },
+   {
+    "key": "today",
+    "title": "今天做长序列，先量数据搬运",
+    "body": "FlashAttention 后来保留了完整注意力，通过分块减少显存读写。今天比较局部和全局注意力时，可加入优化过的精确实现作对照。",
+    "voice": "后续证据与研究启发",
+    "asOf": "2026-12-04",
+    "target": "flash",
+    "sources": [
+     "f-tile",
+     "t-next"
+    ]
+   }
+  ],
+  "survey": {
+   "scope": "围绕翻译中的注意力选择，按首次公开年排序。调研截至 2026-12-04。",
+   "queries": [
+    "沿 Transformer §1–4 追查编解码器与注意力",
+    "向前查分块精确注意力及其动机"
+   ],
+   "gaps": [
+    "卷积翻译和位置编码各有独立谱系，本图聚焦注意力。"
+   ]
+  }
+ },
+ "en": {
+  "title": "The Transformer lineage",
+  "question": "How did translation models get past passing a hidden state from word to word?",
+  "seed": "transformer",
+  "lanes": [
+   {
+    "id": "memory",
+    "label": "Sequence memory"
+   },
+   {
+    "id": "align",
+    "label": "Alignment and attention"
+   },
+   {
+    "id": "compute",
+    "label": "Parallel computation"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "lstm",
+    "label": "LSTM",
+    "year": 1997,
+    "lane": "memory",
+    "title": "Long Short-Term Memory",
+    "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
+    "change": "Gates control when a memory cell writes and reads information across time steps.",
+    "sources": [
+     "lstm-gate"
+    ]
+   },
+   {
+    "id": "cho",
+    "label": "RNN encoder–decoder",
+    "year": 2014,
+    "lane": "memory",
+    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+    "authors": "Kyunghyun Cho et al.",
+    "change": "An encoder compresses a source phrase into one vector. A decoder uses it to score a target phrase.",
+    "sources": [
+     "cho-code"
+    ]
+   },
+   {
+    "id": "bahdanau",
+    "label": "Bahdanau attention",
+    "year": 2014,
+    "lane": "align",
+    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "authors": "Dzmitry Bahdanau, Kyunghyun Cho & Yoshua Bengio",
+    "change": "For each target word, the decoder learns new weights over source positions.",
+    "sources": [
+     "b-align"
+    ]
+   },
+   {
+    "id": "parikh",
+    "label": "Decomposable attention",
+    "year": 2016,
+    "lane": "align",
+    "title": "A Decomposable Attention Model for Natural Language Inference",
+    "authors": "Ankur Parikh et al.",
+    "change": "A feed-forward model aligns words across two sentences to classify their relationship.",
+    "sources": [
+     "p-align"
+    ]
+   },
+   {
+    "id": "transformer",
+    "label": "Transformer",
+    "year": 2017,
+    "lane": "compute",
+    "title": "Attention Is All You Need",
+    "authors": "Ashish Vaswani et al.",
+    "change": "Self-attention connects positions directly. Training can process them in parallel. Translation still generates one token at a time.",
+    "sources": [
+     "t-design",
+     "t-cost",
+     "t-residual"
+    ],
+    "choice": "Use self-attention to exchange information and positional encodings to represent order."
+   },
+   {
+    "id": "flash",
+    "label": "FlashAttention",
+    "year": 2022,
+    "lane": "compute",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "authors": "Tri Dao et al.",
+    "change": "Tiles compute exact attention with fewer reads from and writes to GPU memory.",
+    "sources": [
+     "f-tile"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "id": "lstm-cho",
+    "from": "lstm",
+    "to": "cho",
+    "kind": "inspire",
+    "label": "Use gates to update the hidden state",
+    "why": "Cho and colleagues credit LSTM as inspiration for their update and reset gates.",
+    "sources": [
+     "cho-gates"
+    ],
+    "delta": "Change gates"
+   },
+   {
+    "id": "cho-bahdanau",
+    "from": "cho",
+    "to": "bahdanau",
+    "kind": "build",
+    "label": "Choose the source context at each step",
+    "why": "Bahdanau keeps the encoder and decoder. Each target step now weights several source states instead of relying on one fixed vector.",
+    "sources": [
+     "b-framework",
+     "b-align"
+    ],
+    "delta": "+ alignment"
+   },
+   {
+    "id": "bahdanau-parikh",
+    "from": "bahdanau",
+    "to": "parikh",
+    "kind": "build",
+    "label": "Use soft alignment to compare sentences",
+    "why": "Parikh uses neural attention to align words in two sentences, then combines the comparisons.",
+    "sources": [
+     "p-align"
+    ],
+    "delta": "Compare pairs"
+   },
+   {
+    "id": "bahdanau-transformer",
+    "from": "bahdanau",
+    "to": "transformer",
+    "kind": "build",
+    "label": "Keep attention between encoder and decoder",
+    "why": "The decoder still attends to source words. The Transformer also uses attention within each sequence.",
+    "sources": [
+     "t-cross",
+     "b-align"
+    ],
+    "delta": "Keep alignment"
+   },
+   {
+    "id": "parikh-transformer",
+    "from": "parikh",
+    "to": "transformer",
+    "kind": "context",
+    "label": "Cite attention without recurrence",
+    "why": "The Transformer cites a sentence-pair classifier as a precedent. Translation also has to generate a sequence.",
+    "sources": [
+     "t-context",
+     "p-align"
+    ],
+    "delta": "Context"
+   },
+   {
+    "id": "transformer-flash",
+    "from": "transformer",
+    "to": "flash",
+    "kind": "build",
+    "label": "Reorder memory access in attention",
+    "why": "FlashAttention preserves exact attention and avoids writing the entire attention matrix to GPU memory.",
+    "sources": [
+     "f-tile"
+    ],
+    "delta": "Tile attention"
+   }
+  ],
+  "sources": [
+   {
+    "id": "lstm-gate",
+    "title": "Long Short-Term Memory",
+    "where": "§4.1, PDF p. 9",
+    "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"
+   },
+   {
+    "id": "cho-code",
+    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+    "where": "Abstract, PDF p. 1",
+    "url": "https://aclanthology.org/D14-1179.pdf#page=1"
+   },
+   {
+    "id": "cho-gates",
+    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+    "where": "§2.3, PDF p. 3",
+    "url": "https://aclanthology.org/D14-1179.pdf#page=3"
+   },
+   {
+    "id": "b-framework",
+    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "where": "§§2.1–3, PDF p. 2",
+    "url": "https://arxiv.org/pdf/1409.0473v7#page=2"
+   },
+   {
+    "id": "b-align",
+    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "where": "Fig. 1 and Eq. 5, PDF p. 3",
+    "url": "https://arxiv.org/pdf/1409.0473v7#page=3"
+   },
+   {
+    "id": "p-align",
+    "title": "A Decomposable Attention Model for Natural Language Inference",
+    "where": "§2, PDF p. 2",
+    "url": "https://aclanthology.org/D16-1244.pdf#page=2"
+   },
+   {
+    "id": "t-context",
+    "title": "Attention Is All You Need",
+    "where": "§§1–2, PDF p. 2",
+    "url": "https://arxiv.org/pdf/1706.03762v7#page=2"
+   },
+   {
+    "id": "t-design",
+    "title": "Attention Is All You Need",
+    "where": "First version, §§1–3, PDF p. 2",
+    "url": "https://arxiv.org/pdf/1706.03762v1#page=2"
+   },
+   {
+    "id": "t-cross",
+    "title": "Attention Is All You Need",
+    "where": "§3.2.3, PDF p. 5",
+    "url": "https://arxiv.org/pdf/1706.03762v7#page=5"
+   },
+   {
+    "id": "t-residual",
+    "title": "Attention Is All You Need",
+    "where": "Side note: residual connections, §3.1, PDF p. 3",
+    "url": "https://arxiv.org/pdf/1706.03762v7#page=3"
+   },
+   {
+    "id": "t-matrix",
+    "title": "Attention Is All You Need",
+    "where": "First version, §3.2.1, PDF p. 4",
+    "url": "https://arxiv.org/pdf/1706.03762v1#page=4"
+   },
+   {
+    "id": "t-cost",
+    "title": "Attention Is All You Need",
+    "where": "First version, §4, Table 1, PDF p. 6",
+    "url": "https://arxiv.org/pdf/1706.03762v1#page=6"
+   },
+   {
+    "id": "t-next",
+    "title": "Attention Is All You Need",
+    "where": "First version, §7, PDF p. 10",
+    "url": "https://arxiv.org/pdf/1706.03762v1#page=10"
+   },
+   {
+    "id": "f-tile",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "where": "Fig. 1, PDF p. 2",
+    "url": "https://arxiv.org/pdf/2205.14135#page=2"
+   }
+  ],
+  "story": [
+   {
+    "key": "origins",
+    "title": "Give each target word a source",
+    "body": "Cho used one vector per phrase. Bahdanau let each target word attend to source words. The Transformer kept that connection.",
+    "voice": "Primary sources",
+    "asOf": "2014 to 2017",
+    "target": "bahdanau-transformer",
+    "sources": [
+     "b-align",
+     "t-cross"
+    ]
+   },
+   {
+    "key": "idea",
+    "title": "Remove the wait for the previous position",
+    "body": "The authors identify a delay: recurrent training waits for the preceding state. Self-attention connects positions in parallel.",
+    "voice": "Authors’ reasoning",
+    "asOf": "2017",
+    "target": "transformer",
+    "sources": [
+     "t-design",
+     "t-cost"
+    ]
+   },
+   {
+    "key": "timing",
+    "title": "Alignment met fast matrix multiplication",
+    "body": "Earlier work learned word alignments. Fast matrix multiplication made it practical to test attention across an entire sequence.",
+    "voice": "Map author’s reconstruction",
+    "asOf": "2017",
+    "target": "transformer",
+    "sources": [
+     "b-align",
+     "t-matrix",
+     "t-cost"
+    ]
+   },
+   {
+    "key": "horizon",
+    "title": "A 2017 experiment: attend locally",
+    "body": "The authors proposed local attention for large inputs. Narrow the window and measure both training cost and sensitivity to distant words.",
+    "voice": "Authors’ outlook and a proposed test",
+    "asOf": "2017-06-12",
+    "target": "transformer",
+    "sources": [
+     "t-next",
+     "t-cost"
+    ]
+   },
+   {
+    "key": "today",
+    "title": "For long sequences, measure data movement",
+    "body": "FlashAttention later reduced memory traffic with exact attention. When testing local attention, include an optimized exact implementation as a baseline.",
+    "voice": "Later result and research lesson",
+    "asOf": "2026-12-04",
+    "target": "flash",
+    "sources": [
+     "f-tile",
+     "t-next"
+    ]
+   }
+  ],
+  "survey": {
+   "scope": "Selected sources trace attention in translation. Stations use first public years. Survey date: 2026-12-04.",
+   "queries": [
+    "Followed encoder–decoder and attention references in Transformer §§1–4.",
+    "Followed later work on tiled exact attention."
+   ],
+   "gaps": [
+    "Convolutional translation and positional encodings have histories beyond this map."
+   ]
+  }
+ }
+}
+</script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const screen = window.matchMedia('(max-width: 760px)');
+  // The 728 px desktop embed has room for a horizontal map. This one breakpoint
+  // sets the automatic reading direction, independently of the detail-card layout.
+  const defaultVertical = window.matchMedia('(max-width: 600px)');
+  const validLayout = value => value === 'horizontal' || value === 'vertical' ? value : null;
+  const questionKeys = ['origins', 'idea', 'timing', 'horizon', 'today'];
+  const dash = new Map([
+    ['build', ''], ['inspire', '10 3'], ['compare', '9 3 2 3'],
+    ['context', '1 5'], ['parallel', '4 5'], ['pending', '10 4 1 4 1 4']
+  ]);
+  const words = {
+    zh: {
+      brand: 'AhaMetro · 灵感地铁', all: '全图', seed: '种子论文', paper: '论文站点', edge: '论文关系',
+      story: '想法怎么来的', locale: '切换为英文', lanes: '筛选研究线路', year: '年份',
+      direction: '阅读方向', horizontal: '横向 →', vertical: '纵向 ↓',
+      readFive: '沿五问阅读', perspective: '时间视角', questions: {origins:'来路', idea:'灵感', timing:'为什么是当时', horizon:'当时的下一步', today:'今天的启发'},
+      crossing: '轨道交会', pickEdge: '选择要看的关系',
+      choice: '本文的设计选择', neutral: {compare:'实验对照', context:'背景引用', parallel:'制图者对照', pending:'待核'},
+      map: '可交互的AhaMetro · 灵感地铁', scroll: '可滚动的地铁图', legend: '关系线型',
+      hint: '点站看论文，点线看关系。年份标出发表顺序。', close: '关闭详情', previous: '上一步', next: '下一步',
+      refs: '原文与位置', noRefs: '这条记录暂未附原文。', links: '相连的论文', papers: '两端论文',
+      sourceLink: '本站链接', edgeLink: '本关系链接', track: '图中位置', and: ' 与 ',
+      more: n => '展开另 ' + n + ' 项', idle: '点选论文或关系', evidence: '阅读详情',
+      types: {build:'采用或改写', inspire:'作者明说启发', compare:'实验对照', context:'背景引用', parallel:'制图者对照', pending:'待核'},
+      survey: '检索范围与缺口', scope: '检索范围', queries: '检索词', gaps: '尚缺的证据',
+      outlook: '未来分支', field: '领域问题', era: '时代条件', alternative: '另一条路径', bet: '可检验的判断', test: '怎样检验',
+      bad: '地图数据无法读取。请检查 map-data 中的 JSON。', empty: '还没有可绘制的论文站点。',
+      skipped: n => '有 ' + n + ' 项数据缺少有效标识或引用，已跳过。', unknownLink: '地址中的站点或关系未收录，现显示全图。'
+    },
+    en: {
+      brand: 'AhaMetro', all: 'All lines', seed: 'Seed paper', paper: 'Paper station', edge: 'Paper relationship',
+      story: 'Where the idea came from', locale: 'Switch to Chinese', lanes: 'Filter research lines', year: 'Years',
+      direction: 'Reading direction', horizontal: 'Horizontal →', vertical: 'Vertical ↓',
+      readFive: 'Five questions', perspective: 'As of', questions: {origins:'Origins', idea:'The idea', timing:'Why then?', horizon:'Next steps then', today:'Lessons today'},
+      crossing: 'Overlapping tracks', pickEdge: 'Choose a relationship',
+      choice: 'This paper’s choice', neutral: {compare:'Comparison', context:'Background', parallel:'Map author’s comparison', pending:'Unverified'},
+      map: 'Interactive paper lineage map', scroll: 'Scrollable transit map', legend: 'Relationship line styles',
+      hint: 'Select a station for a paper or a line for its evidence. Years show publication order.', close: 'Close details', previous: 'Previous', next: 'Next',
+      refs: 'Sources and locations', noRefs: 'No source is attached to this record yet.', links: 'Connected papers', papers: 'Papers on this line',
+      sourceLink: 'Link to this station', edgeLink: 'Link to this relationship', track: 'On the map', and: ' and ',
+      more: n => 'Show ' + n + ' more', idle: 'Select a paper or a relationship', evidence: 'Details',
+      types: {build:'Adopts or adapts', inspire:'Stated inspiration', compare:'Experimental comparison', context:'Background citation', parallel:'Map author’s comparison', pending:'Unverified'},
+      survey: 'Search scope and gaps', scope: 'Scope', queries: 'Search terms', gaps: 'Missing evidence',
+      outlook: 'What could change next', field: 'Research question', era: 'Conditions today', alternative: 'Alternative', bet: 'Prediction', test: 'How to test it',
+      bad: 'The map data could not be read. Check the JSON in map-data.', empty: 'There are no paper stations to draw yet.',
+      skipped: n => n + ' incomplete or unmatched data item' + (n === 1 ? ' was' : 's were') + ' skipped.', unknownLink: 'This address names an unknown station or relationship. Showing the full map.'
+    }
+  };
+  const arr = value => Array.isArray(value) ? value : [];
+  const str = value => typeof value === 'string' ? value.trim() : '';
+  const strings = value => arr(value).map(str).filter(Boolean);
+  const listText = value => Array.isArray(value) ? strings(value).join(', ') : str(value);
+  function singleLanguage(raw) {
+    if (raw.lang === 'zh' || raw.lang === 'en') return raw.lang;
+    const words = [raw.question, raw.title, ...arr(raw.nodes).slice(0, 4).map(n => n?.change),
+      ...arr(raw.story).slice(0, 2).map(step => step?.body)].map(str).join(' ');
+    const han = (words.match(/[\u3400-\u9fff]/g) || []).length;
+    const latin = (words.match(/[A-Za-z]+/g) || []).length;
+    if (han || latin) return han >= Math.max(1, latin / 2) ? 'zh' : 'en';
+    return /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
+  }
+  function element(tag, cls, value) {
+    const result = document.createElement(tag);
+    if (cls) result.className = cls;
+    if (value !== undefined) result.textContent = value;
+    return result;
+  }
+  function vector(tag, attrs, value) {
+    const result = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [name, v] of Object.entries(attrs)) result.setAttribute(name, String(v));
+    if (value !== undefined) result.textContent = value;
+    return result;
+  }
+  function safeURL(value) {
+    try {
+      const url = new URL(str(value));
+      return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+    } catch { return ''; }
+  }
+  // Normalize once. Maps keep author-supplied IDs out of CSS selectors and element IDs.
+  function readMap(raw) {
+    let skipped = 0;
+    function index(rows, accept) {
+      const byId = new Map();
+      for (const row of arr(rows)) {
+        const id = str(row && row.id);
+        const item = id && !byId.has(id) && accept(row, id);
+        if (item) byId.set(id, item);
+        else skipped++;
+      }
+      return byId;
+    }
+    const sources = index(raw.sources, (r, id) => ({id, title:str(r.title), where:str(r.where), url:safeURL(r.url)}));
+    function refs(value) {
+      return [...new Set(strings(value))].filter(id => {
+        if (sources.has(id)) return true;
+        skipped++;
+        return false;
+      });
+    }
+    const lanes = index(raw.lanes, (r, id) => ({id, label:str(r.label) || id}));
+    Array.from(lanes.values()).forEach((lane, i) => { lane.index = i; lane.color = 'var(--r' + (i % 8) + ')'; });
+    const nodes = index(raw.nodes, (r, id) => {
+      const lane = str(r.lane);
+      if (!Number.isInteger(r.year) || !lanes.has(lane)) return null;
+      return {id, lane, year:r.year, label:str(r.label) || str(r.title) || id, title:str(r.title), authors:listText(r.authors), change:str(r.change), choice:str(r.choice), sources:refs(r.sources)};
+    });
+    const edges = index(raw.edges, (r, id) => {
+      const from = str(r.from), to = str(r.to), kind = str(r.kind);
+      if (nodes.has(id) || !nodes.has(from) || !nodes.has(to) || from === to || !dash.has(kind)) return null;
+      return {id, from, to, kind, label:str(r.label), delta:str(r.delta), why:str(r.why), sources:refs(r.sources)};
+    });
+    const order = Array.from(nodes.values()).sort((a, b) => a.year - b.year);
+    const incident = new Map(order.map(n => [n.id, []]));
+    for (const edge of edges.values()) {
+      incident.get(edge.from).push(edge);
+      incident.get(edge.to).push(edge);
+    }
+    const story = [], questionSteps = new Map();
+    for (const row of arr(raw.story)) {
+      const target = str(row && row.target);
+      if (!nodes.has(target) && !edges.has(target)) { skipped++; continue; }
+      const key = questionKeys.includes(row.key) ? row.key : '';
+      if (key && !questionSteps.has(key)) questionSteps.set(key, story.length);
+      const asOf = Number.isInteger(row.asOf) ? String(row.asOf) : str(row.asOf);
+      story.push({target, key, asOf, title:str(row.title), body:str(row.body), voice:str(row.voice), sources:refs(row.sources)});
+    }
+    const seed = nodes.has(str(raw.seed)) ? str(raw.seed) : order[0]?.id;
+    if (order.length && seed !== str(raw.seed)) skipped++;
+    const survey = raw.survey || {}, forecast = raw.outlook || {};
+    const outlook = {sources:refs(forecast.sources)};
+    for (const key of ['field', 'era', 'alternative', 'bet', 'test']) outlook[key] = str(forecast[key]);
+    return {title:str(raw.title), question:str(raw.question), seed, lanes, nodes, edges, sources, story, questionSteps, order, incident, skipped,
+      survey:{scope:str(survey.scope), queries:strings(survey.queries), gaps:strings(survey.gaps)}, outlook};
+  }
+  const initialHash = new URLSearchParams(location.hash.slice(1));
+  const initialQuery = new URLSearchParams(location.search);
+  let locale = (initialHash.get('lang') || initialQuery.get('lang')) === 'en' ? 'en' : 'zh';
+  let t = words[locale], packs, data;
+  function notice(message) { $('notice').textContent = message; $('notice').hidden = !message; }
+  try {
+    const raw = JSON.parse($('map-data').textContent);
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw Error();
+    if (raw.zh || raw.en) {
+      packs = new Map();
+      for (const lang of ['zh', 'en']) if (raw[lang] && typeof raw[lang] === 'object') packs.set(lang, readMap(raw[lang]));
+      if (!packs.size) throw Error();
+      if (!packs.has(locale)) locale = packs.keys().next().value;
+    } else { locale = singleLanguage(raw); packs = new Map([[locale, readMap(raw)]]); }
+    t = words[locale];
+    data = packs.get(locale);
+  } catch {
+    document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
+    $('brand').textContent = $('title').textContent = t.brand;
+    notice(t.bad);
+    return;
+  }
+  const state = {lane:null, active:data.seed, view:data.seed ? {type:'node', id:data.seed} : null,
+    sheet:false, origin:null, storyIndex:0, fragmentLang:initialHash.has('lang'),
+    direction:validLayout(initialHash.get('layout')) || validLayout(initialQuery.get('layout')), fragmentLayout:!!validLayout(initialHash.get('layout'))};
+  const readingDirection = () => state.direction || (defaultVertical.matches ? 'vertical' : 'horizontal');
+  let layout, drawn = new Map(), touchBands = new Map(), measuredWidth = -1, measuredDirection, renderFrame = 0;
+  function names(edge) {
+    const joiner = ['build', 'inspire'].includes(edge.kind) ? ' → ' : t.and;
+    return data.nodes.get(edge.from).label + joiner + data.nodes.get(edge.to).label;
+  }
+  // Only an authored change on a substantive connection becomes an operation.
+  // Other relation types can carry a neutral role on the map.
+  function operation(edge) { return (edge.kind === 'build' || edge.kind === 'inspire') ? edge.delta : ''; }
+  function mapLabel(edge) { return operation(edge) || (edge.delta ? t.neutral[edge.kind] : ''); }
+  function sample(kind) {
+    const label = element('span', 'kind');
+    const glyph = vector('svg', {viewBox:'0 0 26 9', 'aria-hidden':'true'});
+    glyph.append(vector('path', {d:'M1 4.5H25', fill:'none', stroke:'currentColor', 'stroke-width':2.2, 'stroke-linecap':'round', 'stroke-dasharray':dash.get(kind) || 'none'}));
+    label.append(glyph, document.createTextNode(t.types[kind]));
+    return label;
+  }
+  function moreRows(items, render, first) {
+    const group = document.createDocumentFragment();
+    items.slice(0, first).forEach(item => group.append(render(item)));
+    if (items.length > first) {
+      const extra = element('details');
+      extra.append(element('summary', '', t.more(items.length - first)));
+      items.slice(first).forEach(item => extra.append(render(item)));
+      group.append(extra);
+    }
+    return group;
+  }
+  function references(ids) {
+    const section = element('section', 'references');
+    section.append(element('h3', '', t.refs));
+    if (!ids.length) { section.append(element('p', 'meta', t.noRefs)); return section; }
+    section.append(moreRows(ids, id => {
+      const source = data.sources.get(id), row = element('p', 'source');
+      const title = source.title || source.url || id;
+      if (source.url) {
+        const link = element('a', '', title);
+        link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.dataset.source = id;
+        if (source.where) link.setAttribute('aria-label', title + ' · ' + source.where);
+        row.append(link);
+      } else row.append(document.createTextNode(title));
+      if (source.where) row.append(element('span', 'where', source.where));
+      return row;
+    }, 2));
+    return section;
+  }
+  function section(heading, text) {
+    const root = element('section');
+    root.append(element('h3', '', heading));
+    if (Array.isArray(text)) {
+      const list = element('ul');
+      text.forEach(value => list.append(element('li', '', value)));
+      root.append(list);
+    } else root.append(element('p', '', text));
+    return root;
+  }
+  function renderIntro() {
+    document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
+    document.title = data.title || t.brand;
+    const fullGuide = data.questionSteps.size === questionKeys.length;
+    const guideLabel = fullGuide ? t.readFive : t.story;
+    for (const [id, value] of Object.entries({brand:t.brand, title:data.title || t.brand, question:data.question, 'story-label':guideLabel,
+      'seed-label':t.seed, 'seed-name':data.nodes.get(data.seed)?.label || '', 'layout-horizontal':t.horizontal, 'layout-vertical':t.vertical, hint:t.hint, previous:'← ' + t.previous, next:t.next + ' →',
+      'survey-label':t.survey, 'outlook-label':t.outlook})) $(id).textContent = value;
+    $('language').textContent = locale === 'zh' ? 'English' : '中文';
+    $('language').lang = locale === 'zh' ? 'en' : 'zh-CN';
+    $('language').setAttribute('aria-label', t.locale); $('language').hidden = packs.size < 2;
+    $('directions').setAttribute('aria-label',t.direction);
+    $('story-toggle').hidden = !data.story.length; $('close').setAttribute('aria-label', t.close); $('close').title = t.close + ' (Esc)';
+    const guide = $('guide');
+    guide.hidden = !data.story.length; guide.setAttribute('aria-label', guideLabel);
+    guide.closest('.intro').classList.toggle('five', fullGuide);
+    guide.querySelectorAll('[data-question]').forEach(b => b.remove());
+    if (fullGuide) for (const key of questionKeys) {
+      const button = action(t.questions[key], event => storyAt(data.questionSteps.get(key), event.currentTarget), 'question-link');
+      button.dataset.question = key; button.setAttribute('aria-controls', 'dock');
+      guide.append(button);
+    }
+    $('filters').setAttribute('aria-label', t.lanes); $('map').setAttribute('aria-label', t.map);
+    $('viewport').setAttribute('aria-label', t.scroll); $('chart').setAttribute('aria-label', t.map);
+    $('legend').setAttribute('aria-label', t.legend); $('legend').replaceChildren();
+    const used = new Set(Array.from(data.edges.values(), e => e.kind));
+    for (const kind of dash.keys()) if (used.has(kind)) $('legend').append(sample(kind));
+    const filters = $('filters'); filters.replaceChildren();
+    function chip(id, label, color) {
+      const button = element('button', 'chip'); button.type = 'button'; button.dataset.lane = id || '';
+      if (color) { const dot = element('span', 'dot'); dot.style.setProperty('--route', color); button.append(dot); }
+      button.append(document.createTextNode(label));
+      button.addEventListener('click', () => chooseLane(id));
+      filters.append(button);
+    }
+    chip(null, t.all);
+    for (const lane of data.lanes.values()) chip(lane.id, lane.label, lane.color);
+    const survey = $('survey-copy'), outlook = $('outlook-copy'); survey.replaceChildren(); outlook.replaceChildren();
+    for (const key of ['scope', 'queries', 'gaps']) if (data.survey[key].length) survey.append(section(t[key], data.survey[key]));
+    for (const key of ['field', 'era', 'alternative', 'bet', 'test']) if (data.outlook[key]) outlook.append(section(t[key], data.outlook[key]));
+    if (data.outlook.sources.length) outlook.append(references(data.outlook.sources));
+    $('survey').hidden = !survey.childElementCount; $('outlook').hidden = !outlook.childElementCount;
+    $('application').hidden = !data.nodes.size;
+    notice(data.nodes.size ? (data.skipped ? t.skipped(data.skipped) : '') : t.empty);
+  }
+  // A single station model drives both projections. Horizontal maps group stations by year and
+  // line. Vertical maps give each station a reading row beside its track.
+  function geometry(width, vertical) {
+    const nodes = data.order, count = data.lanes.size;
+    const station = new Map(), ticks = [], years = new Map();
+    let w = width, h, step, laneGap, labelX = 0;
+    if (vertical) {
+      laneGap = Math.max(19, Math.min(31, (width * .41 - 22) / Math.max(1, count - 1)));
+      labelX = 22 + (count - 1) * laneGap + 28;
+      w = Math.max(width, Math.ceil(labelX + 145));
+      step = 64; h = nodes.length * step + 10;
+      nodes.forEach((n, i) => {
+        station.set(n.id, {u:36 + i * step, v:22 + data.lanes.get(n.lane).index * laneGap});
+      });
+    } else {
+      for (const node of nodes) {
+        if (!years.has(node.year)) years.set(node.year, []);
+        years.get(node.year).push(node);
+      }
+      let numSlots = 0;
+      for (const [year, group] of years) {
+        const perLane = new Map();
+        for (const n of group) {
+          const slot = perLane.get(n.lane) || 0;
+          station.set(n.id, {slot:numSlots + slot, lane:data.lanes.get(n.lane).index});
+          perLane.set(n.lane, slot + 1);
+        }
+        const span = Math.max(...perLane.values());
+        if (span > 1) group.forEach(n => { station.get(n.id).showYear = true; });
+        ticks.push({year, slot:numSlots + (span - 1) / 2});
+        numSlots += span;
+      }
+      step = Math.max(107, Math.min(173, (width - 116) / Math.max(1, numSlots - 1)));
+      w = Math.max(width, Math.ceil(116 + step * (numSlots - 1)));
+      const left = (w - step * (numSlots - 1)) / 2;
+      laneGap = 88; h = Math.max(183, 145 + (count - 1) * laneGap);
+      for (const point of station.values()) { point.u = left + point.slot * step; point.v = 72 + point.lane * laneGap; }
+      for (const tick of ticks) tick.x = left + tick.slot * step;
+    }
+    const project = (u, v) => vertical ? {x:v, y:u} : {x:u, y:v};
+    const routes = new Map(), occupancy = new Map(), pairCount = new Map();
+    // A bypass keeps a long edge off an intervening station on the same line.
+    // Allocate the center track to short edges first, then fan out overlapping spans.
+    const spanOf = e => Math.abs(station.get(e.from).u - station.get(e.to).u);
+    const ordered = [...data.edges.values()].sort((a, b) => spanOf(a) - spanOf(b));
+    for (const edge of ordered) {
+      let a = station.get(edge.from), b = station.get(edge.to);
+      if (a.u > b.u) [a, b] = [b, a];
+      const span = b.u - a.u;
+      const pair = JSON.stringify([edge.from, edge.to].sort());
+      const sibling = pairCount.get(pair) || 0; pairCount.set(pair, sibling + 1);
+      let points;
+      if (span < 1) {
+        const direction = Math.sign(b.v - a.v);
+        const distance = Math.min(12, Math.abs(b.v - a.v) / 3);
+        const lift = (sibling % 2 ? -1 : 1) * Math.min(44, 23 + 6 * Math.floor(sibling / 2));
+        const flank = a.u + lift, bend = Math.sign(lift) * distance;
+        points = [[a.u,a.v],[flank-bend,a.v],[flank,a.v+direction*distance],
+          [flank,b.v-direction*distance],[flank-bend,b.v],[b.u,b.v]];
+      } else {
+        if (!occupancy.has(a.v)) occupancy.set(a.v, []);
+        const tracks = occupancy.get(a.v);
+        const blocked = [...station.values()].some(p => p.v === a.v && p.u > a.u && p.u < b.u);
+        let track = blocked ? 1 : 0;
+        while ((tracks[track] || []).some(([start, end]) => start < b.u - 1 && end > a.u + 1)) track++;
+        (tracks[track] ||= []).push([a.u,b.u]);
+        const depth = Math.ceil(track / 2), sign = track % 2 ? -1 : 1;
+        const offset = sign * Math.min(laneGap * .39, vertical ? 12 : 31) * (1 - Math.pow(.63, depth));
+        const corridor = a.v + offset, lead = Math.abs(offset);
+        points = [[a.u,a.v],[a.u+lead,corridor]];
+        if (a.v === b.v) {
+          points.push([b.u-lead,corridor]);
+        } else {
+          const turn = b.u - Math.min(span * .43, step * (.29 + (track % 4) * .045));
+          const direction = Math.sign(b.v - corridor);
+          const bend = Math.min(vertical ? 9 : 17, Math.abs(b.v - corridor) / 2, span / 7);
+          points.push([turn-bend,corridor],[turn,corridor+direction*bend],[turn,b.v-direction*bend],[turn+bend,b.v]);
+        }
+        points.push([b.u,b.v]);
+      }
+      const coords = points.map(([u,v]) => project(u,v));
+      let length = 0;
+      const lengths = coords.slice(1).map((p, i) => {
+        const part = Math.hypot(p.x - coords[i].x, p.y - coords[i].y); length += part; return part;
+      });
+      let remaining = length / 2, mid = coords[0];
+      for (let i = 0; i < lengths.length; i++) {
+        if (lengths[i] && remaining <= lengths[i]) {
+          const fraction = remaining / lengths[i];
+          mid = {x:coords[i].x + fraction * (coords[i+1].x - coords[i].x), y:coords[i].y + fraction * (coords[i+1].y - coords[i].y)};
+          break;
+        }
+        remaining -= lengths[i];
+      }
+      routes.set(edge.id, {path:coords.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' '), mid, coords});
+    }
+    return {w,h,vertical,step,labelX,station,ticks,routes,project, blockers:[]};
+  }
+  const measure = document.createElement('canvas').getContext('2d');
+  function labelLines(label, maxWidth, vertical) {
+    if (!measure) return [label];
+    measure.font = '600 ' + (vertical ? '14px ' : '13px ') + getComputedStyle(document.body).fontFamily;
+    const length = text => measure.measureText(text).width;
+    const tokens = label.match(/[A-Za-z0-9][A-Za-z0-9’'/-]*|\s+|[^\s]/gu) || [];
+    const lines = []; let line = '';
+    for (const token of tokens) {
+      // Long identifiers can break within a word. Ordinary titles preserve word boundaries.
+      const pieces = length(token) > maxWidth ? [...token] : [token];
+      for (const piece of pieces) {
+        if (line.trim() && length(line + piece) > maxWidth) { lines.push(line.trim()); line = ''; }
+        line += line.length ? piece : piece.trimStart();
+      }
+    }
+    if (line.trim()) lines.push(line.trim());
+    if (lines.length > 2) {
+      let last = lines[1];
+      while (last && length(last + '…') > maxWidth) last = [...last].slice(0, -1).join('');
+      return [lines[0], last.trimEnd() + '…'];
+    }
+    return lines;
+  }
+  function item(type, id, title) {
+    const cls = type === 'node' ? 'station' : 'edge';
+    const g = vector('g', {class:'feature ' + cls, role:'button', tabindex:0, 'aria-label':title, ['data-' + type]:id});
+    g.append(vector('title', {}, title));
+    g.addEventListener('click', event => {
+      if (type === 'node' || event.detail === 0) openItem(type, id, g);
+    });
+    g.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openItem(type, id, g); }
+    });
+    drawn.set(id, g);
+    return g;
+  }
+  function segmentDistance(point, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, squared = dx*dx + dy*dy;
+    const fraction = squared ? Math.max(0, Math.min(1, ((point.x-a.x)*dx + (point.y-a.y)*dy) / squared)) : 0;
+    return Math.hypot(point.x-a.x-fraction*dx, point.y-a.y-fraction*dy);
+  }
+  function pickTrack(event) {
+    if (!event.detail || !event.target.closest('[data-edge],[data-hit-edge]')) return;
+    const matrix = $('chart').getScreenCTM();
+    if (!matrix) return;
+    const point = new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+    const scale = Math.hypot(matrix.a,matrix.b), hits = [];
+    for (const [id, route] of layout.routes) {
+      if (drawn.get(id).getAttribute('aria-hidden') === 'true') continue;
+      let distance = Infinity;
+      for (let i = 1; i < route.coords.length; i++) {
+        distance = Math.min(distance, segmentDistance(point,route.coords[i-1],route.coords[i]) * scale);
+      }
+      if (distance <= 13.5) hits.push({id,distance});
+    }
+    hits.sort((a,b) => a.distance - b.distance);
+    if (!hits.length) return;
+    const ids = hits.filter(hit => hit.distance - hits[0].distance <= .8).map(hit => hit.id);
+    if (ids.length === 1) { openItem('edge', ids[0], drawn.get(ids[0])); return; }
+    remember(drawn.get(ids[0]));
+    state.sheet = true; state.active = null; state.view = {type:'crossing',ids};
+    markGraph(); renderCard(); updateAddress();
+    $('card-title').focus({preventScroll:true});
+  }
+  function annotations(visible) {
+    const layer = $('edge-annotations'), fallback = $('operation-fallback');
+    if (!layer) return;
+    layer.replaceChildren(); fallback.replaceChildren(); fallback.hidden = true;
+    const edge = data.edges.get(state.active), node = data.nodes.get(state.active);
+    let candidates;
+    if (edge) candidates = mapLabel(edge) ? [edge] : [];
+    else {
+      if (!node) return;
+      const neighbors = data.incident.get(node.id);
+      candidates = [...new Set([...neighbors.filter(e => e.to === node.id), ...neighbors])]
+        .filter(e => operation(e) && (!visible || visible.has(e.id))).slice(0,screen.matches ? 1 : 2);
+    }
+    if (!candidates.length) return;
+    const occupied = [...layout.blockers];
+    if (measure) measure.font = '620 11.5px ' + getComputedStyle(document.body).fontFamily;
+    const widthOf = s => measure ? measure.measureText(s).width : [...s].length * 10;
+    const focus = node && layout.station.get(node.id);
+    const near = focus && layout.project(focus.u,focus.v);
+    for (const e of candidates) {
+      const full = mapLabel(e), route = layout.routes.get(e.id);
+      const chars = [...full];
+      while (chars.length > 1 && widthOf(chars.join('') + '…') > 129) chars.pop();
+      const label = chars.join('') + (chars.length < [...full].length ? '…' : '');
+      const w = Math.ceil(widthOf(label)) + 12, h = 19;
+      const anchors = [route.mid];
+      for (let i = 1; i < route.coords.length; i++) {
+        const a = route.coords[i-1], b = route.coords[i], len = Math.hypot(b.x-a.x,b.y-a.y);
+        if (len < 14) continue;
+        for (const k of len > 80 ? [Math.min(.33,32/len), .5, 1-Math.min(.33,32/len)] : [.5]) {
+          anchors.push({x:a.x+k*(b.x-a.x),y:a.y+k*(b.y-a.y)});
+        }
+      }
+      if (near) anchors.sort((a,b) => Math.hypot(a.x-near.x,a.y-near.y) - Math.hypot(b.x-near.x,b.y-near.y));
+      let placed = false;
+      for (const a of anchors) {
+        const offsets = [[-w/2,-h-6],[-w/2,7],[8,-h/2],[-w-8,-h/2]];
+        for (const [dx,dy] of offsets) {
+          const x = a.x + dx, y = a.y + dy;
+          if (x < 3 || y < (layout.vertical ? 3 : 26) || x+w > layout.w-3 || y+h > layout.h-3) continue;
+          if (occupied.some(b => x < b.x+b.w+3 && x+w > b.x-3 && y < b.y+b.h+3 && y+h > b.y-3)) continue;
+          const tag = vector('g',{class:'operation-tag','data-delta':e.id});
+          tag.style.setProperty('--route',data.lanes.get(data.nodes.get(e.from).lane).color);
+          const tipX = Math.max(x,Math.min(x+w,a.x)), tipY = Math.max(y,Math.min(y+h,a.y));
+          tag.append(vector('title',{},names(e) + ' · ' + full),
+            vector('line',{x1:a.x,y1:a.y,x2:tipX,y2:tipY}), vector('circle',{cx:a.x,cy:a.y,r:2.2}),
+            vector('rect',{x,y,width:w,height:h,rx:4}), vector('text',{x:x+6,y:y+13.5},label));
+          tag.addEventListener('click',() => openItem('edge',e.id,drawn.get(e.id)));
+          layer.append(tag); occupied.push({x,y,w,h}); placed = true; break;
+        }
+        if (placed) break;
+      }
+      if (!placed) {
+        // Dense geometry can leave no clear spot. Keep the operation tied to both papers.
+        const button = action(names(e) + ' · ' + full, () => openItem('edge',e.id,drawn.get(e.id)));
+        button.dataset.delta = e.id;
+        fallback.append(button); fallback.hidden = false;
+      }
+    }
+  }
+  function draw() {
+    if (!data.nodes.size) return;
+    const viewport = $('viewport'), chart = $('chart'), direction = readingDirection(), vertical = direction === 'vertical';
+    // A vertical scrollbar can change clientWidth after drawing a tall map. Derive
+    // width from the map's content box and leave native scrollbar sizing to the host.
+    const width = Math.max(180, Math.floor(viewport.clientWidth || $('map').clientWidth));
+    measuredWidth = width; measuredDirection = direction; drawn = new Map(); touchBands = new Map();
+    layout = geometry(width, vertical);
+    const {w,h,project,station,ticks,routes} = layout;
+    chart.dataset.layout = direction;
+    for (const btn of $('directions').children) btn.setAttribute('aria-pressed',String(btn.dataset.layoutChoice === direction));
+    chart.setAttribute('width', w); chart.setAttribute('height', h); chart.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    const art = document.createDocumentFragment();
+    if (vertical) {
+      for (let i = 1; i < data.order.length; i++) {
+        const y = station.get(data.order[i].id).u - layout.step / 2;
+        art.append(vector('line', {x1:layout.labelX, y1:y, x2:w-9, y2:y, class:'row-rule', 'aria-hidden':'true'}));
+      }
+    } else {
+      for (const {year,x} of ticks) {
+        art.append(vector('line', {x1:x, y1:28, x2:x, y2:h-13, class:'year-line', 'aria-hidden':'true'}));
+        art.append(vector('text', {x, y:20, class:'tick', 'text-anchor':'middle', 'aria-hidden':'true'}, year));
+      }
+    }
+    // Paint every 26 px touch band behind every centerline. A later edge's
+    // padding can no longer swallow an earlier edge while it is visibly distinct.
+    const bands = vector('g', {'aria-hidden':'true'});
+    art.append(bands);
+    for (const edge of data.edges.values()) {
+      const g = item('edge', edge.id, [...new Set([t.types[edge.kind], names(edge), edge.label, mapLabel(edge)].filter(Boolean))].join(' · '));
+      g.style.setProperty('--route', data.lanes.get(data.nodes.get(edge.from).lane).color);
+      const d = routes.get(edge.id).path;
+      const band = vector('path', {d, class:'touch-band', 'data-hit-edge':edge.id});
+      bands.append(band); touchBands.set(edge.id,band);
+      g.append(vector('path', {d,class:'edge-glow'}), vector('path', {d,class:'wire','stroke-dasharray':dash.get(edge.kind) || 'none'}), vector('path', {d,class:'hit'}));
+      art.append(g);
+    }
+    for (const node of data.order) {
+      const p = station.get(node.id), {x,y} = project(p.u,p.v), isSeed = node.id === data.seed;
+      const g = item('node', node.id, [isSeed ? t.seed : t.paper, node.label, node.year, data.lanes.get(node.lane).label].join(' · '));
+      g.style.setProperty('--route', data.lanes.get(node.lane).color); g.classList.toggle('seed', isSeed);
+      const transfer = data.incident.get(node.id).some(e => data.nodes.get(e.from).lane !== data.nodes.get(e.to).lane);
+      g.append(vector('circle', {cx:x, cy:y, r:vertical ? 19 : 17, fill:'transparent'}));
+      g.append(vector('circle', {cx:x, cy:y, r:isSeed ? 15 : 12, class:'select-ring'}));
+      if (isSeed || transfer) g.append(vector('circle', {cx:x, cy:y, r:isSeed ? 10.8 : 9.2, class:'outer-ring'}));
+      g.append(vector('circle', {cx:x, cy:y, r:6.4, class:'node-ring'}));
+      if (isSeed) g.append(vector('circle', {cx:x, cy:y, r:2.5, class:'seed-core'}));
+      const labelX = vertical ? layout.labelX : x;
+      const available = vertical ? w - labelX - 10 : Math.min(136, layout.step - 10);
+      const lines = labelLines(node.label, available, vertical);
+      const base = vertical ? y - (lines.length > 1 ? 10 : 2) : y + 27;
+      const labelRect = vertical ? {x:labelX-6,y:y-27,width:w-labelX+3,height:54} :
+        {x:x-available/2,y:y+11,width:available,height:lines.length*16+9};
+      g.append(vector('rect', {...labelRect, fill:'transparent'}));
+      lines.forEach((line, i) => g.append(vector('text', {x:labelX,y:base+i*16,'text-anchor':vertical?'start':'middle','aria-hidden':'true'}, line)));
+      if (vertical || p.showYear) g.append(vector('text', {x:labelX,y:base+lines.length*16+2,class:'node-meta','text-anchor':vertical?'start':'middle','aria-hidden':'true'}, node.year + (vertical && isSeed ? ' · '+t.seed : '')));
+      const textW = Math.min(available, Math.max(50, ...lines.map(line => measure ? measure.measureText(line).width : available)));
+      layout.blockers.push({x:x-14,y:y-14,w:28,h:28},
+        {x:vertical ? labelX : x-textW/2,y:base-13,w:textW,h:lines.length*16 + (vertical || p.showYear ? 16 : 0)});
+      art.append(g);
+    }
+    art.append(vector('g',{id:'edge-annotations','aria-hidden':'true'}));
+    chart.replaceChildren(art);
+    const first = data.order[0].year, last = data.order[data.order.length-1].year;
+    $('axis-note').textContent = t.year + (vertical ? ' ↓ ' : ' → ') + first + (first === last ? '' : '–' + last);
+    markGraph();
+  }
+  function allowed() {
+    if (!state.lane) return null;
+    const ids = new Set(data.order.filter(n => n.lane === state.lane).map(n => n.id));
+    for (const edge of data.edges.values()) {
+      if (data.nodes.get(edge.from).lane === state.lane || data.nodes.get(edge.to).lane === state.lane) {
+        ids.add(edge.id); ids.add(edge.from); ids.add(edge.to);
+      }
+    }
+    return ids;
+  }
+  function markGraph() {
+    const visible = allowed();
+    for (const [id,g] of drawn) {
+      const muted = !!visible && !visible.has(id);
+      g.classList.toggle('faded', muted); g.classList.toggle('selected', id === state.active);
+      g.classList.toggle('at-crossing', state.view?.type === 'crossing' && state.view.ids.includes(id));
+      touchBands.get(id)?.classList.toggle('faded', muted);
+      g.setAttribute('aria-pressed', String(id === state.active));
+      // Keyboard readers enter by station. Its detail has a native button for every
+      // connected edge, so a dense map never puts all the wires ahead of the papers.
+      g.setAttribute('aria-hidden', String(muted)); g.setAttribute('tabindex', !muted && data.nodes.has(id) ? '0' : '-1');
+    }
+    for (const btn of $('filters').children) btn.setAttribute('aria-pressed', String(btn.dataset.lane === (state.lane || '')));
+    annotations(visible);
+  }
+  function reveal(id, explicit = false) {
+    if (!layout || !id) return;
+    const node = layout.station.get(id), pos = node ? layout.project(node.u,node.v) : layout.routes.get(id)?.mid;
+    if (!pos) return;
+    const viewport = $('viewport');
+    let box = viewport.getBoundingClientRect();
+    const sheetTop = () => screen.matches && state.sheet ? $('dock').getBoundingClientRect().top : window.innerHeight;
+    if (explicit && screen.matches && (sheetTop() - box.top < 105 || box.bottom < 70)) {
+      window.scrollBy(0, box.top - 12); box = viewport.getBoundingClientRect();
+    }
+    const top = Math.max(0, -box.top);
+    const bottom = Math.max(top + 24, Math.min(viewport.clientHeight, sheetTop() - box.top - 6));
+    const aim = (top + bottom) / 2;
+    viewport.scrollTop = Math.max(0,pos.y - aim);
+    viewport.scrollLeft = Math.max(0,pos.x - viewport.clientWidth*.5);
+    if (explicit && screen.matches) {
+      const actual = viewport.getBoundingClientRect().top + pos.y - viewport.scrollTop;
+      if (actual > sheetTop() - 30) window.scrollBy(0, actual - sheetTop() + 50);
+    }
+  }
+  function fragment(view, includeLanguage = state.fragmentLang, includeLayout = state.fragmentLayout) {
+    const params = new URLSearchParams();
+    if (view && view.type !== 'crossing') params.set(view.type, view.type === 'story' ? view.index + 1 : view.id);
+    if (includeLanguage) params.set('lang', locale);
+    if (includeLayout && state.direction) params.set('layout',state.direction);
+    return params.toString();
+  }
+  function updateAddress(setting = '') {
+    const url = new URL(location.href);
+    if (setting === 'lang') url.searchParams.set('lang', locale);
+    if (setting === 'layout') url.searchParams.set('layout', state.direction);
+    url.hash = fragment(state.sheet ? state.view : null, setting !== 'lang' && state.fragmentLang, setting !== 'layout' && state.fragmentLayout);
+    try {
+      history.replaceState(null, '', url.href);
+      if (setting === 'lang') state.fragmentLang = false;
+      if (setting === 'layout') state.fragmentLayout = false;
+    } catch {
+      // A local-file host may disallow changing the query in-place. The fragment
+      // then carries the same shareable preference without reloading the page.
+      if (setting === 'lang') state.fragmentLang = true;
+      if (setting === 'layout') state.fragmentLayout = true;
+      const next = fragment(state.sheet ? state.view : null);
+      if (location.hash.slice(1) !== next) location.hash = next;
+    }
+  }
+  function remember(trigger) {
+    if (!trigger || $('dock').contains(trigger)) return;
+    state.origin = {el:trigger, id:trigger.dataset.node || trigger.dataset.edge, lane:trigger.dataset.lane, question:trigger.dataset.question};
+  }
+  function backToOrigin() {
+    const origin = state.origin;
+    let target = origin?.el?.isConnected ? origin.el : drawn.get(origin?.id);
+    if (!target && origin?.lane !== undefined) target = [...$('filters').children].find(b => b.dataset.lane === origin.lane);
+    if (!target && origin?.question) target = [...$('guide').children].find(b => b.dataset.question === origin.question);
+    if (!target || target.getAttribute('aria-hidden') === 'true' || target.hidden) target = $('seed-control');
+    target.focus({preventScroll:true});
+    if (target.dataset.node || target.dataset.edge) reveal(target.dataset.node || target.dataset.edge, true);
+    else if (screen.matches) target.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  function action(label, handler, cls = 'text-button') {
+    const button = element('button', cls, label); button.type = 'button'; button.addEventListener('click', handler); return button;
+  }
+  function permalink(view) {
+    const link = element('a', 'permalink', view.type === 'node' ? t.sourceLink : t.edgeLink);
+    link.href = '#' + fragment(view);
+    return link;
+  }
+  function relationRow(edge) {
+    const btn = action('', () => openItem('edge', edge.id), 'related-row');
+    btn.dataset.openEdge = edge.id;
+    btn.append(element('span', '', operation(edge) || edge.label || t.types[edge.kind]), element('small', '', t.types[edge.kind] + ' · ' + names(edge)));
+    return btn;
+  }
+  function renderCard() {
+    const view = state.view, copy = $('card-copy');
+    const step = view?.type === 'story' ? data.story[view.index] : null;
+    for (const button of $('guide').querySelectorAll('[data-question]')) {
+      if (button.dataset.question === step?.key) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    }
+    copy.replaceChildren(); $('dock').scrollTop = 0;
+    $('dock').classList.toggle('open', state.sheet && !!view);
+    $('atlas').classList.toggle('with-sheet', state.sheet && !!view);
+    $('step-nav').hidden = view?.type !== 'story';
+    $('close').hidden = !view;
+    if (!view) {
+      $('kicker').textContent = t.evidence; $('card-title').textContent = t.idle;
+      return;
+    }
+    if (view.type === 'crossing') {
+      $('kicker').textContent = t.crossing; $('card-title').textContent = t.pickEdge;
+      for (const id of view.ids) copy.append(relationRow(data.edges.get(id)));
+    } else if (view.type === 'node') {
+      const node = data.nodes.get(view.id);
+      $('kicker').textContent = [node.id === data.seed ? t.seed : t.paper, node.year, data.lanes.get(node.lane).label].join(' · ');
+      $('card-title').textContent = node.label;
+      if (node.change && node.change !== node.choice) copy.append(element('p','lede',node.change));
+      if (node.choice) {
+        const choice = section(t.choice,node.choice); choice.className = 'design-choice'; copy.append(choice);
+      }
+      const citation = [node.title !== node.label ? node.title : '', node.authors].filter(Boolean).join(' · ');
+      if (citation) copy.append(element('p','meta',citation));
+      copy.append(references(node.sources));
+      const edges = data.incident.get(node.id);
+      if (edges.length) {
+        const links = element('section','related'); links.append(element('h3','',t.links), moreRows(edges, relationRow, 3)); copy.append(links);
+      }
+      copy.append(permalink(view));
+    } else if (view.type === 'edge') {
+      const edge = data.edges.get(view.id);
+      const headline = operation(edge) || edge.label || t.types[edge.kind];
+      $('kicker').replaceChildren(sample(edge.kind)); $('card-title').textContent = headline;
+      copy.append(element('p','meta',names(edge)));
+      const explanation = edge.why || edge.label;
+      if (explanation && explanation !== headline) copy.append(element('p','lede',explanation));
+      copy.append(references(edge.sources));
+      const links = element('section','related'), list = element('div','endpoint-list');
+      links.append(element('h3','',t.papers));
+      for (const id of [edge.from, edge.to]) list.append(action(data.nodes.get(id).label, () => openItem('node',id)));
+      links.append(list); copy.append(links, permalink(view));
+    } else {
+      const stepName = t.questions[step.key] || t.story;
+      $('kicker').textContent = stepName + ' · ' + (view.index+1) + ' / ' + data.story.length;
+      $('card-title').textContent = step.title || stepName;
+      if (step.asOf || step.voice) {
+        const meta = element('p','meta');
+        if (step.asOf) meta.append(element('span','as-of',t.perspective + ' · ' + step.asOf));
+        if (step.voice) meta.append(document.createTextNode((step.asOf ? ' / ' : '') + step.voice));
+        copy.append(meta);
+      }
+      if (step.body) copy.append(element('p','lede',step.body));
+      copy.append(references(step.sources));
+      const node = data.nodes.get(step.target), edge = data.edges.get(step.target);
+      const target = element('section','target-link');
+      target.append(element('h3','',t.track), action(node ? node.label : [t.types[edge.kind], edge.label].filter(Boolean).join(' · '),
+        () => openItem(node ? 'node' : 'edge',step.target)));
+      copy.append(target);
+      $('previous').disabled = view.index === 0; $('next').disabled = view.index === data.story.length-1;
+    }
+  }
+  function show(view, trigger, writeURL = true, focus = true) {
+    remember(trigger);
+    state.view = view; state.sheet = true;
+    if (view.type === 'story') state.storyIndex = view.index;
+    state.active = view.type === 'story' ? data.story[view.index].target : view.id;
+    if (state.lane && !allowed().has(state.active)) state.lane = null;
+    markGraph(); renderCard();
+    if (writeURL) updateAddress();
+    if (focus) $('card-title').focus({preventScroll:true});
+    reveal(state.active, true);
+  }
+  function openItem(type, id, trigger) { show({type,id}, trigger); }
+  function storyAt(index, trigger) {
+    if (index >= 0 && index < data.story.length) show({type:'story',index}, trigger);
+  }
+  function closeCard(restore = true, writeURL = true) {
+    state.view = null; state.sheet = false;
+    renderCard(); markGraph();
+    if (writeURL) updateAddress();
+    if (restore) backToOrigin();
+  }
+  function chooseLane(id) {
+    state.lane = id;
+    const visible = allowed();
+    if (visible && !visible.has(state.active)) {
+      state.active = data.order.find(n => n.lane === id)?.id;
+      closeCard(false);
+    }
+    markGraph(); reveal(state.active, false);
+  }
+  // Keep the selected paper/edge when it is in view. After a reader pans to a
+  // different part of a long map, keep that visible station at the new orientation.
+  function visibleAnchor() {
+    if (!layout) return state.active;
+    const vp = $('viewport'), rect = vp.getBoundingClientRect();
+    const left = vp.scrollLeft, right = left + vp.clientWidth;
+    const top = vp.scrollTop + Math.max(0,-rect.top);
+    const screenBottom = screen.matches && state.sheet ? $('dock').getBoundingClientRect().top : window.innerHeight;
+    const bottom = vp.scrollTop + Math.min(vp.clientHeight,screenBottom-rect.top);
+    if (top >= bottom) return state.active;
+    const inView = p => p && p.x >= left && p.x <= right && p.y >= top && p.y <= bottom;
+    const pointOf = id => {
+      const station = layout.station.get(id);
+      return station ? layout.project(station.u,station.v) : layout.routes.get(id)?.mid;
+    };
+    if (inView(pointOf(state.active))) return state.active;
+    const visible = allowed(), cx = (left+right)/2, cy = (top+bottom)/2;
+    let best = state.active, distance = Infinity;
+    for (const node of data.order) {
+      const p = pointOf(node.id);
+      if ((visible && !visible.has(node.id)) || !inView(p)) continue;
+      const d = Math.hypot(p.x-cx,p.y-cy);
+      if (d < distance) { best = node.id; distance = d; }
+    }
+    return best;
+  }
+  function redrawAt(anchor) {
+    const focused = document.activeElement?.dataset, focusId = focused?.node || focused?.edge;
+    draw(); reveal(anchor,state.sheet);
+    if (focusId) drawn.get(focusId)?.focus({preventScroll:true});
+  }
+  function chooseDirection(value, writeURL = true) {
+    if (!validLayout(value)) return;
+    const anchor = visibleAnchor(), before = readingDirection();
+    state.direction = value;
+    if (before !== value) redrawAt(anchor);
+    if (writeURL) updateAddress('layout');
+  }
+  function translate(next, writeURL = true) {
+    if (!packs.has(next) || next === locale) return;
+    const oldKey = data.story[state.storyIndex]?.key;
+    locale = next; t = words[locale]; data = packs.get(locale);
+    state.storyIndex = Math.min(state.storyIndex, Math.max(0,data.story.length-1));
+    if (oldKey && data.story[state.storyIndex]?.key !== oldKey && data.questionSteps.has(oldKey)) state.storyIndex = data.questionSteps.get(oldKey);
+    if (!data.lanes.has(state.lane)) state.lane = null;
+    if (state.view?.type === 'story') {
+      if (data.story.length) {
+        state.view.index = state.storyIndex; state.active = data.story[state.storyIndex].target;
+      } else state.view = null;
+    } else if (state.view?.type === 'crossing') {
+      state.view.ids = state.view.ids.filter(id => data.edges.has(id));
+      if (!state.view.ids.length) state.view = null;
+    } else if (state.view && !(state.view.type === 'node' ? data.nodes : data.edges).has(state.view.id)) state.view = null;
+    if (!state.view) state.sheet = false;
+    if (!data.nodes.has(state.active) && !data.edges.has(state.active)) state.active = data.seed;
+    renderIntro(); draw(); renderCard(); reveal(state.active, state.sheet);
+    if (writeURL) updateAddress('lang');
+  }
+  function readAddress(initial = false) {
+    const hash = new URLSearchParams(location.hash.slice(1));
+    if (validLayout(hash.get('layout'))) { state.fragmentLayout = true; chooseDirection(hash.get('layout'),false); }
+    if (hash.has('lang')) { state.fragmentLang = true; translate(hash.get('lang'),false); }
+    let view;
+    if (hash.has('node') && data.nodes.has(hash.get('node'))) view = {type:'node', id:hash.get('node')};
+    else if (hash.has('edge') && data.edges.has(hash.get('edge'))) view = {type:'edge', id:hash.get('edge')};
+    else if (hash.has('story')) {
+      const index = Number(hash.get('story')) - 1;
+      if (Number.isInteger(index) && index >= 0 && index < data.story.length) view = {type:'story',index};
+    }
+    if (view) {
+      if (!initial && state.sheet && fragment(view,false,false) === fragment(state.view,false,false)) return;
+      show(view,null,false,true);
+    } else if (hash.has('node') || hash.has('edge') || hash.has('story')) {
+      notice(t.unknownLink);
+      state.lane = null; state.active = data.seed; state.view = data.seed ? {type:'node',id:data.seed} : null; state.sheet = false;
+      renderCard(); markGraph(); reveal(state.active);
+    } else if (!initial && state.sheet) closeCard(false,false);
+  }
+  $('chart').addEventListener('click',pickTrack);
+  for (const btn of $('directions').children) btn.addEventListener('click',() => chooseDirection(btn.dataset.layoutChoice));
+  $('language').addEventListener('click', () => translate(locale === 'zh' ? 'en' : 'zh'));
+  $('seed-control').addEventListener('click', event => openItem('node',data.seed,event.currentTarget));
+  $('story-toggle').addEventListener('click', event => storyAt(state.storyIndex,event.currentTarget));
+  $('previous').addEventListener('click', () => storyAt(state.view.index - 1));
+  $('next').addEventListener('click', () => storyAt(state.view.index + 1));
+  $('close').addEventListener('click', () => closeCard());
+  window.addEventListener('hashchange', () => readAddress());
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && state.view && (!screen.matches || state.sheet)) {
+      event.preventDefault(); closeCard();
+    }
+  });
+  function resized() {
+    if (renderFrame || !data.nodes.size) return;
+    renderFrame = requestAnimationFrame(() => {
+      renderFrame = 0;
+      if (measuredWidth === $('viewport').clientWidth && measuredDirection === readingDirection()) return;
+      redrawAt(visibleAnchor());
+    });
+  }
+  renderIntro();
+  if (data.nodes.size) {
+    draw(); renderCard(); reveal(state.active);
+    readAddress(true);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(resized).observe($('viewport'));
+  window.addEventListener('resize',resized);
+})();
+</script>
+</body>
+</html>

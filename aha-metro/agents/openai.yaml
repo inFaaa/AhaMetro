@@ -1,0 +1,4 @@
+interface:
+  display_name: "AhaMetro · 灵感地铁"
+  short_description: "Trace an idea through papers and read the evidence at each stop"
+  default_prompt: "Use $aha-metro on this paper and create its interactive five-stop map."

@@ -1,0 +1,666 @@
+{
+  "zh": {
+    "title": "Transformer 的方法地铁图",
+    "question": "翻译模型怎样摆脱逐词传递的隐藏状态？",
+    "seed": "transformer",
+    "lanes": [
+      {
+        "id": "memory",
+        "label": "记住上下文"
+      },
+      {
+        "id": "align",
+        "label": "对齐与注意力"
+      },
+      {
+        "id": "compute",
+        "label": "并行计算"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "lstm",
+        "label": "LSTM",
+        "year": 1997,
+        "lane": "memory",
+        "title": "Long Short-Term Memory",
+        "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
+        "change": "门控制信息何时写入和读出，让记忆可以跨越许多时间步。",
+        "sources": [
+          "lstm-gate"
+        ]
+      },
+      {
+        "id": "cho",
+        "label": "RNN 编解码器",
+        "year": 2014,
+        "lane": "memory",
+        "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+        "authors": "Kyunghyun Cho et al.",
+        "change": "编码器把源短语压成定长向量，解码器用它给目标短语打分。",
+        "sources": [
+          "cho-code"
+        ]
+      },
+      {
+        "id": "bahdanau",
+        "label": "Bahdanau 软对齐",
+        "year": 2014,
+        "lane": "align",
+        "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+        "authors": "Dzmitry Bahdanau, Kyunghyun Cho & Yoshua Bengio",
+        "change": "每生成一个目标词，解码器都重新给源词分配权重。",
+        "sources": [
+          "b-align"
+        ]
+      },
+      {
+        "id": "parikh",
+        "label": "可分解注意力",
+        "year": 2016,
+        "lane": "align",
+        "title": "A Decomposable Attention Model for Natural Language Inference",
+        "authors": "Ankur Parikh et al.",
+        "change": "前馈网络对齐两句话中的词，判断两句是否蕴含、矛盾或中立。",
+        "sources": [
+          "p-align"
+        ]
+      },
+      {
+        "id": "transformer",
+        "label": "Transformer",
+        "year": 2017,
+        "lane": "compute",
+        "title": "Attention Is All You Need",
+        "authors": "Ashish Vaswani et al.",
+        "change": "自注意力让同一序列的词直接联系。训练能并行处理词的位置，译文生成仍逐词进行。",
+        "sources": [
+          "t-design",
+          "t-cost",
+          "t-residual"
+        ],
+        "choice": "让词用自注意力交换信息，用位置编码把顺序交还给模型。"
+      },
+      {
+        "id": "flash",
+        "label": "FlashAttention",
+        "year": 2022,
+        "lane": "compute",
+        "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "authors": "Tri Dao et al.",
+        "change": "分块计算相同的精确注意力，减少显存读写。",
+        "sources": [
+          "f-tile"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "lstm-cho",
+        "from": "lstm",
+        "to": "cho",
+        "kind": "inspire",
+        "label": "用门控制隐藏状态更新",
+        "why": "Cho 等明确说明新单元受 LSTM 启发，重新设计了更新门和重置门。",
+        "sources": [
+          "cho-gates"
+        ],
+        "delta": "换门控"
+      },
+      {
+        "id": "cho-bahdanau",
+        "from": "cho",
+        "to": "bahdanau",
+        "kind": "build",
+        "label": "让解码器每步重选上下文",
+        "why": "前作把整段压成一个向量。Bahdanau 保留编解码结构，改为按当前目标词对源端状态加权。",
+        "sources": [
+          "b-framework",
+          "b-align"
+        ],
+        "delta": "＋逐词对齐"
+      },
+      {
+        "id": "bahdanau-parikh",
+        "from": "bahdanau",
+        "to": "parikh",
+        "kind": "build",
+        "label": "用软对齐比较句子",
+        "why": "Parikh 把神经注意力用在两句间的词对齐，再聚合比较结果。",
+        "sources": [
+          "p-align"
+        ],
+        "delta": "换成句对"
+      },
+      {
+        "id": "bahdanau-transformer",
+        "from": "bahdanau",
+        "to": "transformer",
+        "kind": "build",
+        "label": "保留编解码器间的注意力",
+        "why": "解码器仍从源词中选信息。Transformer 让各序列内部的词也通过注意力交换信息。",
+        "sources": [
+          "t-cross",
+          "b-align"
+        ],
+        "delta": "沿用源端对齐"
+      },
+      {
+        "id": "parikh-transformer",
+        "from": "parikh",
+        "to": "transformer",
+        "kind": "context",
+        "label": "引用无循环注意力的先例",
+        "why": "Transformer 将这项句对分类工作列为已有先例。翻译还要生成一串输出。",
+        "sources": [
+          "t-context",
+          "p-align"
+        ],
+        "delta": "背景"
+      },
+      {
+        "id": "transformer-flash",
+        "from": "transformer",
+        "to": "flash",
+        "kind": "build",
+        "label": "改变注意力的内存访问顺序",
+        "why": "FlashAttention 保留精确注意力，换掉先写出整张注意力矩阵的实现。",
+        "sources": [
+          "f-tile"
+        ],
+        "delta": "换分块计算"
+      }
+    ],
+    "sources": [
+      {
+        "id": "lstm-gate",
+        "title": "Long Short-Term Memory",
+        "where": "§4.1，PDF 第 9 页",
+        "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"
+      },
+      {
+        "id": "cho-code",
+        "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+        "where": "摘要，PDF 第 1 页",
+        "url": "https://aclanthology.org/D14-1179.pdf#page=1"
+      },
+      {
+        "id": "cho-gates",
+        "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+        "where": "§2.3，PDF 第 3 页",
+        "url": "https://aclanthology.org/D14-1179.pdf#page=3"
+      },
+      {
+        "id": "b-framework",
+        "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+        "where": "§2.1–3，PDF 第 2 页",
+        "url": "https://arxiv.org/pdf/1409.0473v7#page=2"
+      },
+      {
+        "id": "b-align",
+        "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+        "where": "图 1、式 5，PDF 第 3 页",
+        "url": "https://arxiv.org/pdf/1409.0473v7#page=3"
+      },
+      {
+        "id": "p-align",
+        "title": "A Decomposable Attention Model for Natural Language Inference",
+        "where": "§2，PDF 第 2 页",
+        "url": "https://aclanthology.org/D16-1244.pdf#page=2"
+      },
+      {
+        "id": "t-context",
+        "title": "Attention Is All You Need",
+        "where": "§1–2，PDF 第 2 页",
+        "url": "https://arxiv.org/pdf/1706.03762v7#page=2"
+      },
+      {
+        "id": "t-design",
+        "title": "Attention Is All You Need",
+        "where": "首版 §1–3，PDF 第 2 页",
+        "url": "https://arxiv.org/pdf/1706.03762v1#page=2"
+      },
+      {
+        "id": "t-cross",
+        "title": "Attention Is All You Need",
+        "where": "§3.2.3，PDF 第 5 页",
+        "url": "https://arxiv.org/pdf/1706.03762v7#page=5"
+      },
+      {
+        "id": "t-residual",
+        "title": "Attention Is All You Need",
+        "where": "旁支 · §3.1 的残差连接，PDF 第 3 页",
+        "url": "https://arxiv.org/pdf/1706.03762v7#page=3"
+      },
+      {
+        "id": "t-matrix",
+        "title": "Attention Is All You Need",
+        "where": "首版 §3.2.1，PDF 第 4 页",
+        "url": "https://arxiv.org/pdf/1706.03762v1#page=4"
+      },
+      {
+        "id": "t-cost",
+        "title": "Attention Is All You Need",
+        "where": "首版 §4 表 1，PDF 第 6 页",
+        "url": "https://arxiv.org/pdf/1706.03762v1#page=6"
+      },
+      {
+        "id": "t-next",
+        "title": "Attention Is All You Need",
+        "where": "首版 §7，PDF 第 10 页",
+        "url": "https://arxiv.org/pdf/1706.03762v1#page=10"
+      },
+      {
+        "id": "f-tile",
+        "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "where": "图 1，PDF 第 2 页",
+        "url": "https://arxiv.org/pdf/2205.14135#page=2"
+      }
+    ],
+    "story": [
+      {
+        "key": "origins",
+        "title": "先找到译词该看哪里",
+        "body": "Cho 把短语压进一个向量。Bahdanau 让每个译词重选源词，Transformer 保留了这条编解码器之间的联系。",
+        "voice": "原文事实",
+        "asOf": "2014 → 2017",
+        "target": "bahdanau-transformer",
+        "sources": [
+          "b-align",
+          "t-cross"
+        ]
+      },
+      {
+        "key": "idea",
+        "title": "去掉必须等上一词的那一步",
+        "body": "作者指出，循环状态迫使训练在一个句子里逐步计算。让词直接相互注意，就能并行建立联系。",
+        "voice": "作者的论证",
+        "asOf": "2017",
+        "target": "transformer",
+        "sources": [
+          "t-design",
+          "t-cost"
+        ]
+      },
+      {
+        "key": "timing",
+        "title": "注意力已经能对齐，点积已经能并行",
+        "body": "前作已能学出词的对应。点积又能调用优化好的矩阵乘法。把两件事放到一起，才有条件认真试整句并行。",
+        "voice": "根据原文重建",
+        "asOf": "2017",
+        "target": "transformer",
+        "sources": [
+          "b-align",
+          "t-matrix",
+          "t-cost"
+        ]
+      },
+      {
+        "key": "horizon",
+        "title": "当时可试：只看邻近的词",
+        "body": "作者提出限制注意范围以处理长输入。可以逐步缩小窗口，量训练成本，也看远处的信息还能否改变答案。",
+        "voice": "作者展望与可做的对照",
+        "asOf": "2017-06-12",
+        "target": "transformer",
+        "sources": [
+          "t-next",
+          "t-cost"
+        ]
+      },
+      {
+        "key": "today",
+        "title": "今天做长序列，先量数据搬运",
+        "body": "FlashAttention 后来保留了完整注意力，通过分块减少显存读写。今天比较局部和全局注意力时，可加入优化过的精确实现作对照。",
+        "voice": "后续证据与研究启发",
+        "asOf": "2026-12-04",
+        "target": "flash",
+        "sources": [
+          "f-tile",
+          "t-next"
+        ]
+      }
+    ],
+    "survey": {
+      "scope": "围绕翻译中的注意力选择，按首次公开年排序。调研截至 2026-12-04。",
+      "queries": [
+        "沿 Transformer §1–4 追查编解码器与注意力",
+        "向前查分块精确注意力及其动机"
+      ],
+      "gaps": [
+        "卷积翻译和位置编码各有独立谱系，本图聚焦注意力。"
+      ]
+    }
+  },
+  "en": {
+    "title": "The Transformer lineage",
+    "question": "How did translation models get past passing a hidden state from word to word?",
+    "seed": "transformer",
+    "lanes": [
+      {
+        "id": "memory",
+        "label": "Sequence memory"
+      },
+      {
+        "id": "align",
+        "label": "Alignment and attention"
+      },
+      {
+        "id": "compute",
+        "label": "Parallel computation"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "lstm",
+        "label": "LSTM",
+        "year": 1997,
+        "lane": "memory",
+        "title": "Long Short-Term Memory",
+        "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
+        "change": "Gates control when a memory cell writes and reads information across time steps.",
+        "sources": [
+          "lstm-gate"
+        ]
+      },
+      {
+        "id": "cho",
+        "label": "RNN encoder–decoder",
+        "year": 2014,
+        "lane": "memory",
+        "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+        "authors": "Kyunghyun Cho et al.",
+        "change": "An encoder compresses a source phrase into one vector. A decoder uses it to score a target phrase.",
+        "sources": [
+          "cho-code"
+        ]
+      },
+      {
+        "id": "bahdanau",
+        "label": "Bahdanau attention",
+        "year": 2014,
+        "lane": "align",
+        "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+        "authors": "Dzmitry Bahdanau, Kyunghyun Cho & Yoshua Bengio",
+        "change": "For each target word, the decoder learns new weights over source positions.",
+        "sources": [
+          "b-align"
+        ]
+      },
+      {
+        "id": "parikh",
+        "label": "Decomposable attention",
+        "year": 2016,
+        "lane": "align",
+        "title": "A Decomposable Attention Model for Natural Language Inference",
+        "authors": "Ankur Parikh et al.",
+        "change": "A feed-forward model aligns words across two sentences to classify their relationship.",
+        "sources": [
+          "p-align"
+        ]
+      },
+      {
+        "id": "transformer",
+        "label": "Transformer",
+        "year": 2017,
+        "lane": "compute",
+        "title": "Attention Is All You Need",
+        "authors": "Ashish Vaswani et al.",
+        "change": "Self-attention connects positions directly. Training can process them in parallel. Translation still generates one token at a time.",
+        "sources": [
+          "t-design",
+          "t-cost",
+          "t-residual"
+        ],
+        "choice": "Use self-attention to exchange information and positional encodings to represent order."
+      },
+      {
+        "id": "flash",
+        "label": "FlashAttention",
+        "year": 2022,
+        "lane": "compute",
+        "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "authors": "Tri Dao et al.",
+        "change": "Tiles compute exact attention with fewer reads from and writes to GPU memory.",
+        "sources": [
+          "f-tile"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "lstm-cho",
+        "from": "lstm",
+        "to": "cho",
+        "kind": "inspire",
+        "label": "Use gates to update the hidden state",
+        "why": "Cho and colleagues credit LSTM as inspiration for their update and reset gates.",
+        "sources": [
+          "cho-gates"
+        ],
+        "delta": "Change gates"
+      },
+      {
+        "id": "cho-bahdanau",
+        "from": "cho",
+        "to": "bahdanau",
+        "kind": "build",
+        "label": "Choose the source context at each step",
+        "why": "Bahdanau keeps the encoder and decoder. Each target step now weights several source states instead of relying on one fixed vector.",
+        "sources": [
+          "b-framework",
+          "b-align"
+        ],
+        "delta": "+ alignment"
+      },
+      {
+        "id": "bahdanau-parikh",
+        "from": "bahdanau",
+        "to": "parikh",
+        "kind": "build",
+        "label": "Use soft alignment to compare sentences",
+        "why": "Parikh uses neural attention to align words in two sentences, then combines the comparisons.",
+        "sources": [
+          "p-align"
+        ],
+        "delta": "Compare pairs"
+      },
+      {
+        "id": "bahdanau-transformer",
+        "from": "bahdanau",
+        "to": "transformer",
+        "kind": "build",
+        "label": "Keep attention between encoder and decoder",
+        "why": "The decoder still attends to source words. The Transformer also uses attention within each sequence.",
+        "sources": [
+          "t-cross",
+          "b-align"
+        ],
+        "delta": "Keep alignment"
+      },
+      {
+        "id": "parikh-transformer",
+        "from": "parikh",
+        "to": "transformer",
+        "kind": "context",
+        "label": "Cite attention without recurrence",
+        "why": "The Transformer cites a sentence-pair classifier as a precedent. Translation also has to generate a sequence.",
+        "sources": [
+          "t-context",
+          "p-align"
+        ],
+        "delta": "Context"
+      },
+      {
+        "id": "transformer-flash",
+        "from": "transformer",
+        "to": "flash",
+        "kind": "build",
+        "label": "Reorder memory access in attention",
+        "why": "FlashAttention preserves exact attention and avoids writing the entire attention matrix to GPU memory.",
+        "sources": [
+          "f-tile"
+        ],
+        "delta": "Tile attention"
+      }
+    ],
+    "sources": [
+      {
+        "id": "lstm-gate",
+        "title": "Long Short-Term Memory",
+        "where": "§4.1, PDF p. 9",
+        "url": "https://gwern.net/doc/ai/nn/rnn/1997-hochreiter.pdf#page=9"
+      },
+      {
+        "id": "cho-code",
+        "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+        "where": "Abstract, PDF p. 1",
+        "url": "https://aclanthology.org/D14-1179.pdf#page=1"
+      },
+      {
+        "id": "cho-gates",
+        "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+        "where": "§2.3, PDF p. 3",
+        "url": "https://aclanthology.org/D14-1179.pdf#page=3"
+      },
+      {
+        "id": "b-framework",
+        "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+        "where": "§§2.1–3, PDF p. 2",
+        "url": "https://arxiv.org/pdf/1409.0473v7#page=2"
+      },
+      {
+        "id": "b-align",
+        "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+        "where": "Fig. 1 and Eq. 5, PDF p. 3",
+        "url": "https://arxiv.org/pdf/1409.0473v7#page=3"
+      },
+      {
+        "id": "p-align",
+        "title": "A Decomposable Attention Model for Natural Language Inference",
+        "where": "§2, PDF p. 2",
+        "url": "https://aclanthology.org/D16-1244.pdf#page=2"
+      },
+      {
+        "id": "t-context",
+        "title": "Attention Is All You Need",
+        "where": "§§1–2, PDF p. 2",
+        "url": "https://arxiv.org/pdf/1706.03762v7#page=2"
+      },
+      {
+        "id": "t-design",
+        "title": "Attention Is All You Need",
+        "where": "First version, §§1–3, PDF p. 2",
+        "url": "https://arxiv.org/pdf/1706.03762v1#page=2"
+      },
+      {
+        "id": "t-cross",
+        "title": "Attention Is All You Need",
+        "where": "§3.2.3, PDF p. 5",
+        "url": "https://arxiv.org/pdf/1706.03762v7#page=5"
+      },
+      {
+        "id": "t-residual",
+        "title": "Attention Is All You Need",
+        "where": "Side note: residual connections, §3.1, PDF p. 3",
+        "url": "https://arxiv.org/pdf/1706.03762v7#page=3"
+      },
+      {
+        "id": "t-matrix",
+        "title": "Attention Is All You Need",
+        "where": "First version, §3.2.1, PDF p. 4",
+        "url": "https://arxiv.org/pdf/1706.03762v1#page=4"
+      },
+      {
+        "id": "t-cost",
+        "title": "Attention Is All You Need",
+        "where": "First version, §4, Table 1, PDF p. 6",
+        "url": "https://arxiv.org/pdf/1706.03762v1#page=6"
+      },
+      {
+        "id": "t-next",
+        "title": "Attention Is All You Need",
+        "where": "First version, §7, PDF p. 10",
+        "url": "https://arxiv.org/pdf/1706.03762v1#page=10"
+      },
+      {
+        "id": "f-tile",
+        "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "where": "Fig. 1, PDF p. 2",
+        "url": "https://arxiv.org/pdf/2205.14135#page=2"
+      }
+    ],
+    "story": [
+      {
+        "key": "origins",
+        "title": "Give each target word a source",
+        "body": "Cho used one vector per phrase. Bahdanau let each target word attend to source words. The Transformer kept that connection.",
+        "voice": "Primary sources",
+        "asOf": "2014 to 2017",
+        "target": "bahdanau-transformer",
+        "sources": [
+          "b-align",
+          "t-cross"
+        ]
+      },
+      {
+        "key": "idea",
+        "title": "Remove the wait for the previous position",
+        "body": "The authors identify a delay: recurrent training waits for the preceding state. Self-attention connects positions in parallel.",
+        "voice": "Authors’ reasoning",
+        "asOf": "2017",
+        "target": "transformer",
+        "sources": [
+          "t-design",
+          "t-cost"
+        ]
+      },
+      {
+        "key": "timing",
+        "title": "Alignment met fast matrix multiplication",
+        "body": "Earlier work learned word alignments. Fast matrix multiplication made it practical to test attention across an entire sequence.",
+        "voice": "Map author’s reconstruction",
+        "asOf": "2017",
+        "target": "transformer",
+        "sources": [
+          "b-align",
+          "t-matrix",
+          "t-cost"
+        ]
+      },
+      {
+        "key": "horizon",
+        "title": "A 2017 experiment: attend locally",
+        "body": "The authors proposed local attention for large inputs. Narrow the window and measure both training cost and sensitivity to distant words.",
+        "voice": "Authors’ outlook and a proposed test",
+        "asOf": "2017-06-12",
+        "target": "transformer",
+        "sources": [
+          "t-next",
+          "t-cost"
+        ]
+      },
+      {
+        "key": "today",
+        "title": "For long sequences, measure data movement",
+        "body": "FlashAttention later reduced memory traffic with exact attention. When testing local attention, include an optimized exact implementation as a baseline.",
+        "voice": "Later result and research lesson",
+        "asOf": "2026-12-04",
+        "target": "flash",
+        "sources": [
+          "f-tile",
+          "t-next"
+        ]
+      }
+    ],
+    "survey": {
+      "scope": "Selected sources trace attention in translation. Stations use first public years. Survey date: 2026-12-04.",
+      "queries": [
+        "Followed encoder–decoder and attention references in Transformer §§1–4.",
+        "Followed later work on tiled exact attention."
+      ],
+      "gaps": [
+        "Convolutional translation and positional encodings have histories beyond this map."
+      ]
+    }
+  }
+}
