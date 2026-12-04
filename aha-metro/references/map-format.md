@@ -18,6 +18,7 @@ Copy the HTML into the reader’s project. Replace the JSON inside `<script type
 | `story[]` | `key, title, body, voice, asOf, target, sources` |
 | `survey` | Optional: `scope, queries[], gaps[]` |
 | `outlook` | Optional: `field, era, alternative, bet, test, sources[]` |
+| `reading` | Optional opening context at first publication and at the survey date |
 | `future.snapshots[]` | Observation date, evidence about that era, and proposed branches |
 | `climate` | First public date and annual AI or deep learning themes |
 | `problems.items[]` | Lasting field questions and the methods that address them |
@@ -36,6 +37,25 @@ Use stable, distinct IDs for nodes and edges. Keep one source ID per passage. A 
 Use the five story keys in this order: `origins`, `idea`, `timing`, `horizon`, `today`. Set `horizon.asOf` to the first public date and `today.asOf` to the survey date. These dates can match. Store the dated change in `outlook.era`, the possible outcome and missing condition in `bet`, and a decisive comparison in `test`. Use `voice` to attribute an author's plan or the map maker's inference. A station’s `choice` is a design decision. An edge’s `delta` describes only what passed along that edge.
 
 For a single language, use one map object and set `lang` to `zh` or `en`. For two languages, use `{"zh": {...}, "en": {...}}`. Match node, edge, route, source, and story target IDs. Translate the visible labels, source locations, and interpretations. Keep paper titles and names as published. Bilingual maps open in English. Open `?lang=zh` for Chinese. Use `#node=ID`, `#edge=ID`, or `#story=1` through `#story=5` for a direct link.
+
+## Automatic context
+
+Add `reading: {published, asOf, eras}` to each language. Use exact dates for first publication and the survey in `YYYY-MM-DD` format. Give the seed station the paper’s full title and its first public year. Match any dates in the tour, climate, and forward snapshots. Keep the survey date between first publication and the day you make the map.
+
+For different calendar years, place the `published` entry first and the `asOf` entry second in `eras`. For the same year, supply one entry dated `asOf`. A 2017 paper surveyed in 2026 gets two contexts. A 2026 paper in the same survey gets one. Describe a development after first publication as later evidence even if both dates fall in the same year.
+
+Each entry has `date`, a short `context`, and a nonempty `sources` list. Cite an independent contemporary source for a claim about the wider field. For a later survey year, cite a signal from after first publication and within the twelve months ending on the survey date.
+
+| Direction | What to record |
+| --- | --- |
+| `trend` | A distinct work published within the twelve months ending on the entry date, and the operation it puts within reach |
+| `revival` | An operation from a paper published 20 to 30 calendar years before this entry, inclusive |
+
+Each direction has `title`, `body`, `work`, `status`, and a nonempty `sources` list. Set `work` to the source ID for a partner paper. Use different papers for the seed and its partners. Set `status` to `documented` when a source states or demonstrates the connection. Use `proposal` for a pairing you suggest. Describe the operation or test in `body`.
+
+Date each source by the cited version. A partial date counts only if its entire possible range falls within the relevant interval. Omit an unsupported direction. Both languages share dates, directions, status, partner IDs, and evidence IDs.
+
+The opening overview uses the same stations, relations, and dates as the detailed views. Include the early methods, the paper’s design choice, and later work when sources support those connections. A question can connect different answers without a claim that one author adopted the other method. Keep the question route distinct from a documented line of descent. Mark a proposed connection at the date of the suggestion.
 
 ## The forward map
 

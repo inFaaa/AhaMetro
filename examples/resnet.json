@@ -591,6 +591,41 @@
         "date": "2016-03-30",
         "url": "https://arxiv.org/pdf/1603.09382v1#page=1",
         "where": "首版摘要，训练时间与测试时深度"
+      },
+      {
+        "id": "reading-pyramid",
+        "title": "Fast Surface Interpolation Using Hierarchical Basis Functions",
+        "url": "https://www.microsoft.com/en-us/research/publication/fast-surface-interpolation-using-hierarchical-basis-functions/",
+        "where": "摘要，513–528 页。更新前先用多分辨率金字塔平滑残差。",
+        "date": "1990"
+      },
+      {
+        "id": "reading-bagging",
+        "title": "Bagging Predictors",
+        "url": "https://link.springer.com/article/10.1007/BF00058655",
+        "where": "摘要与第 1 节。对训练集有放回抽样，再汇总各模型的预测。",
+        "date": "1996-08"
+      },
+      {
+        "id": "reading-ensembles",
+        "title": "Residual Networks are Exponential Ensembles of Relatively Shallow Networks",
+        "url": "https://arxiv.org/pdf/1605.06431v1#page=1",
+        "where": "首版摘要，以移除网络路径的实验检验残差网络的集成行为。",
+        "date": "2016-05-20"
+      },
+      {
+        "id": "reading-resnet-coarse",
+        "title": "Deep Residual Learning for Image Recognition",
+        "url": "https://arxiv.org/pdf/1512.03385v1#page=2",
+        "date": "2015-12-10",
+        "where": "首版第 2 节，PDF 第 2 页。作者以多尺度的残差修正作类比，引文 [45] 指向 Szeliski 1990。"
+      },
+      {
+        "id": "reading-agent-glue",
+        "title": "Agentic Neural Architecture Search",
+        "url": "https://arxiv.org/html/2607.07984v1#S3.SS2",
+        "date": "2026-07-08",
+        "where": "第 3.2 节。允许在模块之间添加跳跃连接的插入位置。"
       }
     ],
     "story": [
@@ -1274,6 +1309,74 @@
           ]
         }
       ]
+    },
+    "reading": {
+      "published": "2015-12-10",
+      "asOf": "2026-12-04",
+      "eras": [
+        {
+          "date": "2015-12-10",
+          "context": "有了批归一化，深卷积网络已经能训练了。可在 ResNet 的对照里，56 层普通网络在训练集上反而输给了 20 层。",
+          "sources": [
+            "yr-res-bn",
+            "yr-res-seed-train",
+            "q-r-block"
+          ],
+          "trend": {
+            "title": "固定归一化，再看捷径",
+            "body": "ResNet 给普通网络和残差网络都用上批归一化。在相同条件下比较两者，才能看出加一条捷径带来了什么。",
+            "work": "yr-res-bn",
+            "sources": [
+              "yr-res-bn",
+              "yr-res-seed-train",
+              "yr-res-seed-depth"
+            ],
+            "status": "documented"
+          },
+          "revival": {
+            "title": "先做粗估计，再修细节",
+            "body": "Szeliski 用金字塔逐层修正粗略估计。ResNet 在第 2 节引了这篇论文，用它解释为什么让一层只学修正量可能更容易。",
+            "work": "reading-pyramid",
+            "sources": [
+              "reading-pyramid",
+              "yr-res-seed-multigrid",
+              "reading-resnet-coarse"
+            ],
+            "status": "documented"
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "context": "AgentNAS 已经让 Agent 替换网络里的模块，也给添加连接留出了位置。",
+          "sources": [
+            "ns-res-agent-slots",
+            "ns-res-agent-ctrl",
+            "reading-agent-glue"
+          ],
+          "trend": {
+            "title": "让 Agent 搜捷径的位置",
+            "body": "给 AgentNAS 相同的模块和训练预算，只允许改变捷径位置，再把选中的布局拿到第二个图像任务上试。",
+            "work": "ns-res-agent-slots",
+            "sources": [
+              "ns-res-agent-slots",
+              "ns-res-agent-ctrl",
+              "ns-res-seed-add"
+            ],
+            "status": "proposal"
+          },
+          "revival": {
+            "title": "看看几种模型会不会错在同一处",
+            "body": "Breiman 把不同抽样数据训练出的模型放在一起投票。拿 Agent 找到的几种捷径布局投票，再和同一布局重采样训练后的投票比较，总计算量保持一致。",
+            "work": "reading-bagging",
+            "sources": [
+              "reading-bagging",
+              "reading-ensembles",
+              "ns-res-agent-slots"
+            ],
+            "status": "proposal"
+          }
+        }
+      ]
     }
   },
   "en": {
@@ -1868,6 +1971,41 @@
         "date": "2016-03-30",
         "url": "https://arxiv.org/pdf/1603.09382v1#page=1",
         "where": "First version, abstract, training time and depth at test time"
+      },
+      {
+        "id": "reading-pyramid",
+        "title": "Fast Surface Interpolation Using Hierarchical Basis Functions",
+        "url": "https://www.microsoft.com/en-us/research/publication/fast-surface-interpolation-using-hierarchical-basis-functions/",
+        "where": "Abstract, pp. 513–528. A multiresolution pyramid smooths a residual before the next update.",
+        "date": "1990"
+      },
+      {
+        "id": "reading-bagging",
+        "title": "Bagging Predictors",
+        "url": "https://link.springer.com/article/10.1007/BF00058655",
+        "where": "Abstract and §1. Resample the training set and combine predictions from the resulting models.",
+        "date": "1996-08"
+      },
+      {
+        "id": "reading-ensembles",
+        "title": "Residual Networks are Exponential Ensembles of Relatively Shallow Networks",
+        "url": "https://arxiv.org/pdf/1605.06431v1#page=1",
+        "where": "First version, abstract. Lesion experiments compare the effects of removing paths in a residual network.",
+        "date": "2016-05-20"
+      },
+      {
+        "id": "reading-resnet-coarse",
+        "title": "Deep Residual Learning for Image Recognition",
+        "url": "https://arxiv.org/pdf/1512.03385v1#page=2",
+        "date": "2015-12-10",
+        "where": "First version, §2, PDF p. 2. The authors discuss coarse-to-fine corrections and cite Szeliski (1990) as [45]."
+      },
+      {
+        "id": "reading-agent-glue",
+        "title": "Agentic Neural Architecture Search",
+        "url": "https://arxiv.org/html/2607.07984v1#S3.SS2",
+        "date": "2026-07-08",
+        "where": "§3.2, Additive glue slots. The search space can add a skip connection between modules."
       }
     ],
     "story": [
@@ -2549,6 +2687,74 @@
               "branch": "res-shortcut-transfer"
             }
           ]
+        }
+      ]
+    },
+    "reading": {
+      "published": "2015-12-10",
+      "asOf": "2026-12-04",
+      "eras": [
+        {
+          "date": "2015-12-10",
+          "context": "Deep convolutional networks could be trained with batch normalization. Even so, the 56-layer plain model fit the training data worse than the 20-layer model.",
+          "sources": [
+            "yr-res-bn",
+            "yr-res-seed-train",
+            "q-r-block"
+          ],
+          "trend": {
+            "title": "Hold normalization fixed",
+            "body": "ResNet kept batch normalization in both networks. Comparing the plain and residual designs under that common condition isolates what the shortcut adds.",
+            "work": "yr-res-bn",
+            "sources": [
+              "yr-res-bn",
+              "yr-res-seed-train",
+              "yr-res-seed-depth"
+            ],
+            "status": "documented"
+          },
+          "revival": {
+            "title": "Correct a coarse prediction",
+            "body": "Szeliski refined a rough estimate across scales. ResNet cites his work in §2 and suggests that learning a correction can ease optimization.",
+            "work": "reading-pyramid",
+            "sources": [
+              "reading-pyramid",
+              "yr-res-seed-multigrid",
+              "reading-resnet-coarse"
+            ],
+            "status": "documented"
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "context": "In AgentNAS, an agent can replace modules and propose extra connections inside a network.",
+          "sources": [
+            "ns-res-agent-slots",
+            "ns-res-agent-ctrl",
+            "reading-agent-glue"
+          ],
+          "trend": {
+            "title": "Search for shortcut locations",
+            "body": "Give AgentNAS the same blocks and training budget. Let only the shortcut locations vary, then test the chosen layout on a second image task.",
+            "work": "ns-res-agent-slots",
+            "sources": [
+              "ns-res-agent-slots",
+              "ns-res-agent-ctrl",
+              "ns-res-seed-add"
+            ],
+            "status": "proposal"
+          },
+          "revival": {
+            "title": "Ask whether the errors differ",
+            "body": "Breiman combined models fit to resampled data. If an agent returns several shortcut layouts, compare voting across them with voting across resampled copies of one layout at the same total compute.",
+            "work": "reading-bagging",
+            "sources": [
+              "reading-bagging",
+              "reading-ensembles",
+              "ns-res-agent-slots"
+            ],
+            "status": "proposal"
+          }
         }
       ]
     }

@@ -1,10 +1,6 @@
 # 下一站，1997 年
 
-[English](LAUNCH.en.md) · [到我的博客读图解](https://infaaa.github.io/blog/aha-metro/zh/)
-
-叮咚，下一站，1997 年。去 Transformer 的朋友，我们先在 LSTM 下车看一眼。
-
-晨曦光廊的《60km/h》里有一班开往晨曦站的车。我借了它一点报站的兴致，给 AI 圈也修了条地铁，叫 **AhaMetro，灵感地铁**。[听《60km/h》](https://www.youtube.com/watch?v=WEjYAbfAkko)
+[English](LAUNCH.en.md) · [打开 AhaMetro](https://infaaa.github.io/AhaMetro/?lang=zh)
 
 众所周知，我读 paper 喜欢考古。本来只想搞懂一篇 2017 年的论文，结果顺着一句引用，翻到 2014 年，又一路翻回 1997 年。我尤其想知道，当年的人手里到底有什么，为什么偏偏是那几年，几个原本各走各路的想法突然能接上了？
 

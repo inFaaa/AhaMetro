@@ -1,23 +1,23 @@
-# AhaMetro
+# <img src="docs/media/aha-metro.svg" width="30" height="30" alt=""> AhaMetro
 
 [简体中文](README.zh-CN.md)
 
 Give your agent a paper. Follow one line through the methods the authors used. Change lines to see how several papers answered the same question.
 
-[Read the illustrated guide on Jinfa’s blog](https://infaaa.github.io/blog/aha-metro/) · [Download the skill](https://github.com/inFaaa/AhaMetro/releases/latest/download/aha-metro.zip)
+[Explore AhaMetro](https://infaaa.github.io/AhaMetro/) · [Download the skill](https://github.com/inFaaa/AhaMetro/releases/latest/download/aha-metro.zip)
 
-<a href="https://infaaa.github.io/blog/aha-metro/"><img src="https://infaaa.github.io/blog/aha-metro/figs/interchange-1200.webp" width="720" alt="Two papers send tracks to the same station. Open the illustrated guide."></a>
+<a href="https://infaaa.github.io/AhaMetro/"><img src="https://infaaa.github.io/AhaMetro/media/interchange-1200.webp" width="720" alt="Two papers send tracks to the same station. Open AhaMetro."></a>
 
-## Try a station
+## Explore a map
 
 | Paper | Start here |
 | --- | --- |
-| Transformer | [What made self-attention practical in 2017?](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#story=3) |
-| ResNet | [Why did a 56-layer network fit the training data worse than a 20-layer network?](https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en#story=2) |
+| Transformer | [Ride the attention and shortcut lines](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en) |
+| ResNet | [Follow the design of a residual block](https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en) |
 
-Select a connection to see what passed between two papers and where the later paper says so. At Longformer, change from distant clues to GPU memory. Both questions led to the same design. [Try the transfer](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&question=long-clue&change=2020-04-10~longformer&by=method)
+Each stop has a passage from the paper. At Longformer, change from distant clues to GPU memory. Both questions led to the same design. [Try the transfer](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&question=long-clue&change=2020-04-10~longformer&by=method)
 
-The forward map shows what researchers knew on a date you choose. A star marks a paper to consider alongside the one you started with. Compare the choices in [June 2017](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#future=publication) and [April 2020](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#future=2020-04-10).
+The first view shows the incoming lines, their junction at the paper, and the paths that follow. Tap a station to see what changed there. Follow the line into the year of the paper, then the year of the survey. A current-year paper gets one setting. In each setting, open a recent method or an idea from 20 to 30 years earlier. Follow [the memory question](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&question=memory&change=2026-12-04~cuda&by=method) to see how a 1999 algorithm gives a coding agent something concrete to try.
 
 ## Use it with your own paper
 
@@ -27,7 +27,7 @@ The forward map shows what researchers knew on a date you choose. A star marks a
 
 > Use $aha-metro on this paper. Give me an interactive map in English.
 
-One agent can make the map. Add “discussion mode” to have several connected agents read the papers independently. The map opens from left to right on a computer and from top to bottom on a phone. [Skill guide](aha-metro/SKILL.md) · [Maps and recordings](https://infaaa.github.io/AhaMetro/)
+One agent can make the map. Add “discussion mode” to have several connected agents read the papers independently. The map opens from left to right on a computer and from top to bottom on a phone. [Skill guide](aha-metro/SKILL.md) · [Try the map and recording](https://infaaa.github.io/AhaMetro/#try)
 
 ## Edit an example
 

@@ -615,6 +615,34 @@
         "where": "首版贡献注，PDF 第 1 页。作者注明用自注意力替换循环的提议。",
         "url": "https://arxiv.org/pdf/1706.03762v1#page=1",
         "date": "2017-06-12"
+      },
+      {
+        "id": "reading-fast-weights",
+        "title": "Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks",
+        "url": "https://people.idsia.ch/~juergen/fastweights/node2.html",
+        "where": "第 2 节，控制器把短时信息写入另一个网络的权重。",
+        "date": "1992"
+      },
+      {
+        "id": "reading-cache",
+        "title": "Cache-Oblivious Algorithms",
+        "url": "https://www.csd.uwo.ca/~mmorenom/CS433-CS9624/Resources/Frigo.Leiserson-CacheObliviousAlgorithms-1999.pdf#page=2",
+        "where": "第 2 节，REC-MULT 沿矩阵乘法的最长维度递归切分。",
+        "date": "1999"
+      },
+      {
+        "id": "reading-fast-publication",
+        "title": "Learning to Control Fast-Weight Memories",
+        "url": "https://people.idsia.ch/~juergen/fastweights/",
+        "date": "1992",
+        "where": "作者存档首页，期刊卷期与 1992 年出版信息。"
+      },
+      {
+        "id": "reading-cache-publication",
+        "title": "Cache-Oblivious Algorithms",
+        "url": "https://doi.org/10.1109/SFFCS.1999.814600",
+        "date": "1999",
+        "where": "1999 年 FOCS 会议记录，285–297 页。"
       }
     ],
     "story": [
@@ -1360,6 +1388,70 @@
           ]
         }
       ]
+    },
+    "reading": {
+      "published": "2017-06-12",
+      "asOf": "2026-12-04",
+      "eras": [
+        {
+          "date": "2017-06-12",
+          "context": "翻译模型已经能同时训练多个词。自注意力让远处的词在一层里就能相连，代价是每一对词都要比较。",
+          "sources": [
+            "yr-t-1705-03122",
+            "t-cost"
+          ],
+          "trend": {
+            "title": "把不同词位并行起来",
+            "body": "ConvS2S 已能并行训练各个词位。同一条远处的线索，分别用卷积和自注意力，需要经过几层才能影响译词？",
+            "work": "yr-t-1705-03122",
+            "sources": [
+              "yr-t-1705-03122",
+              "t-cost"
+            ],
+            "status": "proposal"
+          },
+          "revival": {
+            "title": "把线索写进快权重",
+            "body": "Schmidhuber 把临时信息写进会变化的权重。可以试着用这块记忆替代逐词保存的列表。给定同样的内存，开头哪些线索还能找回来？",
+            "work": "reading-fast-weights",
+            "sources": [
+              "reading-fast-weights",
+              "t-cost",
+              "reading-fast-publication"
+            ],
+            "status": "proposal"
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "context": "编程 Agent 已经能写 GPU 内核、核对输出并测速。现在可以追问，同样算对一次注意力，究竟要从显存搬多少数据？",
+          "sources": [
+            "tx-cuda",
+            "q-t-flash"
+          ],
+          "trend": {
+            "title": "让 Agent 写注意力内核",
+            "body": "让 Agent 实现同一个精确注意力算子。固定精度和序列长度，先核对输出，再跟调好的内核比较显存读写量和耗时。",
+            "work": "tx-cuda",
+            "sources": [
+              "tx-cuda",
+              "tx-fa4"
+            ],
+            "status": "proposal"
+          },
+          "revival": {
+            "title": "切分矩阵，少跑几趟显存",
+            "body": "Frigo 等人递归切分矩阵乘法，让数据留在缓存里复用。保持注意力公式相同，换几种序列长度，对比递归切分和固定分块各搬了多少数据。",
+            "work": "reading-cache",
+            "sources": [
+              "reading-cache",
+              "q-t-flash",
+              "reading-cache-publication"
+            ],
+            "status": "proposal"
+          }
+        }
+      ]
     }
   },
   "en": {
@@ -1978,6 +2070,34 @@
         "where": "First version, author contributions, PDF p. 1. The authors credit the proposal to replace recurrence with self-attention.",
         "url": "https://arxiv.org/pdf/1706.03762v1#page=1",
         "date": "2017-06-12"
+      },
+      {
+        "id": "reading-fast-weights",
+        "title": "Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks",
+        "url": "https://people.idsia.ch/~juergen/fastweights/node2.html",
+        "where": "§2, Architecture and Algorithm. A controller writes short-term information into another network’s weights.",
+        "date": "1992"
+      },
+      {
+        "id": "reading-cache",
+        "title": "Cache-Oblivious Algorithms",
+        "url": "https://www.csd.uwo.ca/~mmorenom/CS433-CS9624/Resources/Frigo.Leiserson-CacheObliviousAlgorithms-1999.pdf#page=2",
+        "where": "§2, REC-MULT. Split the largest dimension of a matrix product and recurse.",
+        "date": "1999"
+      },
+      {
+        "id": "reading-fast-publication",
+        "title": "Learning to Control Fast-Weight Memories",
+        "url": "https://people.idsia.ch/~juergen/fastweights/",
+        "date": "1992",
+        "where": "Author’s edition. Publication details for Neural Computation 4(1), 1992, pp. 131–139."
+      },
+      {
+        "id": "reading-cache-publication",
+        "title": "Cache-Oblivious Algorithms",
+        "url": "https://doi.org/10.1109/SFFCS.1999.814600",
+        "date": "1999",
+        "where": "FOCS 1999 proceedings, pp. 285–297. The separate PDF link opens the algorithm."
       }
     ],
     "story": [
@@ -2721,6 +2841,70 @@
               "branch": "kernel"
             }
           ]
+        }
+      ]
+    },
+    "reading": {
+      "published": "2017-06-12",
+      "asOf": "2026-12-04",
+      "eras": [
+        {
+          "date": "2017-06-12",
+          "context": "Translation models could train on many words at once. Self-attention let distant words interact in one layer, at the cost of comparing every pair.",
+          "sources": [
+            "yr-t-1705-03122",
+            "t-cost"
+          ],
+          "trend": {
+            "title": "Train positions in parallel",
+            "body": "ConvS2S already trained across positions in parallel. Compare how many layers it takes a distant clue to reach a translation with convolution and with self-attention.",
+            "work": "yr-t-1705-03122",
+            "sources": [
+              "yr-t-1705-03122",
+              "t-cost"
+            ],
+            "status": "proposal"
+          },
+          "revival": {
+            "title": "Keep a clue in fast weights",
+            "body": "Schmidhuber stored temporary information in changing weights. Try that memory in place of a list of past words. At a fixed memory budget, which early clues can the reader still recover?",
+            "work": "reading-fast-weights",
+            "sources": [
+              "reading-fast-weights",
+              "t-cost",
+              "reading-fast-publication"
+            ],
+            "status": "proposal"
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "context": "Coding agents can write GPU kernels and test their speed and correctness. We can now ask how much data a correct attention kernel moves.",
+          "sources": [
+            "tx-cuda",
+            "q-t-flash"
+          ],
+          "trend": {
+            "title": "Let an agent write the kernel",
+            "body": "Give the agent one exact attention operation. At fixed precision and sequence length, compare its memory traffic and time with a tuned implementation after checking the outputs.",
+            "work": "tx-cuda",
+            "sources": [
+              "tx-cuda",
+              "tx-fa4"
+            ],
+            "status": "proposal"
+          },
+          "revival": {
+            "title": "Split the matrix to save memory traffic",
+            "body": "Frigo and colleagues split matrix products recursively to reuse cache. Keep the attention math fixed and compare recursive tiling with a fixed tile size across sequence lengths.",
+            "work": "reading-cache",
+            "sources": [
+              "reading-cache",
+              "q-t-flash",
+              "reading-cache-publication"
+            ],
+            "status": "proposal"
+          }
         }
       ]
     }

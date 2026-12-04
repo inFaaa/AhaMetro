@@ -1,10 +1,6 @@
 # Next stop, 1997
 
-[简体中文](LAUNCH.zh-CN.md) · [Read the illustrated version on my blog](https://infaaa.github.io/blog/aha-metro/)
-
-Next stop, 1997. If you are heading for the Transformer, hop off at LSTM with me for a minute.
-
-I made that announcement up. The Taiwanese band Sun Of Morning put a train announcement in *60km/h*. It came to mind while I was building a little metro for AI papers. I called it **AhaMetro**. [Listen to the track](https://www.youtube.com/watch?v=WEjYAbfAkko)
+[简体中文](LAUNCH.zh-CN.md) · [Ride the map](https://infaaa.github.io/AhaMetro/)
 
 I like digging through old papers. I open something from 2017, follow one citation to 2014, and somehow end up in 1997. I want to know what researchers had on hand back then. Why did two ideas that had traveled separately for years suddenly fit together?
 

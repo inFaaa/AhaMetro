@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-[Read the illustrated guide](https://infaaa.github.io/blog/aha-metro/). Open the [Transformer map](assets/lineage-map.html) or the [ResNet map](examples/resnet.html) in a browser. Both maps work offline. Paper links open online.
+[Open AhaMetro](https://infaaa.github.io/AhaMetro/). Open the [Transformer map](assets/lineage-map.html) or the [ResNet map](examples/resnet.html) in a browser. Both maps work offline. Paper links open online.
 
 ## Make a map
 
@@ -20,4 +20,4 @@ One agent can make the map. Add “discussion mode” to compare independent rea
 
 Find the source of a shortcut on the [map of Transformer methods](assets/lineage-map.html?view=history#edge=resnet-transformer). Change lines at [Longformer](assets/lineage-map.html?question=long-clue&change=2020-04-10~longformer&by=method). Go back to [June 2017](assets/lineage-map.html#future=publication) to see what the authors could try at the time.
 
-The map runs left to right on a computer and top to bottom on a phone. Use the direction buttons to change the view. [Future routes](references/outlook.md) · [Apache License 2.0](LICENSE)
+The opening map shows where earlier methods meet and which branches follow. Pick any marked stop to see what changed. The route includes the paper’s year and the survey year. A paper from the survey year gets one era. Each era can connect a recent advance and an idea from 20 to 30 years earlier. [Future routes](references/outlook.md) · [Apache License 2.0](LICENSE)

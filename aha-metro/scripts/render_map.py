@@ -8,13 +8,14 @@ from calendar import monthrange
 from datetime import date
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 
 SLOT = re.compile(r'(<script\b(?=[^>]*\bid="map-data")(?=[^>]*\btype="application/json")[^>]*>).*?(</script>)', re.DOTALL)
 KINDS = {"build", "inspire", "compare", "context", "parallel", "pending"}
 PARTIAL_DATE = re.compile(r"([0-9]{4})(?:-([0-9]{2})(?:-([0-9]{2}))?)?")
 FULL_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+ARXIV_PATH = re.compile(r"/(?:abs|pdf|html)/(\d{4}\.\d{4,5}|[a-z.-]+/\d{7})(?:v\d+)?(?:\.pdf)?", re.I)
 
 
 def index(rows, name):
@@ -82,6 +83,109 @@ def horizon_date(steps):
                 raise ValueError("The horizon steps disagree on the first public date")
             publication = day
     return publication
+
+
+def paper_keys(record):
+    """Identify a work across passages, versioned arXiv links, and DOI links."""
+    keys = set()
+    title = record.get("title") or record.get("label")
+    if isinstance(title, str):
+        name = " ".join(re.findall(r"[^\W_]+", title.casefold()))
+        if name:
+            keys.add(("title", name))
+    if not record.get("url"):
+        return keys
+    url = urlsplit(record["url"])
+    host = (url.hostname or "").lower()
+    path = unquote(url.path).rstrip("/")
+    match = ARXIV_PATH.fullmatch(path) if host == "arxiv.org" or host.endswith(".arxiv.org") else None
+    if match:
+        keys.add(("arxiv", match[1].lower()))
+    elif host in {"doi.org", "dx.doi.org"}:
+        doi = path.casefold()
+        keys.add(("doi", doi))
+        prefix = "/10.48550/arxiv."
+        if doi.startswith(prefix):
+            keys.add(("arxiv", re.sub(r"v\d+$", "", doi[len(prefix):])))
+    else:
+        keys.add(("url", host, url.port, url.path, url.query))
+    return keys
+
+
+def reading_structure(pack, seed, sources, run_day):
+    if "reading" not in pack:
+        return None
+    reading = pack["reading"]
+    if not isinstance(reading, dict):
+        raise ValueError("reading needs a publication date, a survey date, and an eras list")
+    published = last_possible_day(reading.get("published"), "reading.published", exact=True)
+    as_of = last_possible_day(reading.get("asOf"), "reading.asOf", exact=True)
+    if published.year != seed["year"]:
+        raise ValueError("reading.published must use the seed node's first public year")
+    if not published <= as_of <= run_day:
+        raise ValueError("reading.asOf must fall between first publication and today")
+
+    story_dates = {"horizon": published.isoformat(), "today": as_of.isoformat()}
+    for step in pack.get("story", []):
+        expected = story_dates.get(step.get("key"))
+        if expected is not None and "asOf" in step and step["asOf"] != expected:
+            raise ValueError(f"story.{step['key']}.asOf must match the reading date {expected}")
+
+    cutoffs = [as_of] if published.year == as_of.year else [published, as_of]
+    eras = reading.get("eras")
+    if not isinstance(eras, list) or len(eras) != len(cutoffs):
+        raise ValueError("reading.eras needs both dates in order, or just the survey date for a same-year paper")
+    seed_keys = paper_keys(seed)
+    seed_aliases = set(seed_keys)
+    for source in sources.values():
+        keys = paper_keys(source)
+        if source["id"] == seed["id"] or seed_keys & keys:
+            seed_aliases.update(keys)
+    layouts = []
+    for era, cutoff in zip(eras, cutoffs):
+        name = f"reading era {cutoff}"
+        if not isinstance(era, dict) or era.get("date") != cutoff.isoformat():
+            raise ValueError(f"Expected {name}")
+        require_text(era, "context", name)
+        context_refs = dated_sources(era.get("sources"), sources, cutoff, f"{name}.sources")
+        previous_year = cutoff.year - 1
+        recent_start = date.min
+        if previous_year:
+            day = min(cutoff.day, monthrange(previous_year, cutoff.month)[1])
+            recent_start = date(previous_year, cutoff.month, day)
+        if cutoff.year > published.year:
+            context_dates = [first_possible_day(value) for _, value in context_refs]
+            if not any(day > published and day >= recent_start for day in context_dates):
+                raise ValueError(f"{name}.sources needs recent evidence from after the seed's publication")
+        directions = {}
+        used_works = set(seed_aliases)
+        for kind in ("trend", "revival"):
+            if kind not in era:
+                continue
+            direction = era[kind]
+            field = f"{name}.{kind}"
+            if not isinstance(direction, dict):
+                raise ValueError(f"{field} needs a direction with a cited work")
+            for key in ("title", "body", "work"):
+                require_text(direction, key, field)
+            status = direction.get("status")
+            if status not in ("documented", "proposal"):
+                raise ValueError(f"{field}.status must be documented or proposal")
+            work = direction["work"]
+            work_refs = dated_sources([work], sources, cutoff, f"{field}.work")
+            refs = dated_sources(direction.get("sources"), sources, cutoff, f"{field}.sources")
+            keys = paper_keys(sources[work])
+            if used_works & keys:
+                raise ValueError(f"{field}.work must be distinct from the seed and the other direction")
+            used_works.update(keys)
+            work_date = sources[work]["date"]
+            if kind == "trend" and first_possible_day(work_date) < recent_start:
+                raise ValueError(f"{field}.work must be public within the 12 months ending {cutoff}")
+            if kind == "revival" and not 20 <= cutoff.year - int(work_date[:4]) <= 30:
+                raise ValueError(f"{field}.work must date from 20 to 30 calendar years before {cutoff.year}")
+            directions[kind] = status, work_refs, refs
+        layouts.append((cutoff, context_refs, directions))
+    return published, as_of, layouts
 
 
 def climate_structure(climate, sources, horizon, run_day):
@@ -296,9 +400,18 @@ def read_structure(pack, run_day=None):
     for item in [*nodes.values(), *edges.values(), *steps, pack.get("outlook", {})]:
         if set(item.get("sources", [])) - sources.keys():
             raise ValueError("A station, connection, or tour step refers to an unknown source")
-    horizon = horizon_date(steps) if "future" in pack or pack.get("climate") is not None else None
-    climate, history_ids = climate_structure(pack.get("climate"), sources, horizon, run_day)
-    questions = problem_structure(pack.get("problems"), sources, run_day)
+    reading = reading_structure(pack, nodes[pack["seed"]], sources, run_day)
+    horizon = None
+    survey_day = run_day
+    if reading:
+        horizon, survey_day, _ = reading
+    elif "future" in pack or pack.get("climate") is not None:
+        horizon = horizon_date(steps)
+    climate, history_ids = climate_structure(pack.get("climate"), sources, horizon, survey_day)
+    questions = problem_structure(pack.get("problems"), sources, survey_day)
+    future = future_structure(pack, sources, nodes[pack["seed"]]["year"], horizon, history_ids, survey_day)
+    if reading and future and future[0].get("today", survey_day) != survey_day:
+        raise ValueError("The today snapshot must match reading.asOf")
     return (
         pack["seed"], set(lanes),
         {k: (n["year"], n["lane"], frozenset(n["sources"])) for k, n in nodes.items()},
@@ -306,8 +419,7 @@ def read_structure(pack, run_day=None):
         {k: s["url"] for k, s in sources.items()},
         [(s.get("key"), s["target"], frozenset(s.get("sources", []))) for s in steps],
         frozenset(pack.get("outlook", {}).get("sources", [])),
-        future_structure(pack, sources, nodes[pack["seed"]]["year"], horizon, history_ids, run_day),
-        climate, questions, question_links(pack, questions, history_ids),
+        future, climate, questions, question_links(pack, questions, history_ids), reading,
     )
 
 
@@ -333,7 +445,7 @@ def main():
         run_day = date.today()
         layouts = [read_structure(v, run_day) for v in versions]
         if len(layouts) == 2 and layouts[0] != layouts[1]:
-            raise ValueError("The language versions differ in stations, connections, tour order, sources, snapshots, climate, or field questions")
+            raise ValueError("The language versions differ in stations, connections, tour order, sources, snapshots, climate, field questions, or reading eras")
         encoded = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", r"\u003c")
         html, count = SLOT.subn(lambda m: m[1] + "\n" + encoded + "\n" + m[2], template.read_text(encoding="utf-8"))
         if count != 1:
