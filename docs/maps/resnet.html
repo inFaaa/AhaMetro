@@ -2381,7 +2381,8 @@ const ahaQuestions = (() => {
     }
     const sources=el('details','qsources');sources.append(el('summary','',t.sources));
     const upto=ev.s.date, roots=q.sources.filter(id=>endDate(c.refs.get(id)?.date)<=upto);
-    origin.textContent=roots.length?q.origin:'';origin.hidden=!roots.length;
+    const canShowOrigin=roots.length===q.sources.length;
+    origin.textContent=canShowOrigin?q.origin:'';origin.hidden=!canShowOrigin;
     const ids=[...new Set([...(step?.sources||ev.s.sources),...roots])];
     for(const id of ids){const ref=c.refs.get(id);if(!ref)continue;const a=el('a','',ref.title+' · '+ref.where+' ↗');a.href=publicURL(ref.url);a.target='_blank';a.rel='noopener noreferrer';sources.append(a);}
     details.append(sources);
