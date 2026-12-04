@@ -16,6 +16,6 @@
 
 受费曼学习法启发，我喜欢带着几道老问题读新论文。比如，模型读一篇长文章，怎么把开头的线索传到结尾？那么多词对又怎么装进显存？从 Transformer 出发，绿线到 Longformer，它只计算选中的词对。紫线到 FlashAttention，它保留精确计算，把数据分块，少读写几趟显存。下次遇到一篇讲长文本的新作，我就知道自己想先问什么了。[试走 Transformer 地图](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&overview=1)
 
-一个 Agent 就能画图。手边正好连着几个模型，就加一句「用讨论模式」，让它们各自翻原文，再一起核对哪条线该连。网站里放了 Transformer 和 ResNet 各自的地图和操作实录，都可以直接试。[看两段实录](https://infaaa.github.io/AhaMetro/?lang=zh#watch)
+一个 Agent 就能画图。手边正好连着几个模型，就加一句「用讨论模式」，让它们各自翻原文，再一起核对哪条线该连。Transformer、ResNet 和 BVSR 各有一张地图和一段操作实录，选一篇就能跟着走。[看三段实录](https://infaaa.github.io/AhaMetro/?lang=zh#watch)
 
 这是个 for fun 的小项目。我就是挺喜欢这种感觉，本来只想搞懂一篇新论文，结果桌上摊开了三十年前的旧作。哼，我去挖下一篇了。代码和 Skill 都开源了，大家 enjoy。[GitHub](https://github.com/inFaaa/AhaMetro) · [下载 Skill](https://infaaa.github.io/AhaMetro/aha-metro.zip)
