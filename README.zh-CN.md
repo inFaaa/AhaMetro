@@ -14,6 +14,7 @@
 | --- | --- |
 | Transformer | [打开 Transformer 全图](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&overview=1) |
 | ResNet | [打开 ResNet 全图](https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=zh&overview=1) |
+| BVSR | [打开 BVSR 全图](https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=zh&overview=1) |
 
 在每一站，都能翻到相关的那段原文。我受费曼学习法启发，喜欢带着几道老问题看新方法。比如 Longformer，一次设计同时回应了「长文开头的线索能传多远」和「显存能不能装下整篇文章」。[在这一站换乘](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&question=long-clue&change=2020-04-10~longformer&by=method)
 

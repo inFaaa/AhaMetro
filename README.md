@@ -14,6 +14,7 @@ Give your agent a paper. Follow one line through the methods the authors used. C
 | --- | --- |
 | Transformer | [Open the Transformer map](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&overview=1) |
 | ResNet | [Open the ResNet map](https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&overview=1) |
+| BVSR | [Open the AI scientist map](https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=en&overview=1) |
 
 Each stop has a passage from the paper. At Longformer, change from distant clues to GPU memory. Both questions led to the same design. [Try the transfer](https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&question=long-clue&change=2020-04-10~longformer&by=method)
 

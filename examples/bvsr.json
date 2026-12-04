@@ -1,0 +1,2022 @@
+{
+  "zh": {
+    "lang": "zh",
+    "title": "BVSR · 何时多给信息？",
+    "question": "AI 提方案时少看任务细节，筛选时再用同一任务的实测结果，能否少做验证、留下好想法？",
+    "seed": "bvsr",
+    "sources": [
+      {
+        "id": "campbell-paper",
+        "title": "Blind variation and selective retentions in creative thought as in other knowledge processes.",
+        "date": "1960-11",
+        "url": "https://doi.org/10.1037/h0040373",
+        "where": "《Psychological Review》67卷，380–381页，变异、选择、保留三项条件。原刊只标月份。"
+      },
+      {
+        "id": "prices-paper",
+        "title": "The assignment game I: The core",
+        "date": "1971-12",
+        "url": "https://www.math.toronto.edu/mccann/assignments/477/ShapleyShubik72.pdf#page=8",
+        "where": "§§3.1–3.2，定理2、线性规划对偶与价格，期刊出版于1971年12月。"
+      },
+      {
+        "id": "rank-paper",
+        "title": "Learning to Rank using Gradient Descent",
+        "date": "2005-08",
+        "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2005/08/icml_ranking.pdf#page=2",
+        "where": "ICML 2005，§3，式1–3；两个对象的分差给出偏序概率。"
+      },
+      {
+        "id": "simonton-paper",
+        "title": "Defining Creativity: Don't We Also Need to Define What Is Not Creative?",
+        "date": "2016-01-25",
+        "url": "https://doi.org/10.1002/jocb.137",
+        "where": "摘要与三因素公式。2016-01-25在线首发，2018年刊期52(1)，80–90页。"
+      },
+      {
+        "id": "info-paper",
+        "title": "A Theory of Usable Information Under Computational Constraints",
+        "date": "2020-02-25",
+        "url": "https://arxiv.org/pdf/2002.10689v1#page=3",
+        "where": "arXiv v1，§2，预测族的条件熵与可用信息量。"
+      },
+      {
+        "id": "tes-paper",
+        "title": "Evaluation-driven Scaling for Scientific Discovery",
+        "date": "2026-04-21",
+        "url": "https://arxiv.org/html/2604.19341v1#S2.SS2",
+        "where": "v1，§2.2，SimpleTES 的多轨迹搜索、局部筛选和反馈修订。"
+      },
+      {
+        "id": "mls-paper",
+        "title": "MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI",
+        "date": "2026-05-09",
+        "url": "https://arxiv.org/abs/2605.08678v1",
+        "where": "v1 摘要，比较自动提出的机器学习方法能否在多种设置与规模上工作。"
+      },
+      {
+        "id": "analogy-paper",
+        "title": "Unlocking LLM Creativity in Science through Analogical Reasoning",
+        "date": "2026-05-11",
+        "url": "https://arxiv.org/html/2605.11258v1#S3.SS3",
+        "where": "§§3.2–3.3与§5.1，先匹配对象及相互关系，再寻找另一个领域的解法。"
+      },
+      {
+        "id": "active-paper",
+        "title": "SLDBench v2: Active Scaling Law Discovery",
+        "date": "2026-10-12",
+        "url": "https://arxiv.org/abs/2610.16297v1",
+        "where": "v1 摘要，主动选择付费测量、用留出观测评估公式。"
+      },
+      {
+        "id": "exam-paper",
+        "title": "SCI-AGENT-EXAM: Benchmarking Agents on Scientific Research Tasks",
+        "date": "2026-10-23",
+        "url": "https://arxiv.org/html/2610.32441v1#S3.SS3",
+        "where": "§3.3，可执行产物用程序核验，报告质量另行评判。"
+      },
+      {
+        "id": "x-origin",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S1",
+        "where": "§1，作者点名 Campbell 并解释为何把产生、筛选分开。"
+      },
+      {
+        "id": "x-metric",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S2",
+        "where": "§2，式1–4，创意、候选稀有度、相对基线的效用与任务信息量；实现阶段读取完整任务。"
+      },
+      {
+        "id": "x-generate",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S3.SS2",
+        "where": "§§3.2–3.3，五个提案模型、12项任务、不同信息量与图2。"
+      },
+      {
+        "id": "x-table1",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S3.T1",
+        "where": "§3.4 表1，同一提示搭配少量或完整信息，与类比等提示对照。"
+      },
+      {
+        "id": "x-screen",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S4.SS2",
+        "where": "§4.2 式6及图3，排序器学习哪些实测候选在前5%，比较各筛除比例。"
+      },
+      {
+        "id": "x-split",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#A2.SS4",
+        "where": "附录 B.4，筛选器的输入、训练数据、候选测试集以及回归与提示对照。"
+      },
+      {
+        "id": "x-workflow",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S5.SS1",
+        "where": "§5.1 图4，对照 SimpleTES 与加入 BVSR 后的最佳分数和累计实测次数。"
+      },
+      {
+        "id": "x-cases",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S5.SS2",
+        "where": "§5.2 表2及“Anomaly detection”“Scaling law”两段；缩放律分数为留出 R²。"
+      },
+      {
+        "id": "x-ablate",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S5.SS3",
+        "where": "§5.3 图5，对照 SimpleTES、只加 BV、只加 SR、两者都加。"
+      },
+      {
+        "id": "x-human",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S5.SS4",
+        "where": "§5.4，人工核对分组和方法是否出人意料，两项评估的样本与标注方法。"
+      },
+      {
+        "id": "sld-paper",
+        "title": "Can Language Models Discover Scaling Laws?",
+        "date": "2026-01-22",
+        "url": "https://arxiv.org/html/2507.21184v5#S2",
+        "where": "§2，八项缩放律任务，要求用较小规模的观测预测留出规模。引的是2026-01-22的v5；v1首发于2025-07-27。"
+      }
+    ],
+    "lanes": [
+      {
+        "id": "variation",
+        "label": "想法的产生与保留"
+      },
+      {
+        "id": "scores",
+        "label": "排序与度量"
+      },
+      {
+        "id": "search",
+        "label": "实测反馈搜索"
+      },
+      {
+        "id": "transfer",
+        "label": "跨领域借方法"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "campbell",
+        "label": "Campbell 的理论",
+        "year": 1960,
+        "lane": "variation",
+        "title": "Blind variation and selective retentions in creative thought as in other knowledge processes.",
+        "authors": "Donald T. Campbell",
+        "change": "先产生事前不知成败的变体，再经选择保留一部分。",
+        "choice": "把变异、选择、保留列为三项条件。",
+        "sources": [
+          "campbell-paper"
+        ]
+      },
+      {
+        "id": "assignment",
+        "label": "指派博弈的价格",
+        "year": 1971,
+        "lane": "transfer",
+        "title": "The assignment game I: The core",
+        "authors": "Lloyd S. Shapley, Martin Shubik",
+        "change": "最优匹配的对偶变量可以解释为使市场平衡的价格。",
+        "choice": "用一个线性规划的对偶描述两边参与者之间可行的收益分配。",
+        "sources": [
+          "prices-paper"
+        ]
+      },
+      {
+        "id": "ranknet",
+        "label": "RankNet",
+        "year": 2005,
+        "lane": "scores",
+        "title": "Learning to Rank using Gradient Descent",
+        "authors": "Chris Burges et al.",
+        "change": "给每个对象打一个分，用两个分数之差学习哪一个应排在前面。",
+        "choice": "把一对对象的偏好转为可优化的概率损失。",
+        "sources": [
+          "rank-paper"
+        ]
+      },
+      {
+        "id": "simonton",
+        "label": "创意的三项指标",
+        "year": 2016,
+        "lane": "scores",
+        "title": "Defining Creativity: Don't We Also Need to Define What Is Not Creative?",
+        "authors": "Dean Keith Simonton",
+        "change": "把想法出现的概率、最终效用和事前能否料到该效用放在同一个公式里。",
+        "choice": "三个因子相乘，任何一项过低都会压低总分。",
+        "sources": [
+          "simonton-paper"
+        ]
+      },
+      {
+        "id": "usable",
+        "label": "可用信息量",
+        "year": 2020,
+        "lane": "scores",
+        "title": "A Theory of Usable Information Under Computational Constraints",
+        "authors": "Yilun Xu et al.",
+        "change": "给定一类预测器，比较看见线索前后对目标的预测损失。",
+        "choice": "把可用的信息量系于读线索的预测器。",
+        "sources": [
+          "info-paper"
+        ]
+      },
+      {
+        "id": "simpletes",
+        "label": "SimpleTES",
+        "year": 2026,
+        "lane": "search",
+        "title": "Evaluation-driven Scaling for Scientific Discovery",
+        "authors": "Haotian Ye et al.",
+        "change": "让多条搜索轨迹提出候选，实际评估后，用反馈修改下一轮。",
+        "choice": "把预算分给并行探索、局部选择和迭代修改。",
+        "sources": [
+          "tes-paper"
+        ]
+      },
+      {
+        "id": "analogy",
+        "label": "关系类比",
+        "year": 2026,
+        "lane": "transfer",
+        "title": "Unlocking LLM Creativity in Science through Analogical Reasoning",
+        "authors": "Andrew Shen, Shaul Druckmann, James Zou",
+        "change": "先找问题中哪些对象以何种方式相连，再到别的领域寻找同构解法。",
+        "choice": "把跨领域找解法拆成提取关系和搜索两个阶段。",
+        "sources": [
+          "analogy-paper"
+        ]
+      },
+      {
+        "id": "bvsr",
+        "label": "BVSR",
+        "year": 2026,
+        "lane": "variation",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "authors": "Guowei Xu, Jiaru Zou, Mete Erdogan, Haotian Ye, Pan Lu, James Zou",
+        "change": "只让提案者少看线索。实现者看完整任务，筛选器看完整任务和候选实现，并从同任务的往期实测结果学习。",
+        "choice": "把探索所用的信息与筛选所用的证据分开，再按验证次数比较找到的最好结果。",
+        "sources": [
+          "x-origin",
+          "x-metric",
+          "x-screen",
+          "x-workflow"
+        ]
+      },
+      {
+        "id": "scaling-formula",
+        "label": "BVSR 的缩放律",
+        "year": 2026,
+        "lane": "transfer",
+        "title": "BVSR 文内结果 · §5.2 的缩放律",
+        "authors": "Guowei Xu, Jiaru Zou, Mete Erdogan, Haotian Ye, Pan Lu, James Zou",
+        "change": "搜索找到的公式只拟合两个参数。它借用指派博弈的价格曲面来预测训练损失。",
+        "choice": "在留出的数据上，公式的 R² 为 0.967，同预算下 SimpleTES 找到的公式为 0.940。",
+        "sources": [
+          "x-cases"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "campbell-bvsr",
+        "from": "campbell",
+        "to": "bvsr",
+        "kind": "inspire",
+        "label": "借用产生与保留的分工",
+        "delta": "拆开提案与筛选",
+        "why": "BVSR 在引言中明确致谢 Campbell。它把“事前不知道哪些有用”具体化为缩减提案简报，把保留具体化为用既往实测训练筛选器。",
+        "sources": [
+          "x-origin",
+          "campbell-paper"
+        ]
+      },
+      {
+        "id": "prices-formula",
+        "from": "assignment",
+        "to": "scaling-formula",
+        "kind": "build",
+        "label": "把对偶价格移入一个缩放律",
+        "delta": "借一张价格曲面",
+        "why": "这是 BVSR 找到的一个候选公式的来路。它借分配博弈的对偶价格构造固定曲面，用来描述不同学习率、批量下的训练损失。",
+        "sources": [
+          "x-cases",
+          "prices-paper"
+        ]
+      },
+      {
+        "id": "ranknet-bvsr",
+        "from": "ranknet",
+        "to": "bvsr",
+        "kind": "build",
+        "label": "把偏好损失用于筛选候选",
+        "delta": "排序训练用成对比较",
+        "why": "§4.2 式6引用 Burges 等。BVSR 用同一轮中效用前5%的方案与其余方案配对，让高效用候选排到筛除线之上。",
+        "sources": [
+          "x-screen",
+          "rank-paper"
+        ]
+      },
+      {
+        "id": "simonton-bvsr",
+        "from": "simonton",
+        "to": "bvsr",
+        "kind": "build",
+        "label": "把三项定义变成测量",
+        "delta": "稀有度 × 效用 × 意外程度",
+        "why": "作者沿用三因素定义，并为机器生成的候选分别估计生成稀有度、实测效用和效果有多出人意料。",
+        "sources": [
+          "x-metric",
+          "simonton-paper"
+        ]
+      },
+      {
+        "id": "usable-bvsr",
+        "from": "usable",
+        "to": "bvsr",
+        "kind": "build",
+        "label": "按预测损失衡量任务线索",
+        "delta": "计量简报透露多少信息",
+        "why": "§2 式4借用可用信息量，比较有无简报时模型预测完整任务的损失差。提案阶段的线索多少由此有了量尺。",
+        "sources": [
+          "x-metric",
+          "info-paper"
+        ]
+      },
+      {
+        "id": "simpletes-bvsr",
+        "from": "simpletes",
+        "to": "bvsr",
+        "kind": "build",
+        "label": "在实测循环中插入两道决策",
+        "delta": "接入实测反馈循环",
+        "why": "作者保留 SimpleTES 作为搜索流程，同时比较原流程和加入 BVSR 的版本。图4的横轴是累计实际验证过的候选数。",
+        "sources": [
+          "x-workflow",
+          "tes-paper"
+        ]
+      },
+      {
+        "id": "analogy-bvsr",
+        "from": "analogy",
+        "to": "bvsr",
+        "kind": "compare",
+        "label": "在相同候选预算下对照类比提示",
+        "delta": "类比提示对照",
+        "why": "表1列出 Shen 等的类比提示，并另外比较同一个 BV 提示搭配完整或有限信息。四种组合的交互效应仍可单独检验。",
+        "sources": [
+          "x-table1",
+          "analogy-paper"
+        ]
+      },
+      {
+        "id": "bvsr-formula",
+        "from": "bvsr",
+        "to": "scaling-formula",
+        "kind": "build",
+        "label": "生成并检验缩放律",
+        "delta": "得到两参数公式",
+        "why": "这是论文报告的一次搜索结果。表 2 在相同预算下比较了 BVSR 和 SimpleTES 找到的最好公式。",
+        "sources": [
+          "x-cases",
+          "x-workflow"
+        ]
+      }
+    ],
+    "story": [
+      {
+        "key": "origins",
+        "title": "往回走，谁把产生和保留分开？",
+        "body": "BVSR 向 Campbell 借了一个问题：哪些想法会成功，在想出来时并不知道。回到 2026 年，作者把它变成两个可改动的环节：提案者能读多少，筛选器能从哪些实测学习。",
+        "voice": "作者明示的启发",
+        "asOf": "2026-11-09",
+        "target": "campbell-bvsr",
+        "sources": [
+          "x-origin",
+          "campbell-paper"
+        ]
+      },
+      {
+        "key": "idea",
+        "title": "为什么让提案者少读？",
+        "body": "作者怀疑详细任务会让多次生成挤到熟悉的解法。保留同一提示，表1中完整简报和有限简报的顶端创意分分别是0.462和0.530。实现代码仍可读取完整任务。",
+        "voice": "作者动机与实验",
+        "asOf": "2026-11-09",
+        "target": "bvsr",
+        "sources": [
+          "x-origin",
+          "x-table1",
+          "x-metric"
+        ]
+      },
+      {
+        "key": "timing",
+        "title": "筛选器终于有了什么记录？",
+        "body": "SimpleTES 已能反复执行候选并留下分数。BVSR 有了同任务的40,733个已测训练候选，又有5,783个独立候选可评估；作者选择学习成对排序，专门保护高效用方案。",
+        "voice": "原文事实与作者选择",
+        "asOf": "2026-11-09",
+        "target": "ranknet-bvsr",
+        "sources": [
+          "tes-paper",
+          "x-screen",
+          "x-split",
+          "rank-paper"
+        ]
+      },
+      {
+        "key": "horizon",
+        "title": "如果只能跑一半，该查什么？",
+        "body": "发表时，删去一半仍留下效用前5%中的82%，创意前5%中的79%。可以在同一份历史记录上改配对方式，检查哪些少见但有效的方案最容易被丢掉。",
+        "voice": "原文结果与制图者提议",
+        "asOf": "2026-11-09",
+        "target": "bvsr",
+        "sources": [
+          "x-screen",
+          "x-split",
+          "rank-paper"
+        ]
+      },
+      {
+        "key": "today",
+        "title": "去一个没有旧记录的新任务",
+        "body": "原文筛选器见过同一批任务。换到留出的缩放律任务，从0、8或32个先导实测起步，把先导也计入同一预算，检验哪组留下更多高效用公式。",
+        "voice": "制图者提出的检验",
+        "asOf": "2026-12-04",
+        "target": "bvsr",
+        "sources": [
+          "x-screen",
+          "x-cases",
+          "sld-paper"
+        ]
+      }
+    ],
+    "reading": {
+      "published": "2026-11-09",
+      "asOf": "2026-12-04",
+      "eras": [
+        {
+          "date": "2026-12-04",
+          "context": "2026年4月的 SimpleTES 已能为一串候选积累实测反馈。11月，BVSR 用这种可重复验证的环境把“提出什么”和“愿意跑什么”拆开比较。",
+          "sources": [
+            "tes-paper",
+            "x-workflow",
+            "x-screen"
+          ],
+          "trend": {
+            "title": "到一项没见过的任务上筛选",
+            "body": "10月的 SLDBench v2 可以留出整个缩放律场景。固定 BVSR 的提案简报，比较0、8、32个先导实测下保留的好公式，并分开记录测量数据与验证候选的开销。",
+            "work": "active-paper",
+            "status": "proposal",
+            "sources": [
+              "active-paper",
+              "sld-paper",
+              "x-screen",
+              "x-cases"
+            ]
+          },
+          "revival": {
+            "title": "21年前的 RankNet 损失",
+            "body": "2005年的 RankNet 用分差学习偏好。BVSR 式6明确沿用这类损失，却只配对效用前5%与其余候选。图3给出删去不同份额后真正留下多少高效用方案。",
+            "work": "rank-paper",
+            "status": "documented",
+            "sources": [
+              "rank-paper",
+              "x-screen"
+            ]
+          }
+        }
+      ]
+    },
+    "climate": {
+      "published": "2026-11-09",
+      "years": [
+        {
+          "year": 2026,
+          "trends": [
+            {
+              "id": "law-bench",
+              "label": "缩放律的留出测试",
+              "signals": [
+                "sld-paper"
+              ],
+              "relation": "documented",
+              "note": "1月的 SLDBench v5 把留出规模的预测变成可评分任务。BVSR 把这类任务用于比较两种搜索流程。",
+              "paperSources": [
+                "x-generate",
+                "x-cases"
+              ]
+            },
+            {
+              "id": "execution-search",
+              "label": "以实测驱动搜索",
+              "signals": [
+                "tes-paper"
+              ],
+              "relation": "documented",
+              "note": "4月的 SimpleTES 把评估反馈接进多条搜索轨迹。BVSR 后来在同一流程中增设有限信息提案与筛选。",
+              "paperSources": [
+                "x-workflow"
+              ]
+            },
+            {
+              "id": "ml-evaluation",
+              "label": "自动发现机器学习方法",
+              "signals": [
+                "mls-paper"
+              ],
+              "relation": "documented",
+              "note": "5月的 MLS-Bench 检验新方法在多种设置下的表现。BVSR 采用其中的无监督异常检测等任务。",
+              "paperSources": [
+                "x-generate",
+                "x-cases"
+              ]
+            },
+            {
+              "id": "structural-analogy",
+              "label": "跨领域的关系类比",
+              "signals": [
+                "analogy-paper"
+              ],
+              "relation": "documented",
+              "note": "5月的研究让模型先找跨领域的关系，再找解法。BVSR 将这种提示作为表1的实验对照。",
+              "paperSources": [
+                "x-table1"
+              ]
+            },
+            {
+              "id": "active-measurement",
+              "label": "主动选择测量点",
+              "signals": [
+                "active-paper"
+              ],
+              "relation": "plausible",
+              "note": "10月的 SLDBench v2 让 Agent 决定买哪些观测。可以把买数据与 BVSR 买候选验证的成本分别记账；这是制图者的联系。",
+              "paperSources": [
+                "x-cases"
+              ]
+            },
+            {
+              "id": "hybrid-checks",
+              "label": "把执行与报告分开评",
+              "signals": [
+                "exam-paper"
+              ],
+              "relation": "none",
+              "note": "10月的 SCI-AGENT-EXAM 分开核验可执行产物和报告。核过的 BVSR 原文没有把它列作方法来源。",
+              "paperSources": []
+            }
+          ]
+        }
+      ]
+    },
+    "future": {
+      "snapshots": [
+        {
+          "id": "publication",
+          "asOf": "2026-11-09",
+          "era": "截至11月9日，作者已在同任务的独立候选上报告筛除曲线，也公开了缩放律和异常检测的最佳任务分数。",
+          "sources": [
+            "x-screen",
+            "x-cases"
+          ],
+          "branches": [
+            {
+              "id": "pair-cutoff",
+              "paper": {
+                "label": "RankNet",
+                "date": "2005-08",
+                "sources": [
+                  "rank-paper"
+                ]
+              },
+              "bridge": "改变训练配对",
+              "outcome": "哪些好方案被错丢？",
+              "why": "RankNet 提供成对偏好损失。BVSR 只拿顶端和其余方案配对。保留损失与训练样本数，再改变配对规则，可以查出这一步的贡献。",
+              "condition": "同一任务要有单独核验过的一批候选，才能知道筛掉的那一半里原本有哪些好方法。",
+              "test": "在表格异常检测上，对照随机效用不等的配对与“前5%对其余”配对。各筛掉一半，比较前5%效用召回率和最高实测分数。",
+              "sources": [
+                "rank-paper",
+                "x-screen",
+                "x-cases"
+              ],
+              "trend": {
+                "id": "pair-audit",
+                "label": "排序标签的选择",
+                "status": "proposal",
+                "mechanism": "实测反馈可转成不同的训练配对，保留率可在历史候选上重放。",
+                "sources": [
+                  "x-screen",
+                  "tes-paper"
+                ],
+                "historyIds": [
+                  "execution-search"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "today",
+          "asOf": "2026-12-04",
+          "era": "回看12月4日，已知结果能区分两种筛选训练法，也留下一个空缺：没有本任务旧记录时，应给筛选器多少先导实测？",
+          "sources": [
+            "x-screen",
+            "x-split",
+            "sld-paper"
+          ],
+          "branches": [
+            {
+              "id": "new-task",
+              "paper": {
+                "label": "SLDBench（v5）",
+                "date": "2026-01-22",
+                "sources": [
+                  "sld-paper"
+                ]
+              },
+              "bridge": "留出整个任务",
+              "outcome": "新任务上还筛得准吗？",
+              "why": "BVSR 的训练与评估候选分开，但来自同一批12项任务。SLDBench 有多项能用留出数据评分的缩放律任务，可以整个留出一项，检验筛选器何时能迁移。",
+              "condition": "固定提案者的简报、候选池和实现使用的完整说明。新任务的实测标签对筛选器隐藏；离线核查用完整且独立的实测记录。",
+              "test": "比较0、8、32个先导实测，先导也占相同总预算。报告效用前5%的召回率和最佳公式的留出 R²。若0先导不如随机筛选、增加先导后才改善，收益依赖本任务经验。",
+              "sources": [
+                "x-screen",
+                "x-cases",
+                "sld-paper"
+              ],
+              "trend": {
+                "id": "cold-start",
+                "label": "新任务冷启动",
+                "status": "proposal",
+                "mechanism": "多项独立的缩放律任务，使“没见过这个候选”和“没见过这项任务”可以分别检验。",
+                "sources": [
+                  "sld-paper",
+                  "x-screen"
+                ],
+                "historyIds": [
+                  "law-bench"
+                ]
+              }
+            },
+            {
+              "id": "analogy-audit",
+              "paper": {
+                "label": "Shen 等的关系类比",
+                "date": "2026-05-11",
+                "sources": [
+                  "analogy-paper"
+                ]
+              },
+              "bridge": "交叉开关两种提示",
+              "outcome": "类比什么时候有帮助？",
+              "why": "BVSR 表1已有类比基线和完整简报对照。这里把简报信息量和是否要求关系类比分别开关，测两者在留出的缩放律数据上是否相互影响。",
+              "condition": "四组共用同一提案模型、完整实现说明、固定筛选器和相同实测次数。预先留出规模，避免看分数后重选比较。",
+              "test": "在少量和完整线索下，各比较开启与关闭类比时的最佳留出 R²、保留下来的不同机制数。如果开启类比的增益在两种简报下相同，数据不支持交互作用。",
+              "sources": [
+                "x-table1",
+                "x-ablate",
+                "x-cases",
+                "analogy-paper",
+                "sld-paper"
+              ],
+              "trend": {
+                "id": "analogy-by-brief",
+                "label": "提示与线索的交互",
+                "status": "proposal",
+                "mechanism": "关系类比有了独立基线，BVSR 又能独立改变给提案者看的信息量。",
+                "sources": [
+                  "x-table1",
+                  "analogy-paper"
+                ],
+                "historyIds": [
+                  "structural-analogy",
+                  "law-bench"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "problems": {
+      "items": [
+        {
+          "id": "information",
+          "label": "同样多的实测，哪些信息该给提案者，哪些该给筛选器？",
+          "short": "信息给谁",
+          "origin": "Campbell 区分了产生变体与选择有用变体。对能执行代码的 Agent，可分别改变这两个阶段看到的东西。",
+          "sources": [
+            "campbell-paper",
+            "tes-paper"
+          ],
+          "steps": [
+            {
+              "id": "simpletes",
+              "date": "2026-04-21",
+              "keyword": "SimpleTES",
+              "status": "tested",
+              "operation": "把搜索分成多条轨迹，根据已执行程序的分数修订候选。",
+              "result": "原框架展示了把实测结果反馈到下一轮的搜索。",
+              "remaining": "提方案的线索与决定跑谁的证据仍可分别操纵。",
+              "sources": [
+                "tes-paper"
+              ]
+            },
+            {
+              "id": "bvsr",
+              "date": "2026-11-09",
+              "keyword": "BVSR",
+              "status": "tested",
+              "operation": "缩短提案简报，给实现者完整任务；用同一任务过去的候选与结果训练筛选器。",
+              "result": "图5的缩放律对照中，两步一起使用，比只加任一步更早取得更高分数。",
+              "remaining": "数据未回答筛选器首次遇见一个任务会怎样。",
+              "sources": [
+                "x-metric",
+                "x-screen",
+                "x-ablate"
+              ]
+            },
+            {
+              "id": "new-task",
+              "date": "2026-12-04",
+              "keyword": "新任务先导实测",
+              "status": "proposal",
+              "operation": "把整个缩放律任务留出，固定提案条件，逐组增加筛选器能看的先导实测。",
+              "result": "同预算比较0、8、32个先导时的顶端召回与留出 R²。",
+              "remaining": "需要独立且完整的候选记录来核对遗漏。",
+              "sources": [
+                "x-screen",
+                "sld-paper",
+                "x-cases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "useful-rarity",
+          "label": "一个少见的点子，怎样知道它也有用？",
+          "short": "有用的少数",
+          "origin": "Simonton 分开描述了出现概率、实际效用和事前对效果的预期。仅凭出现次数无法得到效用。",
+          "sources": [
+            "simonton-paper"
+          ],
+          "steps": [
+            {
+              "id": "analogy",
+              "date": "2026-05-11",
+              "keyword": "关系类比",
+              "status": "tested",
+              "operation": "先抽取关系，再跨领域找解法，对多次独立回答计算多样性。",
+              "result": "§5.1 报告不同模型产生的解法在这一提示下更为多样。",
+              "remaining": "多样性指标本身不能给出留出任务上的分数。",
+              "sources": [
+                "analogy-paper"
+              ]
+            },
+            {
+              "id": "bvsr",
+              "date": "2026-11-09",
+              "keyword": "BVSR",
+              "status": "tested",
+              "operation": "把语义近似的候选分组估计稀有度，再运行代码测效用。",
+              "result": "表1同提示的有限与完整简报，顶端1%候选的平均归一化效用分别为0.571和0.524。",
+              "remaining": "此处的原创性衡量该模型多次生成时有多罕见；文献首创还需另查。",
+              "sources": [
+                "x-table1",
+                "x-metric"
+              ]
+            },
+            {
+              "id": "analogy-audit",
+              "date": "2026-12-04",
+              "keyword": "线索量 × 类比",
+              "status": "proposal",
+              "operation": "把简报信息量与关系类比提示交叉，每组付相同次数的实测。",
+              "result": "看不同机制的数量与留出 R² 是否同时改善。",
+              "remaining": "若只有新说法增加，需要复核是否仍在用同一种机制。",
+              "sources": [
+                "x-table1",
+                "analogy-paper",
+                "sld-paper"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keep-the-tail",
+          "label": "只运行一半候选，最好的那一小群能留下多少？",
+          "short": "筛除与漏失",
+          "origin": "RankNet 从两项对象的相对顺序学习。预算有限时，排错一个顶尖候选比排错两项普通候选更要紧。",
+          "sources": [
+            "rank-paper",
+            "x-screen"
+          ],
+          "steps": [
+            {
+              "id": "bvsr",
+              "date": "2026-11-09",
+              "keyword": "BVSR",
+              "status": "tested",
+              "operation": "用40,733个已测候选训练，在同12项任务另外5,783个候选上测试。",
+              "result": "筛掉一半后，效用前5%的候选仍有82%留下，创意前5%的候选仍有79%留下。",
+              "remaining": "这条曲线是同任务上的结果，新任务的排序可能不同。",
+              "sources": [
+                "x-screen",
+                "x-split"
+              ]
+            },
+            {
+              "id": "new-task",
+              "date": "2026-12-04",
+              "keyword": "新任务先导实测",
+              "status": "proposal",
+              "operation": "只允许筛选器看到留出任务的0、8或32项已测先导。",
+              "result": "在每档相同总实测预算下，与随机筛选比较效用前5%召回。",
+              "remaining": "要同时检查少见机制是否集中在被删掉的候选中。",
+              "sources": [
+                "x-screen",
+                "sld-paper",
+                "x-cases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "verification-budget",
+          "label": "同样的验证预算，哪种搜索找到更好的数值解？",
+          "short": "验证预算",
+          "origin": "SLDBench 可以用留出规模检验一条公式。多拟合一条候选和多取得一个有效答案所消耗的预算并不相同。",
+          "sources": [
+            "sld-paper",
+            "tes-paper"
+          ],
+          "steps": [
+            {
+              "id": "sld",
+              "date": "2026-01-22",
+              "keyword": "SLDBench",
+              "status": "tested",
+              "operation": "用训练观测拟合缩放公式，用留出规模做外推评估。",
+              "result": "基准有八项任务，候选公式可在相同观测上比较。",
+              "remaining": "有了计分器，还要决定有限次数留给哪些候选。",
+              "sources": [
+                "sld-paper"
+              ]
+            },
+            {
+              "id": "simpletes",
+              "date": "2026-04-21",
+              "keyword": "SimpleTES",
+              "status": "tested",
+              "operation": "把多条搜索轨迹及反馈修订纳入同一评估循环。",
+              "result": "执行每个候选后都有一个可供后续搜索使用的结果。",
+              "remaining": "本轮还未运行的候选怎样利用这些结果？",
+              "sources": [
+                "tes-paper"
+              ]
+            },
+            {
+              "id": "bvsr",
+              "date": "2026-11-09",
+              "keyword": "BVSR",
+              "status": "tested",
+              "operation": "在 SimpleTES 中接入有限信息提案与筛选，按累计实测数画最佳分数。",
+              "result": "表2的异常检测任务得分为0.679对0.629，缩放律留出 R² 为0.967对0.940；两组数字分别与原 SimpleTES 相比。",
+              "remaining": "这是各自找到的最好候选；换任务或换预算要重新测。",
+              "sources": [
+                "x-workflow",
+                "x-cases",
+                "x-ablate"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "verify-the-judges",
+          "label": "机器判断两种想法相同，研究者也这样判断吗？",
+          "short": "判断可信度",
+          "origin": "少数候选是否在重复同一机制，会直接改变稀有度得分。代码可以执行，机制等价和效果是否出人意料还需要人核对。",
+          "sources": [
+            "simonton-paper",
+            "x-metric"
+          ],
+          "steps": [
+            {
+              "id": "exam",
+              "date": "2026-10-23",
+              "keyword": "SCI-AGENT-EXAM",
+              "status": "tested",
+              "operation": "另一种研究评测把执行结果与报告质量分开检查。",
+              "result": "SCI-AGENT-EXAM §3.3展示这种混合评估。此站是同一问题的另一种解法。",
+              "remaining": "报告质量的判断不能直接替代对两项机制是否相同的核验。",
+              "sources": [
+                "exam-paper"
+              ]
+            },
+            {
+              "id": "bvsr",
+              "date": "2026-11-09",
+              "keyword": "BVSR",
+              "status": "tested",
+              "operation": "五位博士级研究者核对150对提案是否属同一机制；另一次盲评判断效果是否容易预料。",
+              "result": "模型判为同组的样本对，人工同意率84%；判为不同组的样本对，人工同意率73%。",
+              "remaining": "两项比例对应不同的样本组，跨领域换一批评审者仍可重查。",
+              "sources": [
+                "x-human",
+                "x-metric"
+              ]
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "step": "2026-11-09~bvsr",
+          "historyIds": [
+            "execution-search",
+            "law-bench",
+            "ml-evaluation"
+          ],
+          "routes": [
+            {
+              "snapshot": "publication",
+              "branch": "pair-cutoff"
+            },
+            {
+              "snapshot": "today",
+              "branch": "new-task"
+            },
+            {
+              "snapshot": "today",
+              "branch": "analogy-audit"
+            }
+          ]
+        },
+        {
+          "step": "2026-12-04~new-task",
+          "historyIds": [
+            "law-bench"
+          ],
+          "routes": [
+            {
+              "snapshot": "today",
+              "branch": "new-task"
+            }
+          ]
+        },
+        {
+          "step": "2026-12-04~analogy-audit",
+          "historyIds": [
+            "structural-analogy"
+          ],
+          "routes": [
+            {
+              "snapshot": "today",
+              "branch": "analogy-audit"
+            }
+          ]
+        }
+      ]
+    },
+    "survey": {
+      "scope": "从 Xu 等 BVSR v1 出发，核对作者明示的理论、公式、测量、对照与搜索流程。实际结果聚焦异常检测和缩放律。站点年份按所引版本，含月份的老文献保留原来的日期精度。检索截至2026-12-04。",
+      "queries": [
+        "“Blind Variation, Selective Retention” Campbell RankNet SimpleTES",
+        "“Can Language Models Discover Scaling Laws?” SLDBench MLS-Bench",
+        "“Unlocking LLM Creativity in Science through Analogical Reasoning”",
+        "“2611.12184” BVSR independent replication scaling law anomaly detection"
+      ],
+      "gaps": [
+        "本文的独立训练和测试候选属于同12项任务。未取得能验证筛选器零样本跨任务能力的结果。",
+        "截至检索日，所核对的一手来源未提供这里两个12月提议的独立后续实验。新任务和类比交互均按待测方向绘制。",
+        "当代主题只纳入有日期、能连到具体评测问题的工作。原文中的结构类比与筛选器本身的历史来源分别标注。"
+      ]
+    }
+  },
+  "en": {
+    "lang": "en",
+    "title": "BVSR · When does more information help?",
+    "question": "Can an AI propose with fewer task details, then use past results on that task to keep good ideas with fewer evaluations?",
+    "seed": "bvsr",
+    "sources": [
+      {
+        "id": "campbell-paper",
+        "title": "Blind variation and selective retentions in creative thought as in other knowledge processes.",
+        "date": "1960-11",
+        "url": "https://doi.org/10.1037/h0040373",
+        "where": "Psychological Review 67, pp. 380–381, conditions for variation, selection and retention. The issue specifies a month."
+      },
+      {
+        "id": "prices-paper",
+        "title": "The assignment game I: The core",
+        "date": "1971-12",
+        "url": "https://www.math.toronto.edu/mccann/assignments/477/ShapleyShubik72.pdf#page=8",
+        "where": "§§3.1–3.2, Theorem 2, the linear-programming dual and prices. Journal issue dated December 1971."
+      },
+      {
+        "id": "rank-paper",
+        "title": "Learning to Rank using Gradient Descent",
+        "date": "2005-08",
+        "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2005/08/icml_ranking.pdf#page=2",
+        "where": "ICML 2005, §3, Eqs. 1–3. A difference in scores gives the probability of a preference."
+      },
+      {
+        "id": "simonton-paper",
+        "title": "Defining Creativity: Don't We Also Need to Define What Is Not Creative?",
+        "date": "2016-01-25",
+        "url": "https://doi.org/10.1002/jocb.137",
+        "where": "Abstract and three-factor definition. First online January 25, 2016. The 2018 issue is 52(1), pp. 80–90."
+      },
+      {
+        "id": "info-paper",
+        "title": "A Theory of Usable Information Under Computational Constraints",
+        "date": "2020-02-25",
+        "url": "https://arxiv.org/pdf/2002.10689v1#page=3",
+        "where": "arXiv v1, §2, conditional entropy and usable information for a family of predictors."
+      },
+      {
+        "id": "tes-paper",
+        "title": "Evaluation-driven Scaling for Scientific Discovery",
+        "date": "2026-04-21",
+        "url": "https://arxiv.org/html/2604.19341v1#S2.SS2",
+        "where": "v1, §2.2, SimpleTES search trajectories, local selection and feedback-guided revision."
+      },
+      {
+        "id": "mls-paper",
+        "title": "MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI",
+        "date": "2026-05-09",
+        "url": "https://arxiv.org/abs/2605.08678v1",
+        "where": "v1 abstract, evaluating whether proposed ML methods work across settings and scales."
+      },
+      {
+        "id": "analogy-paper",
+        "title": "Unlocking LLM Creativity in Science through Analogical Reasoning",
+        "date": "2026-05-11",
+        "url": "https://arxiv.org/html/2605.11258v1#S3.SS3",
+        "where": "§§3.2–3.3 and §5.1, mapping objects and their relations before seeking solutions in another domain."
+      },
+      {
+        "id": "active-paper",
+        "title": "SLDBench v2: Active Scaling Law Discovery",
+        "date": "2026-10-12",
+        "url": "https://arxiv.org/abs/2610.16297v1",
+        "where": "v1 abstract, choosing which measurements to buy and evaluating formulas on held-out observations."
+      },
+      {
+        "id": "exam-paper",
+        "title": "SCI-AGENT-EXAM: Benchmarking Agents on Scientific Research Tasks",
+        "date": "2026-10-23",
+        "url": "https://arxiv.org/html/2610.32441v1#S3.SS3",
+        "where": "§3.3, programmatic checks for executable artifacts and a separate assessment of report quality."
+      },
+      {
+        "id": "x-origin",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S1",
+        "where": "§1, the authors credit Campbell and explain the distinct roles of generation and selection."
+      },
+      {
+        "id": "x-metric",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S2",
+        "where": "§2, Eqs. 1–4, creativity, rarity, normalized utility and task information. Implementation gets the complete task."
+      },
+      {
+        "id": "x-generate",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S3.SS2",
+        "where": "§§3.2–3.3, five proposer models, 12 tasks, varying task information and Fig. 2."
+      },
+      {
+        "id": "x-table1",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S3.T1",
+        "where": "§3.4, Table 1, limited versus full information with the same prompt, alongside analogy and other prompts."
+      },
+      {
+        "id": "x-screen",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S4.SS2",
+        "where": "§4.2, Eq. 6 and Fig. 3, learning which tested proposals reached the top 5% and varying the discard fraction."
+      },
+      {
+        "id": "x-split",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#A2.SS4",
+        "where": "Appendix B.4, screener inputs, training and evaluation candidates, regression and prompting controls."
+      },
+      {
+        "id": "x-workflow",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S5.SS1",
+        "where": "§5.1, Fig. 4, best scores versus the number of verified candidates in SimpleTES with and without BVSR."
+      },
+      {
+        "id": "x-cases",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S5.SS2",
+        "where": "§5.2, Table 2 and the anomaly-detection and scaling-law paragraphs. The latter reports held-out R²."
+      },
+      {
+        "id": "x-ablate",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S5.SS3",
+        "where": "§5.3, Fig. 5, SimpleTES alone, with BV, with SR and with both."
+      },
+      {
+        "id": "x-human",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "date": "2026-11-09",
+        "url": "https://arxiv.org/html/2611.12184v1#S5.SS4",
+        "where": "§5.4, separate human checks for group membership and non-obviousness, with the sample and protocol for each."
+      },
+      {
+        "id": "sld-paper",
+        "title": "Can Language Models Discover Scaling Laws?",
+        "date": "2026-01-22",
+        "url": "https://arxiv.org/html/2507.21184v5#S2",
+        "where": "§2, eight scaling-law tasks with extrapolation to held-out scales. The cited v5 is dated January 22, 2026. The first preprint appeared July 27, 2025."
+      }
+    ],
+    "lanes": [
+      {
+        "id": "variation",
+        "label": "Variation and retention"
+      },
+      {
+        "id": "scores",
+        "label": "Ranking and measurement"
+      },
+      {
+        "id": "search",
+        "label": "Search with measured feedback"
+      },
+      {
+        "id": "transfer",
+        "label": "Transferring mechanisms"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "campbell",
+        "label": "Campbell’s framework",
+        "year": 1960,
+        "lane": "variation",
+        "title": "Blind variation and selective retentions in creative thought as in other knowledge processes.",
+        "authors": "Donald T. Campbell",
+        "change": "Generate alternatives whose success cannot be known in advance, then select and preserve some of them.",
+        "choice": "Identify variation, selection and retention as distinct conditions.",
+        "sources": [
+          "campbell-paper"
+        ]
+      },
+      {
+        "id": "assignment",
+        "label": "Assignment prices",
+        "year": 1971,
+        "lane": "transfer",
+        "title": "The assignment game I: The core",
+        "authors": "Lloyd S. Shapley, Martin Shubik",
+        "change": "The dual variables of an optimal assignment can be interpreted as market-clearing prices.",
+        "choice": "Describe stable payoffs for two sides of a market using the dual of a matching problem.",
+        "sources": [
+          "prices-paper"
+        ]
+      },
+      {
+        "id": "ranknet",
+        "label": "RankNet",
+        "year": 2005,
+        "lane": "scores",
+        "title": "Learning to Rank using Gradient Descent",
+        "authors": "Chris Burges et al.",
+        "change": "Score individual items and learn from the difference between the scores of a preferred pair.",
+        "choice": "Turn pair preferences into a differentiable probabilistic loss.",
+        "sources": [
+          "rank-paper"
+        ]
+      },
+      {
+        "id": "simonton",
+        "label": "Three factors of creativity",
+        "year": 2016,
+        "lane": "scores",
+        "title": "Defining Creativity: Don't We Also Need to Define What Is Not Creative?",
+        "authors": "Dean Keith Simonton",
+        "change": "Combine an idea’s chance of occurring, eventual usefulness and the prior knowledge of that usefulness.",
+        "choice": "Multiply the three factors so that a low value in any one constrains the overall score.",
+        "sources": [
+          "simonton-paper"
+        ]
+      },
+      {
+        "id": "usable",
+        "label": "Usable information",
+        "year": 2020,
+        "lane": "scores",
+        "title": "A Theory of Usable Information Under Computational Constraints",
+        "authors": "Yilun Xu et al.",
+        "change": "Compare predictive loss with and without a cue for a specified family of predictors.",
+        "choice": "Make the amount of usable information depend on who can read the cue.",
+        "sources": [
+          "info-paper"
+        ]
+      },
+      {
+        "id": "simpletes",
+        "label": "SimpleTES",
+        "year": 2026,
+        "lane": "search",
+        "title": "Evaluation-driven Scaling for Scientific Discovery",
+        "authors": "Haotian Ye et al.",
+        "change": "Run parallel searches, score candidates and use that feedback to revise the next round.",
+        "choice": "Allocate evaluations across parallel exploration, local selection and revision.",
+        "sources": [
+          "tes-paper"
+        ]
+      },
+      {
+        "id": "analogy",
+        "label": "Relational analogies",
+        "year": 2026,
+        "lane": "transfer",
+        "title": "Unlocking LLM Creativity in Science through Analogical Reasoning",
+        "authors": "Andrew Shen, Shaul Druckmann, James Zou",
+        "change": "Identify how objects relate in the problem, then look for a solution with matching relations elsewhere.",
+        "choice": "Separate extraction of a relational analogy from the search for a solution.",
+        "sources": [
+          "analogy-paper"
+        ]
+      },
+      {
+        "id": "bvsr",
+        "label": "BVSR",
+        "year": 2026,
+        "lane": "variation",
+        "title": "Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists",
+        "authors": "Guowei Xu, Jiaru Zou, Mete Erdogan, Haotian Ye, Pan Lu, James Zou",
+        "change": "Give the proposer a reduced brief. The implementer sees the full task. The screener sees the task and candidate implementation and learns from past outcomes on that task.",
+        "choice": "Separate the information used to explore from the evidence used to screen, then compare the best result at a given evaluation budget.",
+        "sources": [
+          "x-origin",
+          "x-metric",
+          "x-screen",
+          "x-workflow"
+        ]
+      },
+      {
+        "id": "scaling-formula",
+        "label": "BVSR scaling law",
+        "year": 2026,
+        "lane": "transfer",
+        "title": "Result in BVSR · The scaling law in section 5.2",
+        "authors": "Guowei Xu, Jiaru Zou, Mete Erdogan, Haotian Ye, Pan Lu, James Zou",
+        "change": "The search found a formula with two fitted parameters. It uses a price surface from the assignment game to predict training loss.",
+        "choice": "On held-out data, the formula scored 0.967 in R². The best SimpleTES formula at the same budget scored 0.940.",
+        "sources": [
+          "x-cases"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "campbell-bvsr",
+        "from": "campbell",
+        "to": "bvsr",
+        "kind": "inspire",
+        "label": "Separate variation from retention",
+        "delta": "Split proposal and screening",
+        "why": "The introduction credits Campbell. Xu and colleagues implement uncertainty during variation by reducing the brief and implement retention with a screener trained on measured outcomes.",
+        "sources": [
+          "x-origin",
+          "campbell-paper"
+        ]
+      },
+      {
+        "id": "prices-formula",
+        "from": "assignment",
+        "to": "scaling-formula",
+        "kind": "build",
+        "label": "Put dual prices into a scaling law",
+        "delta": "Borrow a price surface",
+        "why": "This transfer belongs to a candidate discovered by BVSR. It uses dual prices to construct a fixed surface that reshapes predicted training loss across learning rates and batch sizes.",
+        "sources": [
+          "x-cases",
+          "prices-paper"
+        ]
+      },
+      {
+        "id": "ranknet-bvsr",
+        "from": "ranknet",
+        "to": "bvsr",
+        "kind": "build",
+        "label": "Use the pairwise loss to screen designs",
+        "delta": "Learn from ordered pairs",
+        "why": "Equation 6 cites Burges et al. BVSR pairs a run’s top 5% by utility with sampled candidates from the rest so that high-utility proposals rank above the discard region.",
+        "sources": [
+          "x-screen",
+          "rank-paper"
+        ]
+      },
+      {
+        "id": "simonton-bvsr",
+        "from": "simonton",
+        "to": "bvsr",
+        "kind": "build",
+        "label": "Turn three factors into measurements",
+        "delta": "Multiply three measurements",
+        "why": "The authors adopt the three-factor definition and estimate generation rarity, measured utility and how surprising effectiveness would be for machine-generated candidates.",
+        "sources": [
+          "x-metric",
+          "simonton-paper"
+        ]
+      },
+      {
+        "id": "usable-bvsr",
+        "from": "usable",
+        "to": "bvsr",
+        "kind": "build",
+        "label": "Measure how revealing the brief is",
+        "delta": "Measure information in the brief",
+        "why": "Equation 4 adapts usable information by measuring the change in loss when a model predicts the full specification with or without the brief.",
+        "sources": [
+          "x-metric",
+          "info-paper"
+        ]
+      },
+      {
+        "id": "simpletes-bvsr",
+        "from": "simpletes",
+        "to": "bvsr",
+        "kind": "build",
+        "label": "Insert two decisions into the search loop",
+        "delta": "Reuse the evaluation loop",
+        "why": "The authors keep SimpleTES as the host workflow and compare it with and without BVSR. Figure 4 counts candidates actually verified on its horizontal axis.",
+        "sources": [
+          "x-workflow",
+          "tes-paper"
+        ]
+      },
+      {
+        "id": "analogy-bvsr",
+        "from": "analogy",
+        "to": "bvsr",
+        "kind": "compare",
+        "label": "Compare analogy prompting at equal candidate budget",
+        "delta": "Analogy-prompt baseline",
+        "why": "Table 1 includes Shen et al.’s analogy prompt and also compares the same BV prompt with a full or limited brief. A crossed test can isolate the interaction.",
+        "sources": [
+          "x-table1",
+          "analogy-paper"
+        ]
+      },
+      {
+        "id": "bvsr-formula",
+        "from": "bvsr",
+        "to": "scaling-formula",
+        "kind": "build",
+        "label": "Generate and test the scaling law",
+        "delta": "Fit two parameters",
+        "why": "The authors report this result from their own search. Table 2 compares the best formulas from BVSR and SimpleTES at the same budget.",
+        "sources": [
+          "x-cases",
+          "x-workflow"
+        ]
+      }
+    ],
+    "story": [
+      {
+        "key": "origins",
+        "title": "Who separated variation from retention?",
+        "body": "BVSR looks back to Campbell’s observation that a promising variation is not identifiable in advance. Back in the 2026 paper, the authors turn it into two controls: how much the proposer reads and which measured outcomes teach the screener.",
+        "voice": "Inspiration credited by the authors",
+        "asOf": "2026-11-09",
+        "target": "campbell-bvsr",
+        "sources": [
+          "x-origin",
+          "campbell-paper"
+        ]
+      },
+      {
+        "key": "idea",
+        "title": "Why give the proposer less to read?",
+        "body": "The authors suspected that detailed briefs made repeated generations converge on familiar methods. With the prompt held fixed, top creativity was 0.462 with full detail and 0.530 with limited detail. Code implementation still received the full specification.",
+        "voice": "Authors’ rationale and experiment",
+        "asOf": "2026-11-09",
+        "target": "bvsr",
+        "sources": [
+          "x-origin",
+          "x-table1",
+          "x-metric"
+        ]
+      },
+      {
+        "key": "timing",
+        "title": "What could the screener learn from?",
+        "body": "SimpleTES could repeatedly run and score candidates. BVSR had 40,733 verified training proposals plus 5,783 separate evaluation proposals on the same tasks. The authors chose pairwise training to protect high-utility proposals.",
+        "voice": "Reported setup and authors’ choice",
+        "asOf": "2026-11-09",
+        "target": "ranknet-bvsr",
+        "sources": [
+          "tes-paper",
+          "x-screen",
+          "x-split",
+          "rank-paper"
+        ]
+      },
+      {
+        "key": "horizon",
+        "title": "If only half can run, what should be checked?",
+        "body": "At publication, discarding half retained 82% of the top 5% by utility and 79% of the top 5% by creativity. Replay the same archive with a different pairing rule and check which rare, useful candidates get lost.",
+        "voice": "Reported result and map author’s test",
+        "asOf": "2026-11-09",
+        "target": "bvsr",
+        "sources": [
+          "x-screen",
+          "x-split",
+          "rank-paper"
+        ]
+      },
+      {
+        "key": "today",
+        "title": "Move to a task with no previous trials",
+        "body": "The published screener had seen outcomes on the same set of tasks. Move to a held-out scaling-law task, start with 0, 8 or 32 measured pilots, charge them to the same budget and compare which group keeps the most high-utility formulas.",
+        "voice": "Test proposed by the map author",
+        "asOf": "2026-12-04",
+        "target": "bvsr",
+        "sources": [
+          "x-screen",
+          "x-cases",
+          "sld-paper"
+        ]
+      }
+    ],
+    "reading": {
+      "published": "2026-11-09",
+      "asOf": "2026-12-04",
+      "eras": [
+        {
+          "date": "2026-12-04",
+          "context": "By April 2026, SimpleTES could accumulate feedback by executing proposed programs. In November, BVSR used a repeatable evaluation loop to study proposal generation and pre-execution screening separately.",
+          "sources": [
+            "tes-paper",
+            "x-workflow",
+            "x-screen"
+          ],
+          "trend": {
+            "title": "Screen on a genuinely new task",
+            "body": "October’s SLDBench v2 provides scaling-law scenarios that can be withheld in their entirety. Fix BVSR’s proposal brief and compare good formulas retained with 0, 8 or 32 measured pilots. Account separately for buying measurements and evaluating candidates.",
+            "work": "active-paper",
+            "status": "proposal",
+            "sources": [
+              "active-paper",
+              "sld-paper",
+              "x-screen",
+              "x-cases"
+            ]
+          },
+          "revival": {
+            "title": "A 21-year-old RankNet objective",
+            "body": "RankNet used score differences to learn preferences in 2005. BVSR explicitly adopts that loss in Eq. 6 and restricts pairs to top-5%-utility candidates versus the rest. Fig. 3 measures how many survive different discard rates.",
+            "work": "rank-paper",
+            "status": "documented",
+            "sources": [
+              "rank-paper",
+              "x-screen"
+            ]
+          }
+        }
+      ]
+    },
+    "climate": {
+      "published": "2026-11-09",
+      "years": [
+        {
+          "year": 2026,
+          "trends": [
+            {
+              "id": "law-bench",
+              "label": "Held-out scaling laws",
+              "signals": [
+                "sld-paper"
+              ],
+              "relation": "documented",
+              "note": "The January SLDBench v5 scores predictions at held-out scales. BVSR uses scaling-law tasks to compare search workflows.",
+              "paperSources": [
+                "x-generate",
+                "x-cases"
+              ]
+            },
+            {
+              "id": "execution-search",
+              "label": "Execution-guided search",
+              "signals": [
+                "tes-paper"
+              ],
+              "relation": "documented",
+              "note": "April’s SimpleTES fed evaluation results back into parallel searches. BVSR later added limited-information ideation and screening to that workflow.",
+              "paperSources": [
+                "x-workflow"
+              ]
+            },
+            {
+              "id": "ml-evaluation",
+              "label": "Evaluating proposed ML methods",
+              "signals": [
+                "mls-paper"
+              ],
+              "relation": "documented",
+              "note": "In May, MLS-Bench introduced tests for proposed ML methods across settings. BVSR uses its unsupervised anomaly-detection task, among others.",
+              "paperSources": [
+                "x-generate",
+                "x-cases"
+              ]
+            },
+            {
+              "id": "structural-analogy",
+              "label": "Cross-domain relational analogies",
+              "signals": [
+                "analogy-paper"
+              ],
+              "relation": "documented",
+              "note": "The May paper searches for cross-domain relations before looking for solutions. BVSR uses its prompting method as a baseline in Table 1.",
+              "paperSources": [
+                "x-table1"
+              ]
+            },
+            {
+              "id": "active-measurement",
+              "label": "Choosing measurements actively",
+              "signals": [
+                "active-paper"
+              ],
+              "relation": "plausible",
+              "note": "October’s SLDBench v2 lets an agent choose which observations to buy. A comparison could account separately for buying data and for verifying BVSR candidates.",
+              "paperSources": [
+                "x-cases"
+              ]
+            },
+            {
+              "id": "hybrid-checks",
+              "label": "Separate scoring for code and reports",
+              "signals": [
+                "exam-paper"
+              ],
+              "relation": "none",
+              "note": "October’s SCI-AGENT-EXAM evaluates executable artifacts and written reports separately. The BVSR paper gives no direct link to that benchmark.",
+              "paperSources": []
+            }
+          ]
+        }
+      ]
+    },
+    "future": {
+      "snapshots": [
+        {
+          "id": "publication",
+          "asOf": "2026-11-09",
+          "era": "By November 9 the authors had reported discard curves on separate proposals from the same tasks and best scores for scaling laws and anomaly detection.",
+          "sources": [
+            "x-screen",
+            "x-cases"
+          ],
+          "branches": [
+            {
+              "id": "pair-cutoff",
+              "paper": {
+                "label": "RankNet",
+                "date": "2005-08",
+                "sources": [
+                  "rank-paper"
+                ]
+              },
+              "bridge": "Change the training pairs",
+              "outcome": "Which strong candidates get cut?",
+              "why": "RankNet supplies the preference loss. BVSR pairs top candidates with candidates from the rest. Keep the loss and number of training pairs fixed, then change just the pairing rule.",
+              "condition": "A separate, fully evaluated candidate pool is needed to identify good methods among those discarded.",
+              "test": "On tabular anomaly detection, compare arbitrary unequal-utility pairs with top-5%-versus-rest pairs. Discard half in both arms and compare top-5% recall and the best verified score.",
+              "sources": [
+                "rank-paper",
+                "x-screen",
+                "x-cases"
+              ],
+              "trend": {
+                "id": "pair-audit",
+                "label": "Choosing pair labels",
+                "status": "proposal",
+                "mechanism": "Measured outcomes permit different training-pair policies and a replay of retention rates on prior candidates.",
+                "sources": [
+                  "x-screen",
+                  "tes-paper"
+                ],
+                "historyIds": [
+                  "execution-search"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "today",
+          "asOf": "2026-12-04",
+          "era": "At the December 4 survey, measured results distinguish training objectives. They leave open how many pilots a screener needs when a task has no prior outcomes.",
+          "sources": [
+            "x-screen",
+            "x-split",
+            "sld-paper"
+          ],
+          "branches": [
+            {
+              "id": "new-task",
+              "paper": {
+                "label": "SLDBench (v5)",
+                "date": "2026-01-22",
+                "sources": [
+                  "sld-paper"
+                ]
+              },
+              "bridge": "Hold out a whole task",
+              "outcome": "Can it screen on an unseen task?",
+              "why": "BVSR separates its training and evaluation proposals, but both cover the same 12 tasks. SLDBench has several tasks scored on held-out data. Withhold one entire task to test whether the screener transfers.",
+              "condition": "Fix the proposer’s brief, candidate pool and full implementation spec. Hide outcomes on the new task from the screener. Use a complete, separate score archive for an offline audit.",
+              "test": "Compare 0, 8 and 32 verified pilots, charging pilots to the same total evaluation budget. Report recall of the top 5% by utility and the best held-out R². If zero pilots lose to random screening and pilots restore the gain, task-specific experience matters.",
+              "sources": [
+                "x-screen",
+                "x-cases",
+                "sld-paper"
+              ],
+              "trend": {
+                "id": "cold-start",
+                "label": "Cold starts on new tasks",
+                "status": "proposal",
+                "mechanism": "Multiple scaling-law tasks let the audit separate unseen proposals from an unseen task.",
+                "sources": [
+                  "sld-paper",
+                  "x-screen"
+                ],
+                "historyIds": [
+                  "law-bench"
+                ]
+              }
+            },
+            {
+              "id": "analogy-audit",
+              "paper": {
+                "label": "Shen et al. on relational analogies",
+                "date": "2026-05-11",
+                "sources": [
+                  "analogy-paper"
+                ]
+              },
+              "bridge": "Cross brief and analogy prompt",
+              "outcome": "When does an analogy help?",
+              "why": "BVSR already compares an analogy baseline and a full-brief control in Table 1. Independently vary brief detail and analogy prompting to test their interaction on held-out scaling-law data.",
+              "condition": "Use the same proposer, full implementation spec, fixed screener and empirical evaluation count in all four groups. Hold out scales before comparing scores.",
+              "test": "At each brief level, compare analogy on versus off for best held-out R² and distinct mechanisms retained. Similar gains at both levels give no evidence of an interaction.",
+              "sources": [
+                "x-table1",
+                "x-ablate",
+                "x-cases",
+                "analogy-paper",
+                "sld-paper"
+              ],
+              "trend": {
+                "id": "analogy-by-brief",
+                "label": "Analogy by brief detail",
+                "status": "proposal",
+                "mechanism": "Relational prompting supplies one control and BVSR’s adjustable proposal brief supplies a second.",
+                "sources": [
+                  "x-table1",
+                  "analogy-paper"
+                ],
+                "historyIds": [
+                  "structural-analogy",
+                  "law-bench"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "problems": {
+      "items": [
+        {
+          "id": "information",
+          "label": "At the same evaluation budget, which information belongs with the proposer and which with the screener?",
+          "short": "Who sees what?",
+          "origin": "Campbell distinguished producing alternatives from selecting useful ones. An agent that runs code makes it possible to vary what each stage sees.",
+          "sources": [
+            "campbell-paper",
+            "tes-paper"
+          ],
+          "steps": [
+            {
+              "id": "simpletes",
+              "date": "2026-04-21",
+              "keyword": "SimpleTES",
+              "status": "tested",
+              "operation": "Split search into trajectories and revise candidates from the scores of executed programs.",
+              "result": "The framework demonstrates search that feeds measured results into subsequent rounds.",
+              "remaining": "Proposal cues and screening evidence can still be varied separately.",
+              "sources": [
+                "tes-paper"
+              ]
+            },
+            {
+              "id": "bvsr",
+              "date": "2026-11-09",
+              "keyword": "BVSR",
+              "status": "tested",
+              "operation": "Shorten the proposal brief, implement against the full task and train screening on past candidates and outcomes from that task.",
+              "result": "In the scaling-law ablation in Fig. 5, the two stages together reached a higher score earlier than either alone.",
+              "remaining": "What happens on the screener’s first encounter with a task remains open.",
+              "sources": [
+                "x-metric",
+                "x-screen",
+                "x-ablate"
+              ]
+            },
+            {
+              "id": "new-task",
+              "date": "2026-12-04",
+              "keyword": "Pilots on an unseen task",
+              "status": "proposal",
+              "operation": "Withhold a whole scaling-law task, fix proposal conditions and vary how many measured pilots the screener sees.",
+              "result": "Compare top-candidate recall and held-out R² at 0, 8 and 32 pilots under the same budget.",
+              "remaining": "A complete independent archive is needed to count missed candidates.",
+              "sources": [
+                "x-screen",
+                "sld-paper",
+                "x-cases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "useful-rarity",
+          "label": "How can we tell whether a rare idea is useful?",
+          "short": "Rare and useful",
+          "origin": "Simonton treats occurrence, utility and advance knowledge of effectiveness as separate quantities. Utility requires its own evidence.",
+          "sources": [
+            "simonton-paper"
+          ],
+          "steps": [
+            {
+              "id": "analogy",
+              "date": "2026-05-11",
+              "keyword": "Relational analogy",
+              "status": "tested",
+              "operation": "Extract relations, search other domains, then measure diversity across repeated answers.",
+              "result": "Section 5.1 reports more diverse solutions under the analogy prompt across the models tested.",
+              "remaining": "Diversity alone does not supply a held-out task score.",
+              "sources": [
+                "analogy-paper"
+              ]
+            },
+            {
+              "id": "bvsr",
+              "date": "2026-11-09",
+              "keyword": "BVSR",
+              "status": "tested",
+              "operation": "Group similar mechanisms to estimate rarity and run their implementations to measure utility.",
+              "result": "With the same prompt, mean normalized utility in the top 1% was 0.571 for limited detail and 0.524 for full detail in Table 1.",
+              "remaining": "Originality here measures rarity in this generator’s samples. Historical priority requires a literature check.",
+              "sources": [
+                "x-table1",
+                "x-metric"
+              ]
+            },
+            {
+              "id": "analogy-audit",
+              "date": "2026-12-04",
+              "keyword": "Brief detail × analogy",
+              "status": "proposal",
+              "operation": "Cross brief detail with analogy prompting and give every group the same number of evaluations.",
+              "result": "Check whether distinct retained mechanisms and held-out R² improve together.",
+              "remaining": "If only the wording changes, regroup the underlying mechanisms.",
+              "sources": [
+                "x-table1",
+                "analogy-paper",
+                "sld-paper"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keep-the-tail",
+          "label": "If only half the candidates run, how many of the best survive?",
+          "short": "What gets discarded?",
+          "origin": "RankNet learns the ordering of a pair. With a fixed evaluation budget, discarding a leading candidate can matter far more than misordering two ordinary ones.",
+          "sources": [
+            "rank-paper",
+            "x-screen"
+          ],
+          "steps": [
+            {
+              "id": "bvsr",
+              "date": "2026-11-09",
+              "keyword": "BVSR",
+              "status": "tested",
+              "operation": "Train on 40,733 verified proposals and evaluate on a separate 5,783 proposals from the same 12 tasks.",
+              "result": "After half were discarded, 82% of the top 5% by utility and 79% of the top 5% by creativity survived.",
+              "remaining": "The curve describes previously seen tasks. Rankings may change on an unseen task.",
+              "sources": [
+                "x-screen",
+                "x-split"
+              ]
+            },
+            {
+              "id": "new-task",
+              "date": "2026-12-04",
+              "keyword": "Pilots on an unseen task",
+              "status": "proposal",
+              "operation": "Expose the screener to just 0, 8 or 32 measured pilots from a held-out task.",
+              "result": "At each pilot count, compare top-5%-utility recall against random screening at the same total cost.",
+              "remaining": "Check whether rare mechanisms concentrate among the rejected candidates.",
+              "sources": [
+                "x-screen",
+                "sld-paper",
+                "x-cases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "verification-budget",
+          "label": "Which search finds a better numerical solution at the same evaluation budget?",
+          "short": "Evaluation budget",
+          "origin": "SLDBench can test a formula on held-out scales. Evaluating an additional candidate costs budget whether or not it improves the best solution.",
+          "sources": [
+            "sld-paper",
+            "tes-paper"
+          ],
+          "steps": [
+            {
+              "id": "sld",
+              "date": "2026-01-22",
+              "keyword": "SLDBench",
+              "status": "tested",
+              "operation": "Fit scaling formulas to training observations and test extrapolation at held-out scales.",
+              "result": "The benchmark offers eight tasks and compares candidate formulas on common observations.",
+              "remaining": "With an evaluator in hand, one must still decide which candidates deserve a run.",
+              "sources": [
+                "sld-paper"
+              ]
+            },
+            {
+              "id": "simpletes",
+              "date": "2026-04-21",
+              "keyword": "SimpleTES",
+              "status": "tested",
+              "operation": "Run search trajectories and feedback-driven revisions within a single evaluation loop.",
+              "result": "Each executed candidate yields a result that subsequent search can use.",
+              "remaining": "How should untested candidates be screened using those results?",
+              "sources": [
+                "tes-paper"
+              ]
+            },
+            {
+              "id": "bvsr",
+              "date": "2026-11-09",
+              "keyword": "BVSR",
+              "status": "tested",
+              "operation": "Add limited-brief generation and screening to SimpleTES and plot the best result against evaluations used.",
+              "result": "Table 2 reports anomaly-detection task scores of 0.679 versus 0.629 and held-out scaling-law R² of 0.967 versus 0.940, each against original SimpleTES.",
+              "remaining": "These are the best candidates found in those searches. A new task or budget calls for another comparison.",
+              "sources": [
+                "x-workflow",
+                "x-cases",
+                "x-ablate"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "verify-the-judges",
+          "label": "When the model calls two ideas equivalent, do researchers agree?",
+          "short": "Checking judges",
+          "origin": "Grouping different descriptions of one mechanism changes its rarity score. Code can run directly, whereas mechanism equivalence and surprise need independent checks.",
+          "sources": [
+            "simonton-paper",
+            "x-metric"
+          ],
+          "steps": [
+            {
+              "id": "exam",
+              "date": "2026-10-23",
+              "keyword": "SCI-AGENT-EXAM",
+              "status": "tested",
+              "operation": "A separate benchmark evaluates executable artifacts and report quality through different checks.",
+              "result": "SCI-AGENT-EXAM §3.3 demonstrates this hybrid assessment, a separate answer to the evaluation question.",
+              "remaining": "Assessing report quality does not establish whether two mechanisms are equivalent.",
+              "sources": [
+                "exam-paper"
+              ]
+            },
+            {
+              "id": "bvsr",
+              "date": "2026-11-09",
+              "keyword": "BVSR",
+              "status": "tested",
+              "operation": "Five PhD-level researchers checked 150 proposal pairs for mechanism equivalence. A separate blinded study assessed non-obviousness.",
+              "result": "Human judges agreed on 84% of model-grouped pairs and 73% of pairs the model put in different groups.",
+              "remaining": "The percentages concern different groups of pairs. Agreement can be checked again with reviewers in another field.",
+              "sources": [
+                "x-human",
+                "x-metric"
+              ]
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "step": "2026-11-09~bvsr",
+          "historyIds": [
+            "execution-search",
+            "law-bench",
+            "ml-evaluation"
+          ],
+          "routes": [
+            {
+              "snapshot": "publication",
+              "branch": "pair-cutoff"
+            },
+            {
+              "snapshot": "today",
+              "branch": "new-task"
+            },
+            {
+              "snapshot": "today",
+              "branch": "analogy-audit"
+            }
+          ]
+        },
+        {
+          "step": "2026-12-04~new-task",
+          "historyIds": [
+            "law-bench"
+          ],
+          "routes": [
+            {
+              "snapshot": "today",
+              "branch": "new-task"
+            }
+          ]
+        },
+        {
+          "step": "2026-12-04~analogy-audit",
+          "historyIds": [
+            "structural-analogy"
+          ],
+          "routes": [
+            {
+              "snapshot": "today",
+              "branch": "analogy-audit"
+            }
+          ]
+        }
+      ]
+    },
+    "survey": {
+      "scope": "Starting from Xu et al.’s BVSR v1, trace its credited theory, objectives, measures, baselines and host workflow. Worked results focus on anomaly detection and scaling laws. Station dates refer to the cited editions. Older records retain the precision supplied by their publishers. Survey through December 4, 2026.",
+      "queries": [
+        "“Blind Variation, Selective Retention” Campbell RankNet SimpleTES",
+        "“Can Language Models Discover Scaling Laws?” SLDBench MLS-Bench",
+        "“Unlocking LLM Creativity in Science through Analogical Reasoning”",
+        "“2611.12184” BVSR independent replication scaling law anomaly detection"
+      ],
+      "gaps": [
+        "Separate training and evaluation candidates cover the same 12 tasks. The audited results leave zero-pilot transfer to a new task unresolved.",
+        "Through the survey date, the primary sources checked supply no independent test of either December proposal. The unseen-task and analogy-interaction routes remain open.",
+        "Annual themes are dated works connected to a concrete evaluation question. Origins of individual candidate mechanisms are distinguished from origins of the screener itself."
+      ]
+    }
+  }
+}
